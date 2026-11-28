@@ -5597,7 +5597,7 @@ A fill command usually reports success as long as it did not throw an error. It 
 Use the first route that fits. Do not skip ahead.
 
 1. **Direct interface.** A documented API, export, integration, or plain form endpoint. Look in the service's documentation, the page source (form actions, embedded data), or the requests the page makes. Search and booking widgets often sit on a plain request that is easier to call than the widget is to drive.
-2. **Isolated headless browser.** The default for anything that does not need the user's identity: public forms, extraction, UI testing, screenshots. It never touches the user's own browser.
+2. **Isolated headless browser.** The default for anything that does not need the user's identity: public forms, extraction, UI testing, screenshots. It never touches the user's own browser. If a site has no API and plain requests come back empty or as a placeholder, the content needs scripts to render, so move to this route.
 3. **The user's signed-in visible browser.** Only when the task truly needs the user's live session. Never use it for convenience; anything that works headless stays headless.
 
 **Limits.** Do not use undocumented endpoints to get around access controls, terms, rate limits, or anti-abuse systems. In a signed-in session, do not change anything by calling internal endpoints from page scripts; such requests can end the session. Reading state the page already holds is lower risk.
@@ -5722,6 +5722,8 @@ A click is not proof. Look for a success message, a reference number, a new reco
 | Wrong account or permission denied | Last-used profile or missing role | Select the profile directly; ask the user to sign in; re-verify. |
 | Tab freezes; clicks and screenshots time out | Native dialog or blocking pop-up | Reload; read the message safely or ask the user. |
 | Clicks do nothing or reads come back empty or cut off | Panel ignores input; layout shifted; output truncated | Wait, re-locate, read in slices, undo stray changes. |
+| Plain requests return an empty or placeholder response | Content renders only with scripts; no API | Use the headless browser instead. |
+| Top search hit is a related but different item (another format, edition, or companion guide) | Search ranks variants above the original | Confirm title, creator, format, and identifier on the item's own page before acting. |
 | Search results promise something the item's own page does not confirm | Listing filters are approximate | Check each candidate's own detail or calendar before acting. |
 
 ## 12. Report and keep the procedure current
