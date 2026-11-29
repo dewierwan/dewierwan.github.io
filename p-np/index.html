@@ -125,7 +125,7 @@
   <p>P vs NP is a question about puzzles whose answers are quick to check. It asks: if an answer is quick to check, is it also quick to find?</p>
   <p>Nobody knows. The question <a href="https://www.claymath.org/millennium/p-vs-np/">has been open since 1971</a>, and there is <a href="https://www.claymath.org/millennium-problems/">a million-dollar prize</a> for settling it.</p>
   <p>Think of a Sudoku. Checking a finished grid takes a minute or two: look along each row, each column and each box. Solving one can take an hour.</p>
-  <p>Passwords have the same shape. Checking a guess takes an instant. Finding the correct one without knowing it means trying one possibility after another. Online banking, private messages and software updates all rely on that gap between checking and finding.</p>
+  <p>Online banking, private messages and software updates are all protected by puzzles that are quick to check and, as far as anyone knows, slow to solve.</p>
   <p>There might be a clever method, not yet discovered, that finds answers almost as fast as checking them.</p>
 
   <!-- ============ 1 ============ -->
@@ -286,15 +286,16 @@
   </div>
 
   <p>Nobody knows which is true. Most researchers bet on the second: in <a href="https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/pollpaper3.pdf">a poll of computer scientists published in 2019</a>, 88% of those who answered expected that P ≠ NP. But proving it means ruling out every clever method that anyone could ever invent, and nobody has managed that for even one quick-check puzzle.</p>
+  <p>It can seem obvious that tiles with any numbers have no shortcut, because there are so many combinations to try. But the 1-2-4-8 tiles have just as many combinations, and they have a shortcut. On those tiles, “biggest first” never tries combinations: it uses a pattern in the numbers. So having many combinations does not rule out a shortcut.</p>
 
   <div class="fig bare" id="fig-q6"><div id="q6"></div></div>
 
   <!-- ============ 7 ============ -->
-  <h2>7. Back to the password</h2>
-  <p>The password from the top of the page is a quick-check puzzle. As far as anyone knows, finding it is slow, in the same way that solving tiles with any numbers is slow.</p>
-  <p>Online banking, private messages and software updates are all protected by puzzles of this kind. That protection rests on a belief that has never been proven: that these puzzles have no shortcut.</p>
-  <p>If P = NP, the belief is wrong. Every quick-check puzzle has a shortcut, and finding a password is one of them. The same goes for many scheduling and planning problems that have no known shortcut today.</p>
-  <p>If P ≠ NP, some quick-check puzzles have no shortcut at all. That would not prove that the puzzles behind passwords are among them, but it is the least that today's protection needs to be true.</p>
+  <h2>7. Online security relies on puzzles with no known shortcut</h2>
+  <p>Online banking, private messages and software updates are all protected by quick-check puzzles. Solving one of those puzzles would let someone read the messages or fake the updates. Nobody has found a shortcut for them, just as nobody has found one for tiles with any numbers.</p>
+  <p>That protection rests on a belief that has never been proven: that these puzzles have no shortcut.</p>
+  <p>If P = NP, the belief is wrong. Every quick-check puzzle has a shortcut, including the ones behind that protection. The same goes for many scheduling and planning problems that have no known shortcut today.</p>
+  <p>If P ≠ NP, some quick-check puzzles have no shortcut at all. That would not prove that the puzzles behind that protection are among them, but it is the least that today's protection needs to be true.</p>
   <p>One puzzle can also fall on its own. Today's protection rests on a handful of particular puzzles. If someone found a shortcut for one of those, that protection would break, and P vs NP would still be open.</p>
 
   <h2>Explain it back</h2>
@@ -341,7 +342,7 @@
     <li><strong>Chess on a bigger board.</strong> “Quick” is about how the work grows as a puzzle gets bigger, and ordinary chess never gets bigger. The claims about chess on this page are about chess on a board of any size.</li>
     <li><strong>Small numbers are easier.</strong> For tiles with any numbers, there is a known quick method when the target is small: it keeps a list of every total you can reach. The hard cases have long numbers on the tiles.</li>
     <li><strong>The hardest of these puzzles are tied together.</strong> Thousands of quick-check puzzles, tiles with any numbers among them, share a special property: every quick-check puzzle can be quickly turned into any one of them. So if one of them has a shortcut, every quick-check puzzle has one. They are called NP-complete.</li>
-    <li><strong>How passwords are protected in practice.</strong> The password example is simplified. A website checks your guesses for you, and can lock you out after a few. The puzzle on this page is the one faced by someone who has stolen the site's scrambled copy of the password and can test guesses on their own machine.</li>
+    <li><strong>Guessing at a login box is a different problem.</strong> It can look like the clearest case of quick to check and slow to find. But at a login box you cannot see what makes a guess correct. You learn only whether your guess was correct. A wrong guess tells you nothing about the others, so nothing can beat trying them one after another, and that is proven. P vs NP is about puzzles like the tiles, where you can see everything that decides whether an answer is correct. A thief who has stolen a website's scrambled copy of a password, and knows the method that scrambled it, can see everything too. That is a puzzle of the kind P vs NP is about.</li>
     <li><strong>Quantum computers.</strong> A large enough quantum computer could <a href="https://en.wikipedia.org/wiki/Shor%27s_algorithm">quickly solve the particular puzzles</a> that protect much of today's banking and messaging, whatever the answer to P vs NP. By 2025, web browsers had <a href="https://blog.cloudflare.com/pq-2025">started switching to different puzzles</a>, which are believed to be safe from quantum computers.</li>
   </ul>
 
