@@ -190,8 +190,6 @@ Keeping one-off fixes out of the core workflow stops it from bloating into a lis
 
 ## Optional extras
 
-**Single-item mode.** When a reminder or the user hands over one item, such as the oldest unhandled email, skip goals, sorting, and the opening message, and read only that item and the context it needs. Treat it as one do-now item with a recommended bucket and next action. When it is handled, tell the user which inbox action clears it; if a reminder system watches the inbox, let it detect the change rather than requiring a phrase like "done". If you clear it on request, continue straight into any waiting request in the same turn.
-
 **Robust goal queries.** In a database-backed planning system, use stable field identifiers rather than display names, and the system's documented date functions rather than raw string comparisons, which can silently match nothing. Inspect the schema when a query errors.
 
 **Tick lists.** When the user must clear several saved items themselves, mirror their app's screen in its order, then re-read the list afterwards to confirm:

@@ -4650,7 +4650,7 @@ When uncertain, prefer no record for a simple reply and a record for longer-live
 
 ## 7. Create or update a complete task record
 
-First check for an existing record. Search the user's task system for a distinctive keyword, such as the requester's name or organization. If a record already covers the same ask, update it instead of creating a duplicate:
+First check for an existing record. Search the user's task system for a distinctive keyword, such as the requester's name or organization. Keep the lookup light: match the keyword against titles without regard to case, and return only the title, status, and due date of each match. A broad search that returns every field of every match, long notes included, can overflow on a common word and bury the one record you need. If a record already covers the same ask, update it instead of creating a duplicate:
 
 - Rewrite its notes from scratch rather than appending, because older notes go stale (for example, a line saying no one has replied when replies have since arrived).
 - Move the due date and raise the priority if new deadlines or reminders have come in since it was filed.
@@ -4703,7 +4703,7 @@ If no record was created, separate briefing from deliverable and keep the delive
 
 Nothing should appear after the draft reply.
 
-**Invented example.** Tomas Reyke, a volunteer coordinator at the fictional Lanternfield Reading Trust, asks in a thread how many people attended last spring's workshop and whether the user would co-host the next one. A topic search shows a colleague asked the same attendance question in another channel. The workflow classifies this as a reply owed, finds the headcount in the pre-event logistics email, drafts one answer and points the second asker to it, and marks the co-hosting question `[FILL IN: willing to co-host? dates that work]`. Because the user must decide on co-hosting and the next workshop has a date, a record is needed. A search turns up an older task titled "Reply to Lanternfield about workshop" whose notes say no one has replied yet, so the workflow rewrites those notes, sets the due date to the planning call, and raises the priority. The metadata line reads: "Updated existing task: high priority, due before the planning call, a few minutes of review remaining."
+**Invented example.** Tomas Reyke, a volunteer coordinator at the fictional Lanternfield Reading Trust, asks in a thread how many people attended last spring's workshop and whether the user would co-host the next one. A topic search shows a colleague asked the same attendance question in another channel. The workflow classifies this as a reply owed, finds the headcount in the pre-event logistics email, drafts one answer and points the second asker to it, and marks the co-hosting question `[FILL IN: willing to co-host? dates that work]`. Because the user must decide on co-hosting and the next workshop has a date, a record is needed. A title-only search for "lanternfield" turns up an older task titled "Reply to Lanternfield about workshop" whose notes say no one has replied yet, so the workflow rewrites those notes, sets the due date to the planning call, and raises the priority. The metadata line reads: "Updated existing task: high priority, due before the planning call, a few minutes of review remaining."
 
 ## 9. Learn from what the user actually sends
 
@@ -4738,7 +4738,7 @@ Before finishing, check:
 - Did I draft or prepare the useful work?
 - Did I avoid sending, approving, or committing externally?
 - Are unsupported facts and links clearly marked rather than guessed?
-- If a record was needed, did I check for an existing one and update it instead of duplicating?
+- If a record was needed, did I check for an existing one with a light, title-only lookup and update it instead of duplicating?
 - Does any record have fresh notes, full context, verified fields, formatting that renders correctly, and specific remaining steps?
 - Is the deliverable the final block of my report?
 
@@ -4749,7 +4749,7 @@ These help when your assistant has connected tools.
 - **Parsing message links.** Many messaging tools encode the conversation ID and a message timestamp in the link, plus a separate parent identifier when the message is a thread reply. Use the parent identifier to fetch the whole thread. If an exact-timestamp lookup returns nothing, query a small window around it.
 - **Recovering identities.** If sender names come back blank, recover them from mentions in the text or by looking up the user ID.
 - **Building an evidence base.** For references or feedback, searching for messages a person authored can surface concrete examples of their actual work.
-- **Finding duplicates.** If your task system supports search, query the title and notes fields for the requester's name or organization before creating anything. Use the update operation on a match rather than deleting and recreating, so links and history are preserved.
+- **Finding duplicates.** If your task system supports filtered queries, prefer a list query with a case-insensitive filter on the title field (lowercase both the keyword and the title) and request only the title, status, and due date fields. Avoid general search operations that return every field of every match, notes included, since they can overflow on a common word. Use the update operation on a match rather than deleting and recreating, so links and history are preserved.
 - **Staging drafts.** If authorized, stage the reply as an unsent draft in the right thread so finishing is one click, and keep the same text in the task notes. Check how the tool renders lists; some need a blank line before a list or the items show as plain text.
 - **Scheduled review.** If the environment supports delayed reminders, schedule the step 9 check after a delay you choose, adjusted for working hours and urgency. The reminder should name each staged draft, its conversation location, and where the draft text is stored, and allow a couple of follow-up checks at growing intervals before stopping.
 - **Shared lesson rules.** If you maintain several workflows, keep one short shared note on where lessons go and have each workflow read it before self-editing.
@@ -4947,8 +4947,6 @@ Keeping one-off fixes out of the core workflow stops it from bloating into a lis
 - Writing every run's lesson into the core workflow instead of the place it belongs.
 
 ## Optional extras
-
-**Single-item mode.** When a reminder or the user hands over one item, such as the oldest unhandled email, skip goals, sorting, and the opening message, and read only that item and the context it needs. Treat it as one do-now item with a recommended bucket and next action. When it is handled, tell the user which inbox action clears it; if a reminder system watches the inbox, let it detect the change rather than requiring a phrase like "done". If you clear it on request, continue straight into any waiting request in the same turn.
 
 **Robust goal queries.** In a database-backed planning system, use stable field identifiers rather than display names, and the system's documented date functions rather than raw string comparisons, which can silently match nothing. Inspect the schema when a query errors.
 
@@ -5598,7 +5596,7 @@ Use the first route that fits. Do not skip ahead.
 
 1. **Direct interface.** A documented API, export, integration, or plain form endpoint. Look in the service's documentation, the page source (form actions, embedded data), or the requests the page makes. Search and booking widgets often sit on a plain request that is easier to call than the widget is to drive.
 2. **Isolated headless browser.** The default for anything that does not need the user's identity: public forms, extraction, UI testing, screenshots. It never touches the user's own browser. If a site has no API and plain requests come back empty or as a placeholder, the content needs scripts to render, so move to this route.
-3. **The user's signed-in visible browser.** Only when the task truly needs the user's live session. Never use it for convenience; anything that works headless stays headless.
+3. **The user's signed-in visible browser.** Only when the task truly needs the user's live session, for example when a signed-in view shows details that a logged-out view hides. Never use it for convenience; anything that works headless stays headless.
 
 **Limits.** Do not use undocumented endpoints to get around access controls, terms, rate limits, or anti-abuse systems. In a signed-in session, do not change anything by calling internal endpoints from page scripts; such requests can end the session. Reading state the page already holds is lower risk.
 
@@ -5634,6 +5632,7 @@ Before navigating deeply, identify the target, what will change, the minimum inf
 
 - **Reversible changes** the user asked for can proceed after normal verification.
 - **Irreversible or high-impact actions** need a pre-action record and confirmation unless the user already authorized that exact action: payments, bookings, sends, invitations, publishing, deletions, ownership or access changes, syncing data to another system, anything labeled "cannot be undone."
+- **Reading can leave a visible footprint.** Some sites show other people that the user's account viewed them, opened a message, or saw a post. Even a read-only task like that needs the user's clear yes for the task, given once up front.
 - **Autosaving forms have no separate submit.** Each edit can count as final the moment you make it. Settle the values and any approval before you start, and leave a field empty until you are sure of it.
 - **Credentials stay with the user.** Set up everything around a key or password, then give exact steps to enter it. Never move secrets by automated copy and paste; a copy button can appear to work while the clipboard holds older text.
 
@@ -5656,6 +5655,7 @@ Watch for:
 - **Hidden sync fields and wrappers.** A hidden input beside a visible editor looks fillable, but the form reads the visible editor. Follow the label relationship to the real element.
 - **Unstable order.** Never address fields by position; use labels or visible text.
 - **Partial page text.** Extraction can skip panels or include hidden labels, so a status word in the text (or its absence) is not proof. Check a screenshot.
+- **Oversized pages.** A long page's full text can be cut off or withheld by the tool. Go to the dedicated sub-page for the section you need, if one exists, and use a small extractor that returns only the fields the task needs.
 - **Warnings about wider effects.** If a page warns that its action will reset broader settings, leave and find the narrower path.
 
 ## 7. Use the right interaction for each control
@@ -5722,6 +5722,9 @@ A click is not proof. Look for a success message, a reference number, a new reco
 | Wrong account or permission denied | Last-used profile or missing role | Select the profile directly; ask the user to sign in; re-verify. |
 | Tab freezes; clicks and screenshots time out | Native dialog or blocking pop-up | Reload; read the message safely or ask the user. |
 | Clicks do nothing or reads come back empty or cut off | Panel ignores input; layout shifted; output truncated | Wait, re-locate, read in slices, undo stray changes. |
+| Full page text is too large or the tool withholds it | Long page exceeds what the tool returns | Open the section's own sub-page and extract only the needed fields. |
+| Logged-out view shows only a name or summary | Details are visible only when signed in | Confirm the task justifies a signed-in visit, then use the signed-in route. |
+| A saved address is dead or now shows a different item | Page removed, renamed, or redirected | Confirm identity on the page itself; record "not found" rather than guessing. |
 | Plain requests return an empty or placeholder response | Content renders only with scripts; no API | Use the headless browser instead. |
 | Top search hit is a related but different item (another format, edition, or companion guide) | Search ranks variants above the original | Confirm title, creator, format, and identifier on the item's own page before acting. |
 | Search results promise something the item's own page does not confirm | Listing filters are approximate | Check each candidate's own detail or calendar before acting. |
@@ -5737,6 +5740,7 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 - [ ] The least invasive suitable route was used.
 - [ ] Visible-browser use was announced and kept to a fresh window or tab.
 - [ ] Account, environment, and target were verified before any write.
+- [ ] Actions visible to other people, even read-only ones, had the user's yes.
 - [ ] Controls were inspected first and addressed by label, not position.
 - [ ] Every change was read back, including autosaved values from a second view.
 - [ ] The pre-submit gate passed, and irreversible actions had a record and authorization.
@@ -5751,7 +5755,7 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 
 **Native confirmation dialogs.** If a dialog freezes the tab, reload, override the page's confirm function to record the message and decline, then read it. Accept only the exact intended message, and reapply after any reload.
 
-**Batches.** Use separate tabs, each with the full brief, at a modest concurrency you choose. Background tabs may not render fully, so bring an item into view before capturing it. For checking many candidates, a background script that loops and records each result beats clicking one by one; keep the request rate polite.
+**Batches.** Use separate tabs, each with the full brief, at a modest concurrency you choose. Background tabs may not render fully, so bring an item into view before capturing it. For checking many candidates, a background script that loops and records each result beats clicking one by one; keep the request rate polite. When reading many similar pages, reuse one compact extractor, process them in small batches (size is adjustable), and keep a list of dead or redirected addresses to report at the end.
 
 **Apps without a full API.** Some apps expose editor or configuration state to page scripts; reading it can be faster than driving slow views, but it changes between versions. Validate edits first and apply them in one step so a failure cannot leave a half-edited autosaved draft. For slow log dashboards, repeat the page's own read-only query over small time windows (size is adjustable) and add up the results.
 

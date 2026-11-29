@@ -129,7 +129,7 @@ When uncertain, prefer no record for a simple reply and a record for longer-live
 
 ## 7. Create or update a complete task record
 
-First check for an existing record. Search the user's task system for a distinctive keyword, such as the requester's name or organization. If a record already covers the same ask, update it instead of creating a duplicate:
+First check for an existing record. Search the user's task system for a distinctive keyword, such as the requester's name or organization. Keep the lookup light: match the keyword against titles without regard to case, and return only the title, status, and due date of each match. A broad search that returns every field of every match, long notes included, can overflow on a common word and bury the one record you need. If a record already covers the same ask, update it instead of creating a duplicate:
 
 - Rewrite its notes from scratch rather than appending, because older notes go stale (for example, a line saying no one has replied when replies have since arrived).
 - Move the due date and raise the priority if new deadlines or reminders have come in since it was filed.
@@ -182,7 +182,7 @@ If no record was created, separate briefing from deliverable and keep the delive
 
 Nothing should appear after the draft reply.
 
-**Invented example.** Tomas Reyke, a volunteer coordinator at the fictional Lanternfield Reading Trust, asks in a thread how many people attended last spring's workshop and whether the user would co-host the next one. A topic search shows a colleague asked the same attendance question in another channel. The workflow classifies this as a reply owed, finds the headcount in the pre-event logistics email, drafts one answer and points the second asker to it, and marks the co-hosting question `[FILL IN: willing to co-host? dates that work]`. Because the user must decide on co-hosting and the next workshop has a date, a record is needed. A search turns up an older task titled "Reply to Lanternfield about workshop" whose notes say no one has replied yet, so the workflow rewrites those notes, sets the due date to the planning call, and raises the priority. The metadata line reads: "Updated existing task: high priority, due before the planning call, a few minutes of review remaining."
+**Invented example.** Tomas Reyke, a volunteer coordinator at the fictional Lanternfield Reading Trust, asks in a thread how many people attended last spring's workshop and whether the user would co-host the next one. A topic search shows a colleague asked the same attendance question in another channel. The workflow classifies this as a reply owed, finds the headcount in the pre-event logistics email, drafts one answer and points the second asker to it, and marks the co-hosting question `[FILL IN: willing to co-host? dates that work]`. Because the user must decide on co-hosting and the next workshop has a date, a record is needed. A title-only search for "lanternfield" turns up an older task titled "Reply to Lanternfield about workshop" whose notes say no one has replied yet, so the workflow rewrites those notes, sets the due date to the planning call, and raises the priority. The metadata line reads: "Updated existing task: high priority, due before the planning call, a few minutes of review remaining."
 
 ## 9. Learn from what the user actually sends
 
@@ -217,7 +217,7 @@ Before finishing, check:
 - Did I draft or prepare the useful work?
 - Did I avoid sending, approving, or committing externally?
 - Are unsupported facts and links clearly marked rather than guessed?
-- If a record was needed, did I check for an existing one and update it instead of duplicating?
+- If a record was needed, did I check for an existing one with a light, title-only lookup and update it instead of duplicating?
 - Does any record have fresh notes, full context, verified fields, formatting that renders correctly, and specific remaining steps?
 - Is the deliverable the final block of my report?
 
@@ -228,7 +228,7 @@ These help when your assistant has connected tools.
 - **Parsing message links.** Many messaging tools encode the conversation ID and a message timestamp in the link, plus a separate parent identifier when the message is a thread reply. Use the parent identifier to fetch the whole thread. If an exact-timestamp lookup returns nothing, query a small window around it.
 - **Recovering identities.** If sender names come back blank, recover them from mentions in the text or by looking up the user ID.
 - **Building an evidence base.** For references or feedback, searching for messages a person authored can surface concrete examples of their actual work.
-- **Finding duplicates.** If your task system supports search, query the title and notes fields for the requester's name or organization before creating anything. Use the update operation on a match rather than deleting and recreating, so links and history are preserved.
+- **Finding duplicates.** If your task system supports filtered queries, prefer a list query with a case-insensitive filter on the title field (lowercase both the keyword and the title) and request only the title, status, and due date fields. Avoid general search operations that return every field of every match, notes included, since they can overflow on a common word. Use the update operation on a match rather than deleting and recreating, so links and history are preserved.
 - **Staging drafts.** If authorized, stage the reply as an unsent draft in the right thread so finishing is one click, and keep the same text in the task notes. Check how the tool renders lists; some need a blank line before a list or the items show as plain text.
 - **Scheduled review.** If the environment supports delayed reminders, schedule the step 9 check after a delay you choose, adjusted for working hours and urgency. The reminder should name each staged draft, its conversation location, and where the draft text is stored, and allow a couple of follow-up checks at growing intervals before stopping.
 - **Shared lesson rules.** If you maintain several workflows, keep one short shared note on where lessons go and have each workflow read it before self-editing.
