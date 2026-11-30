@@ -41,7 +41,7 @@
 <li>Before an early-morning cutoff in the user&#39;s local time, process the previous day.</li>
 <li>Otherwise, process the current day.</li>
 </ul>
-<p>State the scope once, with the full weekday name, for example: &quot;Scanning meetings for Thursday 23 Apr.&quot;</p>
+<p>State the scope once, with the full weekday name, for example: &quot;Reviewing meetings for Thursday 13 Mar.&quot;</p>
 <p>Check every place where the user&#39;s meeting records live, not just the main one. Many people keep a shared team meeting space, a separate private space for sensitive calls or internal one-to-ones, and sometimes a restricted space for a specific function, such as a hiring space that holds reference calls. When a new category of meeting moves to its own space, add that space to the sweep, or those meetings will silently drop out. Sources can differ in how they filter: one may already show only meetings the user attended, while another needs a direct query by date. Query each source for the selected scope, merge the results, and remove any meeting that appears in more than one.</p>
 <p>For each meeting, collect:</p>
 <ul>
@@ -50,7 +50,7 @@
 <li>Attendees, only as needed to identify ownership.</li>
 <li>Transcript, notes, summary, and relevant linked context.</li>
 </ul>
-<p>Report a compact count before processing, such as &quot;7 meetings on 23 Apr.&quot; Do not infer actions from a title alone.</p>
+<p>Report a compact count before processing, such as &quot;6 meetings on 13 Mar.&quot; Do not infer actions from a title alone.</p>
 <h3>3. Fetch and inspect complete records</h3>
 <p>Fetch full records in parallel where the system supports batching. Do not search for existing tasks yet: first identify the people, topics, and candidate outcomes that make deduplication accurate.</p>
 <p>For long transcripts, use a repeatable search, extraction, or chunking method rather than a truncated preview. Search for commitment language such as:</p>
@@ -189,6 +189,7 @@ Context: [One sentence grounded in the record]
 Option A: [Task to create or update if true]
 Option B: [Skip or alternate task shape]</code></pre>
 <p>Wait for answers. Then create or update the remaining tasks, rerunning the duplicate check if an answer changed the outcome.</p>
+<p>If nobody is present to answer, for example in a scheduled run, do not wait. Follow the unattended rules in Optional extras instead.</p>
 <h3>10. Audit and report</h3>
 <p>Before finishing, verify that:</p>
 <ul>
@@ -202,7 +203,7 @@ Option B: [Skip or alternate task shape]</code></pre>
 <li>Dates, priority, and estimates are plausible.</li>
 <li>Each task links to its source record where appropriate.</li>
 <li>Drafts are ready to send and match the user&#39;s preferences.</li>
-<li>Every uncertain item was asked or explicitly deferred.</li>
+<li>Every uncertain item was asked, recorded for later review, or explicitly deferred.</li>
 </ul>
 <p>Report tersely: meetings reviewed, tasks created or updated with due dates, skipped items with reasons, open questions, and any guidance changes. Keep it plain, with no decoration such as emojis.</p>
 <h3>Optional extras</h3>
@@ -216,4 +217,12 @@ Option B: [Skip or alternate task shape]</code></pre>
 <li>Add any newly created meeting space to the list of sources in step 2.</li>
 </ul>
 <p>Do not turn one-off facts about a person or meeting into permanent rules. Report any changes in one or two bullets.</p>
-<p><strong>Scheduling.</strong> Run the sweep once a day at a time the user chooses. The work typically scales with meeting count, so a heavy day takes longer.</p></article><footer><a href="/skills/LICENSE.txt">CC0</a></footer></main><script>document.querySelector('[data-copy]').addEventListener('click',async function(){try{const text=await fetch(this.dataset.copy).then(r=>{if(!r.ok)throw new Error();return r.text()});await navigator.clipboard.writeText(text);this.textContent='Copied'}catch{this.textContent='Open raw Markdown'}})</script></body></html>
+<p><strong>Scheduling.</strong> Run the sweep once a day at a time the user chooses. The work typically scales with meeting count, so a heavy day takes longer.</p>
+<p><strong>Unattended runs.</strong> When the sweep runs on a schedule or from an automated routine with nobody available to answer, keep a short, separate set of rules that says exactly what changes, and check for it at the start of the run. Sensible adjustable defaults:</p>
+<ul>
+<li>Create only tasks that clearly pass the readiness gate; when in doubt, hold the item rather than guess.</li>
+<li>Never send messages, make introductions, or contact anyone; drafts stay in task notes.</li>
+<li>Instead of waiting for answers, write the batched questions, in the same format as step 9, to one place the user will reliably see, such as a single review task or note for that day.</li>
+<li>Skip structural edits to the workflow; note proposed changes for the user to approve later.</li>
+<li>End with the usual terse report so the user can review the run afterward.</li>
+</ul></article><footer><a href="/skills/LICENSE.txt">CC0</a></footer></main><script>document.querySelector('[data-copy]').addEventListener('click',async function(){try{const text=await fetch(this.dataset.copy).then(r=>{if(!r.ok)throw new Error();return r.text()});await navigator.clipboard.writeText(text);this.textContent='Copied'}catch{this.textContent='Open raw Markdown'}})</script></body></html>

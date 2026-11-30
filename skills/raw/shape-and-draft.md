@@ -10,7 +10,8 @@ Develop an important document by shaping the thinking behind it before writing: 
 ## Quick version
 
 - Before any drafting, tell your assistant who will read the document and what they should understand, decide, or do afterward. Ask it to recommend a form (narrative, strategy, operating agreement, decision memo, scorecard, or hybrid) and explain the tradeoff.
-- Paste in the relevant source material and ask for a short situation brief that separates what the sources establish from what the assistant only infers.
+- Ask it to name two or three kinds of professionals who do this job for a living and what each would do that you did not ask for. Borrow their methods, not their voice.
+- Paste in the relevant source material, raw records rather than summaries where you can, and ask for a short situation brief that separates what the sources establish from what the assistant only infers, and names an outside check on the central claim.
 - Ask for questions in rounds of four to eight, numbered from 1 in every round, one decision per question, with three or four lettered options and the recommended option first, so you can reply in shorthand like `1a, 2c, 3b`.
 - After each round, have it show an updated ledger of what is confirmed, sourced, inferred, open, and corrected, then build the next round from the consequences of your answers. Do at least two rounds for consequential documents.
 - Before drafting, have it check every major planned claim: did you confirm it, does a reliable source establish it, or is it only inferred? For persuasive documents, also ask for the strongest objection from the real audience and confirm the response.
@@ -39,6 +40,8 @@ Start with the change the document needs to produce. Establish:
 
 Do not accept 'write a narrative' or 'make a strategy page' as the goal. Identify the job the document must do.
 
+Then name two or three fields whose practitioners do that job for a living, and note what each would do that the request did not ask for. For example, for a proposal asking the board of the fictional Larkfield Learning Trust to fund a new mentoring program, the lenses might be a grant reviewer who reads hundreds of applications and skips to the budget, an auditor who traces every number back to a record, and a debate coach who prepares the strongest rebuttal before the argument. Borrow their methods, never their voice.
+
 ## 3. Choose the artifact
 
 Recommend the form that best serves the goal:
@@ -55,6 +58,14 @@ Explain the tradeoff and recommend one form. If the choice of form is load-beari
 ## 4. Gather and classify the evidence
 
 Read supplied material first. Follow any stated rules for source selection, authority, and citation. Scale the research to the stakes. For a consequential internal document, look at the authorized sources most likely to hold prior decisions, current definitions, relevant evidence, dissent, constraints, and ownership context.
+
+Before the sweep, answer three questions in a line each:
+
+- What is the rawest material a top practitioner would start from? Prefer records, data, and transcripts over summaries of them.
+- Which of their methods fit here? For example, testing a rule against past cases, comparing groups over time, or checking how similar efforts usually turn out.
+- What, other than the decision-maker or the assistant, could show the central claim is right? This might be an outside dataset, a past result, or an independent reviewer.
+
+Put the first two answers into the research plan and the third into the situation brief.
 
 Apply these rules:
 
@@ -79,6 +90,7 @@ Before the first interview round, give a short situation brief covering:
 - The central tension or missing logic.
 - The artifact you recommend.
 - The important uncertainties that only the decision-maker can resolve.
+- The outside check on the central claim, or a plain statement that none exists.
 
 ## 5. Interview in answer-dependent rounds
 

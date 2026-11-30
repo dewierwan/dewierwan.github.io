@@ -29,6 +29,7 @@ Confirm these once, or use the defaults. All are adjustable. Store them as confi
 | Sources | All the user names | Mark feeds to skip entirely (such as large community groups), feeds that count only when they mention the user, and any read only on request |
 | Delegated actions | None | Named sources where the assistant may clear items after confirmation |
 | Draft destination | Copy-ready text | Saved in-app drafts only where authorized |
+| Automated pre-sort | None | If a scheduled sweep already sorts some sources, see Optional extras |
 
 ## 2. Ground rules
 
@@ -111,7 +112,7 @@ Then go straight into the first non-empty batch in the same message.
 
 Go in bucket order and stop whenever the user wants. Each message shows one batch, or one do-now item, and asks only about what is on screen. End the turn and wait. Answering questions is a decision, not completion: move on only when the user says the batch is done, and until then help them finish it.
 
-**Formatting.** Link every item or person you name, including in recaps and question titles, and link any other conversation the user must visit. Number questions and letter options so the user can reply `1b, 2a`. Never show status by color alone.
+**Formatting.** Link every item or person you name, including in recaps and question titles, and link any other conversation the user must visit. Write each linked item as one compact line starting with a bullet and a bold number, with lettered options inline (**a.**, **b.**), so the user can reply `1b, 2a`; this tends to render more cleanly than nested lists full of links (adjust to your display). When one item needs several questions, give the context and links first, then the questions as a plain numbered list with no links, in a separate message. Never show status by color alone.
 
 **Group by person first.** When one person accounts for several items, show their pile once, split into "needs you", "discussion", and "reading or FYI", and suggest one way to batch it, such as one task or an existing one-to-one.
 
@@ -121,7 +122,7 @@ Go in bucket order and stop whenever the user wants. Each message shows one batc
 4. **Task.** Link, suggested name, due date. Create each one the user says to task.
 5. **No action.** Counts by type, naming only items the user might be surprised to see here.
 
-*Example (fictional).* A friend writes "Still in for Lantern Night?" A search shows it is a Friday supper club dinner planned in a group chat, and the calendar shows a clash. The quick win reads: "[Lantern Night](link): Friday supper club dinner from the group chat; clashes with your evening hold. a) confirm and move the hold, b) decline."
+*Example (fictional).* A friend writes "Still in for Lantern Night?" A search shows it is a Friday supper club dinner planned in a group chat, and the calendar shows a clash. The quick win reads: "• **1.** [Lantern Night](link): Friday supper club dinner from the group chat; clashes with your evening hold. **a.** confirm and move the hold **b.** decline"
 
 **Meetings.** When an item asks for a meeting, check for meetings already booked with that person soon; one often covers the ask. When a do-now item is prep for an upcoming meeting, offer a meeting-prep workflow once the user decides.
 
@@ -185,10 +186,18 @@ Keeping one-off fixes out of the core workflow stops it from bloating into a lis
 - Relaying an ask the user cannot place, or proposing a meeting that already exists.
 - Guessing an owner instead of saying "owner unclear".
 - Inflating a task estimate with other people's time, or forcing a project or area that does not fit.
+- Re-triaging threads a recent automated sweep already sorted, or trusting a stale or failed sweep.
 - Quietly dropping a failed source, inventing links, or taking an undelegated action.
 - Writing every run's lesson into the core workflow instead of the place it belongs.
 
 ## Optional extras
+
+**Scheduled sweeps.** If an automated routine already reads some sources on a schedule, sorts items into these buckets, and drafts the quick ones into a list or dashboard:
+
+- For a routine clear, point the user to that list and stop, offering a fresh sweep if one can be triggered.
+- Run the full workflow for a deep clean, for sources the sweep does not cover, when the user asks for it by name, or when the sweep is stale (older than a threshold the user sets, such as most of a working day) or its last run failed.
+- In a full run, load the sweep's open reply and decision items first. Treat them as already sorted: present them in their buckets in section 7 with their drafts, and do not re-triage those threads. Reading the inboxes then only needs to find what the sweep missed.
+- If you are the sweep itself, with nobody there to answer, follow a separate short reference that says which steps apply unattended and what changes: no questions or MIT check, no writes beyond the sweep's own list, and failures recorded where the user will see them first.
 
 **Robust goal queries.** In a database-backed planning system, use stable field identifiers rather than display names, and the system's documented date functions rather than raw string comparisons, which can silently match nothing. Inspect the schema when a query errors.
 

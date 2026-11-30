@@ -36,9 +36,10 @@ Ask these once, then reuse the answers until the user changes them. Every defaul
 | Planning day and session length | A day the user picks near the end of the week; about an hour |
 | Where goals, tasks, and notes live | Wherever they already live, or the conversation |
 | Calendars and time zone | Which calendar gets work blocks, which gets personal blocks, and which are read-only; whether the task system schedules tasks onto a calendar by itself, and how far ahead it draws; the user's current time zone |
+| Messages waiting | Whether one triage queue already collects replies and decisions from the user's inboxes, or each inbox must be checked |
 | Longer-term goals | The longest active level for the current year, plus the current quarter or month |
 | Working hours and focus window | The hours the user actually works, and when deep work suits them |
-| Thresholds | Slipping goal: deadline moved several times. Stale task: open about a month. Heavy day: more meetings than the user finds workable. Buffer: about a fifth of post-meeting hours. Task size: a few minutes to a few hours |
+| Thresholds | Slipping goal: deadline moved several times. Stale task: open about a month. Heavy day: more meetings than the user finds workable. Buffer: about a fifth of post-meeting hours. Task size: a few minutes to a few hours. Reply backlog: anything due today, or waiting more than a few days |
 
 ## 3. Core principles
 
@@ -97,10 +98,10 @@ After the review, ask: "What must still ship before the new week starts?" That i
 - **Daily signals:** recent ratings, focus hours, or daily plans, if tracked.
 - **Calendar:** meetings per day, heavy and clear days, weekend events, existing focus placeholders, and personal events that limit capacity.
 - **Scheduled task blocks:** if the task system draws tasks onto its own calendar, read that calendar too, read-only, since the scheduler owns it. It shows which task time is already claimed. It may draw fixed tasks further ahead than flexible ones, so a later day that looks empty is not necessarily free, and a block marked done means that task is finished.
-- **Messages (counts only):** old unanswered threads and people waiting for replies.
+- **Messages waiting (counts only):** if the user has one triage queue that sweeps their inboxes and lists replies and decisions owed, read that queue instead of each inbox, plus when it last ran. A sweep older than the user's freshness limit (a few hours is a sensible default) or a failed sweep is a gap to name. Without such a queue, count old unanswered threads and people waiting for replies.
 - **Fixed outside commitments:** events or programs the user runs that start soon.
 
-**Data quality.** Check each source's newest entry first; a feed that stopped is a gap, not behavior, so name every failed or stale source. Treat a surprising zero as a likely gap. A schedule of planned activity is not a record of what was done. Never double count, never average across a gap, and never call something late unless a date proves it.
+**Data quality.** Check each source's newest entry first; a feed that stopped is a gap, not behavior, so name every failed or stale source. Treat a surprising zero as a likely gap. A schedule of planned activity is not a record of what was done. Never double count, never average across a gap, and never call something late unless a real deadline proves it; a passed planned day only means the task needs a new day.
 
 With no connected tools, ask the user for a two-minute summary of their calendar and open work instead.
 
@@ -115,7 +116,8 @@ Include each only when it matters:
 - **Higher plans:** the quarter theme, or a gap. If quarter and month plans are both empty, ask whether to continue without them or pause and set them first. Never pick a stand-in.
 - **Capacity and energy:** ratings, focus hours, meeting load, heavy and clear days, and task time the scheduler has already claimed.
 - **Slipped goals:** by name and move count. At the slip threshold ask: "Is this still the right goal, or is the format, scope, or owner wrong?"
-- **Backlog and people waiting:** overdue and stale work, one to three parked ideas that now fit, who has waited how long. A non-empty saved-for-later list is not a failure; flag only stale or ownerless items.
+- **Backlog:** overdue and stale work, and one to three parked ideas that now fit.
+- **People waiting:** replies and decisions owed, grouped by urgency, with the two or three oldest named by person and days waiting (no message summaries), and when the inboxes were last checked. Call it behind if anything is due today or has waited past the reply-backlog threshold.
 - **Fixed commitments:** outside dates, which beat self-set goals on timing.
 - **Team signals:** a teammate in sustained overload (is clearing their way the real priority?) or new joiners (is onboarding covered?).
 
@@ -176,7 +178,7 @@ For several tasks, show a compact table first, then propose and write each in tu
 |---|---|---|---|---|
 | 1 | Draft budget section of grant application | Tue | 90 min | User |
 
-Check for duplicates, including parked ideas, and update existing work in place, reactivating a parked item rather than creating a copy. Spread due dates in order. Pick estimates from a short fixed ladder of sizes the user chooses. Importance follows the goal's priority, with "critical" reserved for the single blocker; mark urgency "same day" only for outside requests due today.
+Check for duplicates, including parked ideas, and update existing work in place, reactivating a parked item rather than creating a copy. Set the due date to the day the user plans to do the task, spreading dates in order; record a separate deadline only when a real one exists, and leave it blank otherwise. Pick estimates from a short fixed ladder of sizes the user chooses. Importance follows the goal's priority, with "critical" reserved for the single blocker; mark urgency "same day" only for outside requests due today.
 
 ```
 Serves weekly goal: [goal]. Links to: [longer-term goal].
@@ -203,7 +205,7 @@ Show the week as short day-by-day paragraphs first, with open questions at the b
 - **Fresh read:** re-read the calendar, and any scheduler calendar, right before writing. Never duplicate or rename blocks the user made mid-session, and never schedule work over personal events.
 - **Right calendar:** put each approved block where it belongs, using the setup choice. Obviously personal tasks (seeing friends, errands, chores) go on the personal calendar, never the work one.
 - **Propose each slot:** "Grant budget, Tue afternoon (90 min). OK?" Use plain titles. Block longer tasks, hard deadlines, and protected commitments. Flag any block shorter than its estimate and offer longer, split, or smaller.
-- **Catch-up block:** if replies piled up, propose a block for messages.
+- **Catch-up block:** if the replies-and-decisions queue is behind, or a regular update the user owes (such as a weekly team update) is unsent, propose a block of an hour or two to clear it.
 
 ## 14. Write the plan
 
@@ -261,7 +263,7 @@ Hi [name], I'm protecting time for [goal] this week, so I'd like to [skip / move
 
 ### Task triage
 
-Ask whether the user wants to triage overdue tasks themselves. If not, ask which active projects are actually finished (an end date means finished, never a target). Offer stale tasks as one batch to move to a parked idea status. Then go one by one: do this week, done (people forget to close things), defer (important but not urgent gets a dated slot, not the idea list), delegate (confirm the work can leave the user, note who and when), or delete. Write each decision right away.
+Ask whether the user wants to triage overdue tasks themselves. If not, ask which active projects are actually finished (an end date means finished, never a target). Offer stale tasks as one batch to move to a parked idea status. Then go one by one, ordered by urgency, then importance, then age: do this week, done (people forget to close things), defer (important but not urgent gets a dated slot, not the idea list), delegate (confirm the work can leave the user, note who and when), or delete. If an automatic check assigns priority labels, read its stated reason, and keep any label the user changed by hand rather than reverting it. Write each decision right away.
 
 ### Scorecard
 
@@ -281,4 +283,4 @@ If asked, look across recent sessions for repeated corrections. Skip it if priva
 
 ### Structured stores
 
-If goals and tasks live in a database, refer to fields by stable identifiers rather than display names, which drift; status labels can be renamed too, so confirm the current set before filtering or writing. Compute the current year from today's date instead of hard-coding it. A "days since created" field makes a simple slippage signal. Keep source quirks in a reference note consulted only when a number looks wrong, confirm the text format that renders checklists, and batch writes only after decisions are made. If an automatic scheduler places tasks on a calendar, read its calendar but never edit it, write planned times and a pinned flag to the task instead, and leave any fields the scheduler or calendar sync owns untouched.
+If goals and tasks live in a database, refer to fields by stable identifiers rather than display names, which drift; status labels can be renamed too, so confirm the current set before filtering or writing. Compute the current year from today's date instead of hard-coding it. A "days since created" field makes a simple slippage signal. Keep a planned-do-day field separate from a real-deadline field so overdue checks mean something. Keep source quirks in a reference note consulted only when a number looks wrong, confirm the text format that renders checklists, and batch writes only after decisions are made. If an automatic scheduler places tasks on a calendar, read its calendar but never edit it, write planned times and a pinned flag to the task instead, and leave any fields the scheduler, priority check, or calendar sync owns untouched.

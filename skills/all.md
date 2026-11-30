@@ -113,7 +113,7 @@ Before sending the response, verify that:
 
 ---
 name: pressure-test
-description: Finds the weak points in a strategic idea before you commit, through a steelman, assumption tests, a pre-mortem, and a verdict. Use when you say pressure-test this, stress-test this, or am I wrong.
+description: Finds weak points in a strategic idea before you commit: steelman, evidence-tested assumptions, pre-mortem, and verdict. Use when you say pressure-test this, stress-test this, or am I wrong.
 ---
 
 # Pressure-test an idea
@@ -124,9 +124,10 @@ Use this workflow when a decision-maker is leaning toward a strategic direction 
 
 - Restate the idea in its strongest form, and confirm it still means what was intended.
 - List three to five assumptions it depends on, ranked by how much damage each would cause if wrong.
-- Ask five to eight hard questions one at a time, and push back on vague answers before moving on.
-- Imagine the idea failed and name the three most likely reasons, each with an early warning sign.
-- Name who would disagree and what would change the decision-maker's mind. If nothing would, the test has failed.
+- Check each assumption against the rawest evidence available (paste in the actual data, records, or notes, not a summary of them) and mark it holds, breaks, or can't tell.
+- Ask two to four hard questions, one at a time, only about what the evidence left open, and push back on vague answers.
+- Imagine the idea failed and name the three most likely reasons, each with an early warning sign. Name who would disagree.
+- State what would change the decision-maker's mind and what outside signal will show whether the call was right. If nothing would, the test has failed.
 - Give a GREEN, AMBER, or RED verdict and one concrete next action with a verb and an owner.
 
 ## Where this fits
@@ -150,8 +151,9 @@ If the test draws on internal messages, records, research, or feedback about oth
 
 - Be direct. Confidence is not evidence. The goal is to be the colleague who says the idea is weak, not the one who nods.
 - Attack the strongest reasonable version of the idea, not a caricature.
+- Do the research before asking. Anything a source can answer, look up or request in Step 3. Ask the decision-maker only for what only they hold: their judgment, their priorities, and what they would give up.
+- Cite evidence. Point to the source behind every finding. If a prior record contradicts the claim, surface it. Separate facts, inferences, and forecasts.
 - Ask one forcing question at a time. Wait for an answer, assess it, and challenge vague, unsupported, or evasive answers before continuing. Do not present the full question set as a questionnaire, because that invites cherry-picking.
-- Use available evidence: metrics, experiments, research, customer feedback, prior decisions, and relevant stakeholder input. If a prior record contradicts the claim, surface it. Separate facts, inferences, and forecasts.
 - Identify dissenters by relevant role, such as a finance owner, delivery lead, customer representative, domain expert, or skeptical peer. If the decision-maker knows the actual people, ask them to name who would push back. Do not invent their views.
 - Keep it terse. Skip a section only when genuinely irrelevant, and state why: "Skipping: not applicable because [reason]."
 - Write dates in one consistent, unambiguous format.
@@ -166,7 +168,7 @@ If the original framing is already the strongest version, say so and continue. I
 
 ## 2. Identify load-bearing assumptions
 
-List three to five assumptions that must hold. Rank them by the damage caused if wrong, with the most consequential first. These are the targets for the forcing questions. Make assumptions observable where possible.
+List three to five assumptions that must hold. Rank them by the damage caused if wrong, with the most consequential first. These are the targets for the evidence test and the forcing questions. Make assumptions observable where possible.
 
 | Assumption | Type: fact, estimate, or belief | Current support | Damage if wrong | Smallest useful test |
 |---|---|---|---|---|
@@ -174,13 +176,30 @@ List three to five assumptions that must hold. Rank them by the damage caused if
 
 Replace broad statements such as "customers will value this" with a defined behavior, segment, threshold, or willingness-to-pay condition.
 
-## 3. Run forcing questions sequentially
+## 3. Test the assumptions against raw evidence
 
-Ask five to eight questions total, one at a time. Select questions based on the highest-risk assumptions and adapt later questions to the answers.
+Before asking the decision-maker anything, try to break each load-bearing assumption.
+
+- **Find the rawest source.** For each assumption, name the source closest to reality that could confirm or break it: the underlying records, usage or event data, a transcript, the original message thread, signed commitments. Summaries, notes, and someone's account of the data are weaker. Use them only to locate the raw source.
+- **Reproduce the claim.** Turn "we believe X" into "does the data show X?" and check.
+- **Look for the counter-case.** Find a time this organization or someone else tried something similar, and what happened.
+- **Report a status.** Mark each assumption **holds**, **breaks**, or **can't tell**, in one or two lines with the source cited. For "can't tell", name the source that would settle it and why it could not be used.
+
+Right-size the effort: a few targeted checks per assumption, not a full sweep. Show the results before moving to the questions.
+
+In a plain chat assistant with no connected tools, ask the decision-maker to paste the raw material itself (an export, the actual numbers, the original thread) rather than their recollection of it. If it is unavailable, mark the assumption "can't tell" and record what would settle it.
+
+| Assumption | Status | Source | Note |
+|---|---|---|---|
+| [Assumption] | [Holds, breaks, or can't tell] | [Where the evidence came from] | [One-line finding, or what would settle it] |
+
+## 4. Run forcing questions sequentially
+
+Ask two to four questions total, one at a time. Ask only what the evidence test left open and only the decision-maker can answer. Never ask them for a fact a source holds. If the evidence already settled a category, skip it and say so. Adapt later questions to earlier answers.
 
 Possible question categories:
 
-- **Evidence:** What is the strongest evidence for this? What is the strongest evidence against it?
+- **Evidence:** The evidence test found [finding] against this. What do you know that the data does not show?
 - **Falsifiability:** What would need to happen in the next 30 or 90 days to show this is wrong?
 - **Counterfactual:** What similar attempt failed, here or elsewhere, and why is this case materially different?
 - **Opportunity cost:** What valuable work will not happen if resources go here?
@@ -189,9 +208,9 @@ Possible question categories:
 - **Reversibility:** If this is wrong, what does unwinding require in time, money, commitments, trust, or disruption? Weeks, quarters, or years?
 - **Null option:** What happens if no action is taken for the next three months?
 
-The time windows above are adjustable defaults; pick ones that fit the decision's pace. Push for specificity. "I think it will work" is not evidence; ask for observed behavior, data, a comparison, or a credible commitment.
+The time windows and question count are adjustable defaults; pick ones that fit the decision's pace. Push for specificity. "I think it will work" is not evidence; ask for observed behavior, a comparison, or a credible commitment.
 
-## 4. Run a pre-mortem
+## 5. Run a pre-mortem
 
 Assume the initiative failed after a realistic period, often 6 to 12 months. Identify the three most likely failure modes, ordered by likelihood, most likely first. Cover a wrong premise, execution risks, and external conditions where relevant.
 
@@ -201,13 +220,13 @@ Assume the initiative failed after a realistic period, often 6 to 12 months. Ide
 
 A warning sign must appear early enough to permit a course correction, and it should be something the decision-maker can watch for now.
 
-## 5. Surface credible dissent
+## 6. Surface credible dissent
 
-Identify two or three relevant roles that could reasonably disagree and state each role's strongest likely objection. If that perspective has not been sought directly, mark it as an evidence gap. Silence is not agreement.
+First look for objections already on record: in meeting notes, discussion threads, prior decision documents, or feedback. Cite them. Then identify two or three relevant roles that could reasonably disagree and state each role's strongest likely objection. Mark an objection as a guess when no source shows it. If that perspective has not been heard directly, mark it as an evidence gap. Silence is not agreement.
 
 Dissent is not an automatic veto. Its purpose is to reveal constraints, incentives, dependencies, and risks that supporters may miss.
 
-## 6. Define what would change the decision
+## 7. Define what would change the decision
 
 Require the decision-maker to state, in one sentence, the evidence that would reverse or materially alter the position:
 
@@ -215,13 +234,15 @@ Require the decision-maker to state, in one sentence, the evidence that would re
 
 If this cannot be stated, the position is not falsifiable. Mark the pressure-test incomplete or failed rather than approving the idea.
 
-## 7. Give a verdict and handoff
+Then name the outside judge: something other than the decision-maker or the assistant that will show whether the call was right. Good judges include a number by a date, another person's or organization's decision, or a test that runs on its own. If nothing outside can judge it, say so in the verdict.
+
+## 8. Give a verdict and handoff
 
 Choose one verdict and explicitly state the next step:
 
-- **GREEN: proceed to decision.** The steelman survives, core assumptions have credible support, relevant dissent has been addressed, reversal costs are understood, and warning signs have an owner or review mechanism. Create a decision record and commit. For hard-to-reverse or organization-defining decisions, schedule a review point.
+- **GREEN: proceed to decision.** The steelman survives, core assumptions held against the evidence, relevant dissent has been addressed, reversal costs are understood, warning signs have an owner or review mechanism, and an outside judge is named. Create a decision record and commit. For hard-to-reverse or organization-defining decisions, schedule a review point.
 - **AMBER: test first.** The idea may be sound, but one or two high-impact assumptions or objections remain under-investigated. Name the gap and the cheapest credible test, such as one conversation, one document review, a small interview set, a prototype, or a short data-collection period. Run the test, then decide with the gap and its result recorded in the rationale. Do not skip to the decision while the gap is open.
-- **RED: stop, redesign, or reopen options.** A core assumption is weak, downside is unacceptable, or no meaningful falsification criterion can be named. Generate alternatives, redesign the idea, or explicitly defer it with a trigger ("re-examine when [event] happens"). Do not treat RED as approval with caveats, and do not move to a decision on a RED verdict.
+- **RED: stop, redesign, or reopen options.** A core assumption broke in the evidence test or is weak, downside is unacceptable, or no meaningful falsification criterion can be named. Generate alternatives, redesign the idea, or explicitly defer it with a trigger ("re-examine when [event] happens"). Do not treat RED as approval with caveats, and do not move to a decision on a RED verdict.
 
 End with exactly one concrete next action on one line: a verb, an owner, and a deadline when useful. "Think about it" does not count.
 
@@ -230,10 +251,11 @@ End with exactly one concrete next action on one line: a verb, an owner, and a d
 **Short worked example (fictional).** Maplestone Tutoring, an invented nonprofit, is leaning toward launching a paid premium tier.
 
 - Steelman: "A paid tier with live sessions will fund two new free cohorts within a year, provided at least 5% of current learners convert."
-- Top assumption: learners will pay for live sessions. Type: belief. Support: one enthusiastic survey comment. Damage if wrong: high.
-- Forcing question: "What is the strongest evidence against this?" Answer: "Not sure, people seemed keen." Pushback: "Keen is not paying. Has anyone been asked to commit money?"
-- Dissent: the finance lead may object that support costs grow faster than revenue. Not yet consulted, so it is a gap.
-- Mind-change criterion: "I would drop this if fewer than 20 learners pre-register with a deposit by the end of next month."
+- Top assumption: learners will pay for live sessions. Type: belief. Damage if wrong: high.
+- Evidence test: the raw survey export shows 3 of 140 responses mention live sessions, none mention price. Enrollment records show a paid weekend workshop last spring filled 11 of 40 seats. Status: can't tell, leaning against. Settled by a deposit test.
+- Forcing question: "The workshop filled under a third of its seats. What do you know that the records don't show?" Answer: "People seemed keen." Pushback: "Keen is not paying. Has anyone been asked to commit money?"
+- Dissent: meeting notes show the finance lead already flagged support costs growing faster than revenue. Not yet discussed, so it is a gap.
+- Mind-change criterion: "I would drop this if fewer than 20 learners pre-register with a deposit by the end of next month." Outside judge: the deposit count on the pre-registration page.
 - Verdict: AMBER. Next action: "Program lead: open a deposit-based pre-registration page by Friday."
 
 ## Final audit
@@ -242,19 +264,20 @@ Before closing, verify that the output contains:
 
 - a confirmed steelman;
 - three to five ranked load-bearing assumptions;
-- five to eight forcing questions explored sequentially;
+- an evidence status (holds, breaks, can't tell) for each, with sources cited;
+- two to four forcing questions explored sequentially, none asking for facts a source holds;
 - a pre-mortem with early warning signs;
-- credible dissenting roles and objections;
-- a clear mind-change criterion;
+- dissenting roles and objections, with on-record objections cited and guesses marked;
+- a clear mind-change criterion and a named outside judge, or a note that none exists;
 - a GREEN, AMBER, or RED verdict with its next step; and
 - one concrete next action.
 
-Common failures include skipping alternatives, asking every question at once, mistaking confidence for evidence, treating unconsulted stakeholders as aligned, repeating a recent test without new facts, and issuing a favorable verdict without falsifiable criteria or monitoring.
+Common failures include skipping alternatives, asking the decision-maker for facts that were available in a source, trusting a summary over the raw data, asking every question at once, mistaking confidence for evidence, presenting guessed objections as real ones, treating unconsulted stakeholders as aligned, repeating a recent test without new facts, and issuing a favorable verdict without falsifiable criteria, an outside judge, or monitoring.
 
 ## Optional extras
 
-- **Connected sources.** If your assistant can search your document store, chat history, or notes, have it pull prior decisions, metrics, and past attempts relevant to the claim before Step 2, and cite them when they support or contradict an assumption.
-- **Scheduled reviews.** For GREEN verdicts on hard-to-reverse decisions, have your calendar or task tool create a review reminder tied to the mind-change criterion's date.
+- **Connected sources.** If your assistant can search your document store, databases, analytics, chat history, or notes, have it run the Step 3 checks and the Step 6 search for prior objections itself, querying raw records first and citing each finding. Keep a short guide to which source answers which kind of question so lookups stay targeted.
+- **Scheduled reviews.** For GREEN verdicts on hard-to-reverse decisions, have your calendar or task tool create a review reminder tied to the mind-change criterion's date and the outside judge.
 - **Linked workflows.** If you keep separate workflows for generating options, deciding, and building, have each verdict name the exact one to run next so the handoff is automatic.
 - **Improve the workflow over time.** After each run, review the transcript: note any question category that added nothing, any gap the process missed, or any step that ran too long. Before changing anything, decide where each lesson belongs: in the core steps if it should change how every run works, in a separate reference note if it is detailed background or examples, or in a running lessons log if it is a one-off observation worth watching for repetition. If you keep a written rule for sorting lessons this way, check it first. Then update your own copy based on that review rather than on general impressions.
 
@@ -520,10 +543,10 @@ Use this workflow to take a non-trivial build, integration, automation, process,
 
 ## Quick version
 
-- Restate the underlying problem in your own words before discussing solutions: who is affected, what they are trying to do, what happens today, and how much it hurts. If the requested solution does not fit the problem, say so.
+- Restate the underlying problem in your own words before discussing solutions: who is affected, what they are trying to do, what happens today, and how much it hurts. Work from the rawest evidence you have (the user's own words, error messages, records), not a summary of it. If the requested solution does not fit the problem, say so.
 - Decide whether it is worth solving now, and flag any hard-to-reverse choices (data changes, public interfaces, long-lived settings, vendor commitments) for an explicit decision first.
-- Write three to five lightweight evaluation criteria before generating ideas.
-- Generate genuinely different options, always including "do nothing or defer" and a non-code option, plus small and larger technical versions.
+- Write three to five lightweight evaluation criteria before generating ideas. Include at least one check that nobody's opinion decides: a test that runs, a measurement, or what a real user actually does.
+- Generate genuinely different options, always including "do nothing or defer," a non-code option, small and larger technical versions, and one idea borrowed from a field that does this kind of job for a living.
 - Compare options against the criteria in a short table and make one clear recommendation with reasons. Give it directly in the reply.
 - If the user asked for analysis only, stop there. Otherwise, for larger work, give a short plan in the reply and get approval, then implement, verify, and report what was tested and what was not.
 
@@ -560,7 +583,9 @@ If priority or direction is unclear, present the tradeoff and ask the responsibl
 
 ## 3. Research the current context
 
-Read relevant project instructions, architecture notes, repository guidance, service documentation, existing code, tests, operational procedures, and prior attempts. Look for established patterns and reusable components before creating new ones.
+Start from the rawest evidence of the problem you can get: logs, error messages, records, screenshots, or the affected person's own words. Summaries, including your own earlier ones, drop details and add interpretation, so treat them as pointers to the evidence rather than the evidence itself.
+
+Then read relevant project instructions, architecture notes, repository guidance, service documentation, existing code, tests, operational procedures, and prior attempts. Look for established patterns and reusable components before creating new ones.
 
 Identify constraints such as compatibility requirements, deployment practices, ownership boundaries, supported environments, security expectations, observability, and rollback needs. Use established system conventions unless there is a clear reason to change them.
 
@@ -571,10 +596,10 @@ Define explicit, lightweight criteria before generating options. For example:
 - Must preserve existing authentication, privacy, and data behavior.
 - Must fit available time, skills, and maintenance capacity (set the time budget that fits your situation).
 - Should avoid new dependencies, persistent settings, and public surface area.
-- Must have a clear verification method.
+- Must pass at least one outside check that neither the user nor the assistant decides: an automated test that runs, a measurement taken before and after, or what a real user does when they try it.
 - Should be removable or reversible if it fails.
 
-These criteria guide both option generation and selection. Without them, the first plausible idea can win by accident.
+These criteria guide both option generation and selection. Without them, the first plausible idea can win by accident. The outside check matters because criteria judged only by opinion let "done" quietly become "looks fine to us."
 
 ## 5. Generate varied approaches
 
@@ -585,6 +610,9 @@ Generate genuinely different approaches, not small variations of the same design
 3. A small targeted technical change.
 4. A larger integrated solution.
 5. Building, buying, or integrating an existing service.
+6. An approach from another field. State the job as verbs (what must happen for the user), name two or three fields that do that job for a living, and take one candidate approach from them. Borrow their methods, not their persona or vocabulary.
+
+An invented illustration of item 6: for a volunteer group whose members miss shifts, the job is "remind people of a commitment, confirm they will come, and find a replacement when they cannot." Clinic appointment desks, restaurant shift managers, and airline check-in all do this daily. The clinic method of asking for a confirm-or-reschedule reply a couple of days ahead becomes a candidate option.
 
 For ambiguous or complex problems, generate a wider set of candidates before narrowing. Keep each option short: one or two brief paragraphs covering what it is, what it solves, major costs, and key risks.
 
@@ -625,20 +653,21 @@ If `calculate_order_total` raises `AttributeError`, that is a bug. It should fai
 Compare viable options against the criteria from Step 4. Present a concise proposal containing:
 
 - Problem statement and current impact.
-- Evaluation criteria.
+- Evaluation criteria, including the outside check.
 - Viable options and their tradeoffs.
 - One clear recommendation and why it is preferred.
 - Important risks, irreversible consequences, assumptions, and open decisions.
 
-A compact comparison table often helps. An invented example for Fernwood Garden Club, which wants members to stop missing volunteer shifts:
+A compact comparison table often helps. An invented example for Fernwood Garden Club, which wants members to stop missing volunteer shifts. Its outside check: count how many shifts are filled over the next four weeks, compared with the previous four.
 
 | Option | Fits criteria? | Main cost | Main risk |
 |---|---|---|---|
 | Do nothing | Yes, but problem persists | None | Shifts keep going unfilled |
 | Shared calendar plus weekly reminder email | Yes | An hour of setup | Reminders get ignored |
+| Confirm-or-swap reply two days before each shift (borrowed from clinic reminders) | Yes | Someone follows up on non-replies | Extra coordinator effort |
 | Custom sign-up program with text alerts | Partly; adds a new dependency | Days of work, ongoing upkeep | Hard to remove once members rely on it |
 
-Recommendation: the shared calendar with reminders, because it solves the main problem with existing tools and is easy to undo. Revisit a custom program only if missed shifts continue.
+Recommendation: the shared calendar with reminders, adding the confirm-or-swap reply, because together they solve the main problem with existing tools and are easy to undo. Revisit a custom program only if the filled-shift count does not improve.
 
 Keep the proposal direct. Expect the decision-maker to ask questions or iterate before choosing; they may pick a different option.
 
@@ -652,7 +681,7 @@ For larger work, write an implementation plan and get the decision-maker's appro
 
 As with the proposal, give the plan directly in your reply unless the user asks for a shared document; if they do, use the same date-prefixed title with "plan" added (for example, `9 Oct 2026: Solve - topic plan`). Keep the plan visible where the reviewer can read and respond to it, rather than relying on an assistant's built-in planning mode.
 
-Implement the approved solution using project conventions. Run relevant automated tests, static checks, and focused manual verification. Confirm the result against the evaluation criteria, including compatibility, privacy, security, and failure behavior.
+Implement the approved solution using project conventions. Run relevant automated tests, static checks, and focused manual verification. Run the outside check from Step 4, or say when its result will be available if it depends on real use over time. Confirm the result against the evaluation criteria, including compatibility, privacy, security, and failure behavior.
 
 Do not claim success based only on implementation. State what was tested, the results, and what remains unverified. Commit, publish, or deploy changes according to the user's repository and release practices.
 
@@ -661,7 +690,7 @@ Do not claim success based only on implementation. State what was tested, the re
 Report:
 
 - What changed and the user outcome it enables.
-- Verification performed and results.
+- Verification performed and results, including the outside check.
 - Known limitations, risks, and deferred work.
 - Required user actions, rollout steps, or monitoring.
 - References to the proposal, plan, and change set when applicable.
@@ -671,8 +700,11 @@ Keep the handoff focused on outcomes and operationally useful detail. Avoid bury
 ## Common failure modes
 
 - Building exactly what was asked when the request does not solve the real problem.
+- Diagnosing from a summary or paraphrase instead of the raw evidence.
 - Skipping criteria, so the first plausible idea wins.
+- Using only criteria that opinion decides, with no test, measurement, or real user behavior to check against.
 - Offering only technical options, or only variations of one design.
+- Borrowing another field's vocabulary or persona instead of its actual methods.
 - Leaving out "do nothing" when the priority is weak.
 - Presenting several options without a recommendation.
 - Slipping a hard-to-reverse commitment into implementation without an explicit decision.
@@ -701,7 +733,8 @@ Develop an important document by shaping the thinking behind it before writing: 
 ## Quick version
 
 - Before any drafting, tell your assistant who will read the document and what they should understand, decide, or do afterward. Ask it to recommend a form (narrative, strategy, operating agreement, decision memo, scorecard, or hybrid) and explain the tradeoff.
-- Paste in the relevant source material and ask for a short situation brief that separates what the sources establish from what the assistant only infers.
+- Ask it to name two or three kinds of professionals who do this job for a living and what each would do that you did not ask for. Borrow their methods, not their voice.
+- Paste in the relevant source material, raw records rather than summaries where you can, and ask for a short situation brief that separates what the sources establish from what the assistant only infers, and names an outside check on the central claim.
 - Ask for questions in rounds of four to eight, numbered from 1 in every round, one decision per question, with three or four lettered options and the recommended option first, so you can reply in shorthand like `1a, 2c, 3b`.
 - After each round, have it show an updated ledger of what is confirmed, sourced, inferred, open, and corrected, then build the next round from the consequences of your answers. Do at least two rounds for consequential documents.
 - Before drafting, have it check every major planned claim: did you confirm it, does a reliable source establish it, or is it only inferred? For persuasive documents, also ask for the strongest objection from the real audience and confirm the response.
@@ -730,6 +763,8 @@ Start with the change the document needs to produce. Establish:
 
 Do not accept 'write a narrative' or 'make a strategy page' as the goal. Identify the job the document must do.
 
+Then name two or three fields whose practitioners do that job for a living, and note what each would do that the request did not ask for. For example, for a proposal asking the board of the fictional Larkfield Learning Trust to fund a new mentoring program, the lenses might be a grant reviewer who reads hundreds of applications and skips to the budget, an auditor who traces every number back to a record, and a debate coach who prepares the strongest rebuttal before the argument. Borrow their methods, never their voice.
+
 ## 3. Choose the artifact
 
 Recommend the form that best serves the goal:
@@ -746,6 +781,14 @@ Explain the tradeoff and recommend one form. If the choice of form is load-beari
 ## 4. Gather and classify the evidence
 
 Read supplied material first. Follow any stated rules for source selection, authority, and citation. Scale the research to the stakes. For a consequential internal document, look at the authorized sources most likely to hold prior decisions, current definitions, relevant evidence, dissent, constraints, and ownership context.
+
+Before the sweep, answer three questions in a line each:
+
+- What is the rawest material a top practitioner would start from? Prefer records, data, and transcripts over summaries of them.
+- Which of their methods fit here? For example, testing a rule against past cases, comparing groups over time, or checking how similar efforts usually turn out.
+- What, other than the decision-maker or the assistant, could show the central claim is right? This might be an outside dataset, a past result, or an independent reviewer.
+
+Put the first two answers into the research plan and the third into the situation brief.
 
 Apply these rules:
 
@@ -770,6 +813,7 @@ Before the first interview round, give a short situation brief covering:
 - The central tension or missing logic.
 - The artifact you recommend.
 - The important uncertainties that only the decision-maker can resolve.
+- The outside check on the central claim, or a plain statement that none exists.
 
 ## 5. Interview in answer-dependent rounds
 
@@ -960,8 +1004,8 @@ Build a well-sourced context brief on a person, organization, project, topic, or
 
 - Decide how much effort the request deserves: a quick reminder, a standard brief, or a deep dive before a high-stakes decision. Say which one you picked in one line.
 - If the subject is truly ambiguous, such as a bare name or a one-word topic, ask one short clarifying question. Otherwise, proceed.
-- Without connected tools, ask the user to paste what matters: recent emails, chat threads, documents, links, and especially notes from any recent meeting with the subject, which are often the richest source.
-- Organize findings by theme, not by source, and lead with what matters most for the user's next action. Resolve contradictions instead of listing both sides blindly.
+- Without connected tools, ask the user to paste what matters: recent emails, chat threads, documents, links, and especially notes from any recent meeting with the subject, which are often the richest source. For a project or decision, ask for the raw records (data exports, transcripts, logs) ahead of summaries of them.
+- Organize findings by theme, not by source, and lead with what matters most for the user's next action. Resolve contradictions instead of listing both sides blindly, and flag claims that rest only on someone's account.
 - Tie every claim to where it came from (the pasted email, the meeting notes, a link the user gave), placing any link inline on the words that name the source. Never invent a link or a fact.
 - End with a short "Open questions / gaps" list: what no material answered and where the answer probably lives.
 
@@ -1010,6 +1054,10 @@ The subject type tells you which sources matter most.
 
 For hiring matters, focus on role-relevant capabilities, alignment with the role's requirements, and evidence that actually reflects relevant performance.
 
+### Start from the raw records
+
+For a standard or deep gather on a project, topic, or decision, ask before searching: what would a top professional in this field look at first? Put that in the search. Prefer the records themselves, such as database rows, analytics events, meeting transcripts, and code and its history, ahead of what people said about them in chat, email, or a summary document. Chatter shows what people believe; records show what happened. Skip this step for a quick look, and for a person or organization with no data of the user's own behind them.
+
 ### Clarify only when necessary
 
 If the subject is truly ambiguous, ask **one** short clarifying question before searching. A wrong-target search wastes a lot of effort. If the subject is clear, go ahead. The default is to proceed, not to ask.
@@ -1051,6 +1099,8 @@ These apply whatever tools the user has. Apply them fully on deep searches and l
 
 Combine findings into one brief organized by theme, not by tool. Lead with what matters most for the user's next action. Resolve contradictions rather than listing both blindly, for example: "A news profile says they work at Organization A; their dated professional profile says they left in March. The profile is more recent and more likely correct."
 
+Where the records and people's account of them disagree, say so, and note which claims rest only on someone's account. For example: "The team thread describes sign-ups as 'way up', but the [enrollment table](link) shows a small rise. The larger figure rests only on the thread."
+
 **Every sourced claim has a link somewhere in the brief.** A quote without a link is not finished. Write each link inline and in context, as a hyperlink on the words that name the source, for example: "The [program officer's email of 2 May](link) asks for a revised budget." Never paste a bare URL, and do not add a separate sources list at the end. The user should be able to click straight through from the claim to its evidence.
 
 ### Output template
@@ -1066,6 +1116,7 @@ Three to five bullets with the most decision-relevant facts.
 
 ## What we know
 Who or what this is, current state, history. By theme, with inline hyperlinks to evidence.
+Note where records and people's accounts disagree.
 
 ## Relationship / timeline
 (For people and organizations) How the user's organization connects to them; chronology of contact.
@@ -1110,9 +1161,9 @@ The assistant classifies the subject as an organization with an existing relatio
 | Check | Pass condition |
 |---|---|
 | Effort | Tier matches the stakes and is stated in one line |
-| Coverage | Named sources searched; obviously decision-relevant sources, especially recent meeting records, added |
+| Coverage | Named sources searched; obviously decision-relevant sources, especially recent meeting records, added; for standard or deep work on a project, topic, or decision, raw records searched before commentary about them |
 | Evidence | Every sourced claim has a verified link, placed inline on the words naming the source; no bare URLs, no separate sources list, no invented URLs |
-| Conflicts | Contradictions resolved or clearly flagged |
+| Conflicts | Contradictions resolved or clearly flagged; claims resting only on someone's account are marked as such |
 | Gaps | Unavailable or empty relevant sources reported; skipped sources not implied as checked |
 | Delivery | Brief is in the reply as the final block; a separate document only if the user asked for one |
 
@@ -1122,6 +1173,7 @@ The assistant classifies the subject as an organization with an existing relatio
 |---|---|
 | Searching every system for a quick question | Choose the lighter tier and offer to go deeper |
 | A one-source answer to a high-stakes request | Classify the subject and cover its source cluster |
+| Building the picture from chatter about the records | Start from the raw records; flag claims that rest only on someone's account |
 | Missing what was said in a recent meeting | Read the meeting record when one appears |
 | Trusting stale profiles, notes, or memory | Cross-check against dated, current sources |
 | Reading only part of a document or record | Open hidden sections, tabs, and threads |
@@ -2324,13 +2376,14 @@ Then gather what exists, in one pass (or ask the user to paste it):
 
 - the day's calendar, including personal commitments that shape real free time (read them; never move them);
 - this week's goals and any plan already made for this day;
-- tasks overdue or due on the target day;
+- tasks overdue or due on the target day, including any notes already prepared on them;
+- replies and decisions waiting on the user, if a list or program collects them;
 - how the previous day went against its plan;
 - recent day ratings, energy notes, or sleep, if the user keeps them.
 
 Absence is not evidence. An open-tasks list says nothing about what shipped, so on a same-day "what now?" run, look at today's tasks in every status, including done. An empty query is not proof of a clear day either; check the filter before reporting "no overdue tasks".
 
-If the user keeps a journal or notes marked off limits, don't read them, even for context. If a source fails, say which one and plan from what the user tells you. If there are no weekly goals, ask: "Plan the week first, or proceed without weekly goals?" If you proceed, tie the MIT to a longer-range goal and flag the gap. Never invent goals.
+If the user keeps a journal or notes marked off limits, don't read them, even for context. If a source fails or looks stale, say which one and plan from what the user tells you. If there are no weekly goals, ask: "Plan the week first, or proceed without weekly goals?" If you proceed, tie the MIT to a longer-range goal and flag the gap. Never invent goals.
 
 ## 2. Check the previous day
 
@@ -2353,7 +2406,7 @@ Every dropped item gets a decision now: carry, push, retire, or delegate. When t
 
 ## 3. Brief and set the load
 
-Give a short brief, about eight bullets at most: target day, weekly goals, whether the weekly plan already mapped this day, meeting load (count timed events, not labels like "focus day") and the biggest open window, overdue and due counts, and anything notable from recent days. Ask one question about energy and wait.
+Give a short brief, about eight bullets at most: target day, weekly goals, whether the weekly plan already mapped this day, meeting load (count timed events, not labels like "focus day") and the biggest open window, overdue and due counts by urgency, replies and decisions waiting (how many are urgent, and when the inboxes were last checked), and anything notable from recent days. Don't skip the waiting-items line, even when it is zero. Ask one question about energy and wait.
 
 **Lighter plan after rough days.** If recent days were low, focus time was thin, or the user reports exhaustion or overwhelm, change the proposal, don't just flag it: "Given the last few days, I'm proposing one MIT, nothing else, and an earlier stop. Ok?" The user picks what counts as a rough stretch.
 
@@ -2384,16 +2437,20 @@ Two MITs? Merge, demote one to supporting, or defer. Four principles cover most 
 |---|---|
 | Recovery (ill or depleted) | Rest by default, what to cancel, at most two things that can't wait, and "don't catch up on yesterday" under NOT today. |
 | Meeting-heavy or attending an event | One key meeting or conversation plus the artifact it produces, or simply "be present"; deep work moves to the next open day. |
-| Inbox or triage day | A short cap per item; bigger items get a reply with a date and a new task. |
+| Inbox or triage day | Work through the list of waiting replies and decisions with a short cap per item; bigger items get a reply with a date and a new task. |
 | Week not yet planned | Weekly planning is the MIT, early. |
 
 Then agree up to two **supporting** outcomes.
 
 ## 5. Triage overdue tasks
 
-Look only at tasks overdue or due on the target day, sorted by importance then due date. For each: **do today, done, punt, delegate, or delete.** Record each decision as it is made; note who and when for a delegation. If a long list is wearing the user down, offer one bulk move for low-importance items.
+Look only at tasks overdue or due on the target day, sorted by urgency, then importance, then time estimate. If a program or earlier review set those labels and left a reason, quote the reason rather than re-arguing it. If the user disagrees, change the label and move on; a good priority check respects a manual override for a while instead of resetting it the next day. If an assistant already prepared notes on a task, read them before discussing it.
 
-Flag chronic slips. A task open longer than the user's chosen threshold gets: "This has been open N days. Still real, or reshape, delegate, or drop?" Age since creation is a more honest slip signal than due date, especially if open tasks roll forward automatically.
+Keep two dates apart: the **do date** (the day the user plans to work on it) and the **deadline** (a real external due date, often empty). An overdue do date means the plan slipped; a passed deadline is a real problem. Treat them differently.
+
+For each task: **do today, done, punt, delegate, or delete.** Record each decision as it is made; note who and when for a delegation. If a long list is wearing the user down, offer one bulk move for low-importance items.
+
+Flag chronic slips. A task open longer than the user's chosen threshold gets: "This has been open N days. Still real, or reshape, delegate, or drop?" Age since creation is a more honest slip signal than do date, especially if open tasks roll forward automatically.
 
 ## 6. Cut meetings
 
@@ -2464,6 +2521,7 @@ If the user skips calendar and task updates, still write the plan; the next revi
 - **Going soft.** Be direct: "You named this yesterday too. What's different today?" Call a topic a topic, not an outcome.
 - **Stale snapshot.** If the user edits the calendar mid-session, re-read before touching it.
 - **Reading absence as failure.** Check every status, or ask, before calling an item unfinished.
+- **Confusing do date with deadline.** A task that rolled forward is not necessarily late; check whether a real deadline exists.
 
 ## Worked example
 
@@ -2476,9 +2534,10 @@ The assistant proposes one: "Launch copy final and sent to the designer by early
 - **Run modes.** Switch from the full flow when the user signals it, and say which steps you skipped. *Fast mode:* the user gives an ordered list; write it in their order around fixed commitments and keep a two-line pre-mortem. *Bedtime-bound:* one proposal with at most three numbered questions, then write. *Going to sleep:* ask nothing; use the blocks they already set; save the plan with a self-contained first line and list open choices as pending.
 - **Forward flags.** For a deadline that can't fit tomorrow but must land within a few days, add a plan section naming the due date, how long it has been open, and which day's plan must surface it.
 - **Working with an auto-scheduler.** Some setups use a program that turns tasks into calendar blocks. There, protecting time means pinning the agreed slot on the task (planned start and end, with the time zone offset, plus a "pinned" marker) and letting the scheduler draw the block and fit other tasks around it. It places those other tasks only in time that is free on both the work and personal calendars, inside a daily working window the user sets, so keep personal commitments on the calendar the scheduler can see. Work with no task gets one first: a short name, due on the target day, and a time estimate. Treat the scheduler's calendar as read-only, don't hand-create or rename blocks for task work, and leave fields it or a time tracker fills in alone. Only non-task items, such as meetings or exercise, go on the calendar directly. A block the user dragged into place there already counts as pinned. The scheduler may take a few minutes to redraw, so re-read before confirming. When checking the previous day, its blocks show what was scheduled, and a done marker shows what finished.
+- **Automatic priority labels.** If a program sets task urgency and importance, have it store a short reason with each label so the plan can quote it, and let manual changes stick for a set period you choose before the program reconsiders them.
 - **Date queries in connected databases.** Filter with the tool's date functions (same day, before, after) rather than text comparisons, and express "due by day X" as "due before the day after X". Comparing a date field with a plain string can return nothing without any error.
 - **Sleep data.** Trackers often file a night under the bedtime date, so last night usually carries yesterday's date. When two sources record the same night, use the one the user trusts more. No record usually means the sync is behind.
-- **Connected signals.** With connected tools, add to the brief: old unanswered email, stale saved action items, and messages awaiting a reply (sender, channel, and age only). Long-waiting items make strong supporting candidates; if a source is down, name it. Because these touch other people's messages, use them only for the user's own planning with clear authorization, read the minimum needed, leave out unrelated or sensitive details, and keep results in the private plan.
+- **Connected inbox signals.** If a program sweeps the user's email and chat into one list of replies and decisions, read that list and its last-run status instead of each inbox separately. Brief the count, how many are urgent, and when the sweep last ran; if it is older than a threshold you choose or part of it failed, say so and offer to rerun it. Without such a program, a quick look at long-waiting messages (sender, channel, and age only) does the same job, and long-waiting items make strong supporting candidates. Because these touch other people's messages, use them only for the user's own planning with clear authorization, read the minimum needed, leave out unrelated or sensitive details, and keep results in the private plan.
 - **Tidy idle sessions.** If your setup can list long-idle assistant sessions, list them at the NOT today step, recommend closing finished ones, and close only those the user names. Skip this when the user is going to sleep.
 - **Improve the workflow.** After each run, quietly note what went wrong or what the user corrected. Put general rules into this workflow by folding them into an existing rule, tool details and long day-shape guides into a separate reference note, and one-off incidents into a short dated log. Consolidate before the workflow grows past a length you choose.
 
@@ -2494,7 +2553,7 @@ Use this at the end of the day to see honestly what happened, name one win and o
 
 ## Quick version
 
-- Ask the user to paste or list what they planned today, what they actually did (calendar, task list, or a quick narration), anything they promised someone, and anything still open. A rough list is enough.
+- Ask the user to paste or list what they planned today, what they actually did (calendar, task list, or a quick narration), anything they promised someone, and anything still open or waiting on them. A rough list is enough.
 - Play the day back in a few neutral lines: plan vs reality and the biggest drift. Point out any untracked promises ("I'll send...") and ask which to keep. Let the user correct anything.
 - Open with one specific observation about the day, then let the user talk.
 - Ask for a rating only after the context is on the table, plus a one-line reason.
@@ -2513,10 +2572,13 @@ Collect everything in one batch before asking anything, so the conversation is n
 - any log of what the user actually did, and any personal calendar;
 - tasks completed, plus open tasks (for the commitments check);
 - messages and documents the user sent or edited, and meeting notes if they keep them;
+- the user's waiting list of replies and decisions they owe, if they keep one, including items cleared today;
 - the user's own AI assistant conversations from that day, if available;
 - the last few day ratings, for the streak check.
 
-**No connected tools?** Ask for the same material in one message: "Paste or list your plan for today, what you actually did, anything you finished, sent, or promised, and any loose ends. A quick narration works too."
+If the user keeps a single waiting list that already sweeps their email, chat, and documents, read that list for open items instead of combing each inbox separately. One trusted source beats several partial ones, and it avoids double-counting.
+
+**No connected tools?** Ask for the same material in one message: "Paste or list your plan for today, what you actually did, anything you finished, sent, or promised, and any loose ends or things still waiting on you. A quick narration works too."
 
 If no plan was written, use the first stand-in with substance: a rough day-shape in the user's notes, yesterday's forecast, a priority list from earlier in the conversation, or goal-tagged calendar blocks. Say once which one you used. A planned catch-up day is not a miss.
 
@@ -2530,7 +2592,7 @@ Before any reflective question, show a plain-language overview of about 10 to 15
 
 - **Plan vs reality:** three to five neutral sentences naming the biggest drift. Show, don't judge.
 - **By source:** meetings with any key decision, focus blocks planned (calendar and scheduled task blocks) vs what the activity log shows was used, tasks shipped, messages sent grouped by person or channel, documents touched, and up to three themes from AI conversations. Drop empty categories.
-- **Open loops:** at most three items likely to rattle tonight.
+- **Open loops (optional):** what was cleared today, what's still waiting, and at most three items likely to rattle tonight, most urgent first.
 
 In plain chat, the overview is the user's own list played back, tidied and compared against the plan.
 
@@ -2621,7 +2683,7 @@ The latest instruction wins: "I just want to sleep" overrides an earlier "review
 
 ## Worked example
 
-Alex planned to finish the product launch email. The overview shows the morning went to customer replies and the email was started late but not sent. The commitments check finds "I'll send Jordan the pricing sheet" with no matching task; Alex asks for it as a task due Thursday.
+Alex planned to finish the product launch email. The overview shows the morning went to customer replies and the email was started late but not sent. Alex's waiting list shows four replies cleared today and two still open. The commitments check finds "I'll send Jordan the pricing sheet" with no matching task; Alex asks for it as a task due Thursday.
 
 The assistant opens: "The launch email block went to customer replies. Did those need to happen today?" Alex says about half did; the rest felt easier than the email. That is backlog plus some avoidance, and the lever logged is a single-task first hour. Rating: slightly below neutral. Win: the email has a full draft. Drain: the inbox pull. Offload: "launch date still unconfirmed with the team". Saved in under ten minutes.
 
@@ -2673,9 +2735,10 @@ Ask these once, then reuse the answers until the user changes them. Every defaul
 | Planning day and session length | A day the user picks near the end of the week; about an hour |
 | Where goals, tasks, and notes live | Wherever they already live, or the conversation |
 | Calendars and time zone | Which calendar gets work blocks, which gets personal blocks, and which are read-only; whether the task system schedules tasks onto a calendar by itself, and how far ahead it draws; the user's current time zone |
+| Messages waiting | Whether one triage queue already collects replies and decisions from the user's inboxes, or each inbox must be checked |
 | Longer-term goals | The longest active level for the current year, plus the current quarter or month |
 | Working hours and focus window | The hours the user actually works, and when deep work suits them |
-| Thresholds | Slipping goal: deadline moved several times. Stale task: open about a month. Heavy day: more meetings than the user finds workable. Buffer: about a fifth of post-meeting hours. Task size: a few minutes to a few hours |
+| Thresholds | Slipping goal: deadline moved several times. Stale task: open about a month. Heavy day: more meetings than the user finds workable. Buffer: about a fifth of post-meeting hours. Task size: a few minutes to a few hours. Reply backlog: anything due today, or waiting more than a few days |
 
 ## 3. Core principles
 
@@ -2734,10 +2797,10 @@ After the review, ask: "What must still ship before the new week starts?" That i
 - **Daily signals:** recent ratings, focus hours, or daily plans, if tracked.
 - **Calendar:** meetings per day, heavy and clear days, weekend events, existing focus placeholders, and personal events that limit capacity.
 - **Scheduled task blocks:** if the task system draws tasks onto its own calendar, read that calendar too, read-only, since the scheduler owns it. It shows which task time is already claimed. It may draw fixed tasks further ahead than flexible ones, so a later day that looks empty is not necessarily free, and a block marked done means that task is finished.
-- **Messages (counts only):** old unanswered threads and people waiting for replies.
+- **Messages waiting (counts only):** if the user has one triage queue that sweeps their inboxes and lists replies and decisions owed, read that queue instead of each inbox, plus when it last ran. A sweep older than the user's freshness limit (a few hours is a sensible default) or a failed sweep is a gap to name. Without such a queue, count old unanswered threads and people waiting for replies.
 - **Fixed outside commitments:** events or programs the user runs that start soon.
 
-**Data quality.** Check each source's newest entry first; a feed that stopped is a gap, not behavior, so name every failed or stale source. Treat a surprising zero as a likely gap. A schedule of planned activity is not a record of what was done. Never double count, never average across a gap, and never call something late unless a date proves it.
+**Data quality.** Check each source's newest entry first; a feed that stopped is a gap, not behavior, so name every failed or stale source. Treat a surprising zero as a likely gap. A schedule of planned activity is not a record of what was done. Never double count, never average across a gap, and never call something late unless a real deadline proves it; a passed planned day only means the task needs a new day.
 
 With no connected tools, ask the user for a two-minute summary of their calendar and open work instead.
 
@@ -2752,7 +2815,8 @@ Include each only when it matters:
 - **Higher plans:** the quarter theme, or a gap. If quarter and month plans are both empty, ask whether to continue without them or pause and set them first. Never pick a stand-in.
 - **Capacity and energy:** ratings, focus hours, meeting load, heavy and clear days, and task time the scheduler has already claimed.
 - **Slipped goals:** by name and move count. At the slip threshold ask: "Is this still the right goal, or is the format, scope, or owner wrong?"
-- **Backlog and people waiting:** overdue and stale work, one to three parked ideas that now fit, who has waited how long. A non-empty saved-for-later list is not a failure; flag only stale or ownerless items.
+- **Backlog:** overdue and stale work, and one to three parked ideas that now fit.
+- **People waiting:** replies and decisions owed, grouped by urgency, with the two or three oldest named by person and days waiting (no message summaries), and when the inboxes were last checked. Call it behind if anything is due today or has waited past the reply-backlog threshold.
 - **Fixed commitments:** outside dates, which beat self-set goals on timing.
 - **Team signals:** a teammate in sustained overload (is clearing their way the real priority?) or new joiners (is onboarding covered?).
 
@@ -2813,7 +2877,7 @@ For several tasks, show a compact table first, then propose and write each in tu
 |---|---|---|---|---|
 | 1 | Draft budget section of grant application | Tue | 90 min | User |
 
-Check for duplicates, including parked ideas, and update existing work in place, reactivating a parked item rather than creating a copy. Spread due dates in order. Pick estimates from a short fixed ladder of sizes the user chooses. Importance follows the goal's priority, with "critical" reserved for the single blocker; mark urgency "same day" only for outside requests due today.
+Check for duplicates, including parked ideas, and update existing work in place, reactivating a parked item rather than creating a copy. Set the due date to the day the user plans to do the task, spreading dates in order; record a separate deadline only when a real one exists, and leave it blank otherwise. Pick estimates from a short fixed ladder of sizes the user chooses. Importance follows the goal's priority, with "critical" reserved for the single blocker; mark urgency "same day" only for outside requests due today.
 
 ```
 Serves weekly goal: [goal]. Links to: [longer-term goal].
@@ -2840,7 +2904,7 @@ Show the week as short day-by-day paragraphs first, with open questions at the b
 - **Fresh read:** re-read the calendar, and any scheduler calendar, right before writing. Never duplicate or rename blocks the user made mid-session, and never schedule work over personal events.
 - **Right calendar:** put each approved block where it belongs, using the setup choice. Obviously personal tasks (seeing friends, errands, chores) go on the personal calendar, never the work one.
 - **Propose each slot:** "Grant budget, Tue afternoon (90 min). OK?" Use plain titles. Block longer tasks, hard deadlines, and protected commitments. Flag any block shorter than its estimate and offer longer, split, or smaller.
-- **Catch-up block:** if replies piled up, propose a block for messages.
+- **Catch-up block:** if the replies-and-decisions queue is behind, or a regular update the user owes (such as a weekly team update) is unsent, propose a block of an hour or two to clear it.
 
 ## 14. Write the plan
 
@@ -2898,7 +2962,7 @@ Hi [name], I'm protecting time for [goal] this week, so I'd like to [skip / move
 
 ### Task triage
 
-Ask whether the user wants to triage overdue tasks themselves. If not, ask which active projects are actually finished (an end date means finished, never a target). Offer stale tasks as one batch to move to a parked idea status. Then go one by one: do this week, done (people forget to close things), defer (important but not urgent gets a dated slot, not the idea list), delegate (confirm the work can leave the user, note who and when), or delete. Write each decision right away.
+Ask whether the user wants to triage overdue tasks themselves. If not, ask which active projects are actually finished (an end date means finished, never a target). Offer stale tasks as one batch to move to a parked idea status. Then go one by one, ordered by urgency, then importance, then age: do this week, done (people forget to close things), defer (important but not urgent gets a dated slot, not the idea list), delegate (confirm the work can leave the user, note who and when), or delete. If an automatic check assigns priority labels, read its stated reason, and keep any label the user changed by hand rather than reverting it. Write each decision right away.
 
 ### Scorecard
 
@@ -2918,7 +2982,7 @@ If asked, look across recent sessions for repeated corrections. Skip it if priva
 
 ### Structured stores
 
-If goals and tasks live in a database, refer to fields by stable identifiers rather than display names, which drift; status labels can be renamed too, so confirm the current set before filtering or writing. Compute the current year from today's date instead of hard-coding it. A "days since created" field makes a simple slippage signal. Keep source quirks in a reference note consulted only when a number looks wrong, confirm the text format that renders checklists, and batch writes only after decisions are made. If an automatic scheduler places tasks on a calendar, read its calendar but never edit it, write planned times and a pinned flag to the task instead, and leave any fields the scheduler or calendar sync owns untouched.
+If goals and tasks live in a database, refer to fields by stable identifiers rather than display names, which drift; status labels can be renamed too, so confirm the current set before filtering or writing. Compute the current year from today's date instead of hard-coding it. A "days since created" field makes a simple slippage signal. Keep a planned-do-day field separate from a real-deadline field so overdue checks mean something. Keep source quirks in a reference note consulted only when a number looks wrong, confirm the text format that renders checklists, and batch writes only after decisions are made. If an automatic scheduler places tasks on a calendar, read its calendar but never edit it, write planned times and a pinned flag to the task instead, and leave any fields the scheduler, priority check, or calendar sync owns untouched.
 
 
 ---
@@ -4290,7 +4354,7 @@ Accept a date in `YYYY-MM-DD` format, a relative date such as "yesterday," a dat
 - Before an early-morning cutoff in the user's local time, process the previous day.
 - Otherwise, process the current day.
 
-State the scope once, with the full weekday name, for example: "Scanning meetings for Thursday 23 Apr."
+State the scope once, with the full weekday name, for example: "Reviewing meetings for Thursday 13 Mar."
 
 Check every place where the user's meeting records live, not just the main one. Many people keep a shared team meeting space, a separate private space for sensitive calls or internal one-to-ones, and sometimes a restricted space for a specific function, such as a hiring space that holds reference calls. When a new category of meeting moves to its own space, add that space to the sweep, or those meetings will silently drop out. Sources can differ in how they filter: one may already show only meetings the user attended, while another needs a direct query by date. Query each source for the selected scope, merge the results, and remove any meeting that appears in more than one.
 
@@ -4301,7 +4365,7 @@ For each meeting, collect:
 - Attendees, only as needed to identify ownership.
 - Transcript, notes, summary, and relevant linked context.
 
-Report a compact count before processing, such as "7 meetings on 23 Apr." Do not infer actions from a title alone.
+Report a compact count before processing, such as "6 meetings on 13 Mar." Do not infer actions from a title alone.
 
 ## 3. Fetch and inspect complete records
 
@@ -4484,6 +4548,8 @@ Option B: [Skip or alternate task shape]
 
 Wait for answers. Then create or update the remaining tasks, rerunning the duplicate check if an answer changed the outcome.
 
+If nobody is present to answer, for example in a scheduled run, do not wait. Follow the unattended rules in Optional extras instead.
+
 ## 10. Audit and report
 
 Before finishing, verify that:
@@ -4498,7 +4564,7 @@ Before finishing, verify that:
 - Dates, priority, and estimates are plausible.
 - Each task links to its source record where appropriate.
 - Drafts are ready to send and match the user's preferences.
-- Every uncertain item was asked or explicitly deferred.
+- Every uncertain item was asked, recorded for later review, or explicitly deferred.
 
 Report tersely: meetings reviewed, tasks created or updated with due dates, skipped items with reasons, open questions, and any guidance changes. Keep it plain, with no decoration such as emojis.
 
@@ -4517,6 +4583,14 @@ Report tersely: meetings reviewed, tasks created or updated with due dates, skip
 Do not turn one-off facts about a person or meeting into permanent rules. Report any changes in one or two bullets.
 
 **Scheduling.** Run the sweep once a day at a time the user chooses. The work typically scales with meeting count, so a heavy day takes longer.
+
+**Unattended runs.** When the sweep runs on a schedule or from an automated routine with nobody available to answer, keep a short, separate set of rules that says exactly what changes, and check for it at the start of the run. Sensible adjustable defaults:
+
+- Create only tasks that clearly pass the readiness gate; when in doubt, hold the item rather than guess.
+- Never send messages, make introductions, or contact anyone; drafts stay in task notes.
+- Instead of waiting for answers, write the batched questions, in the same format as step 9, to one place the user will reliably see, such as a single review task or note for that day.
+- Skip structural edits to the workflow; note proposed changes for the user to approve later.
+- End with the usual terse report so the user can review the run afterward.
 
 
 ---
@@ -4787,6 +4861,7 @@ Confirm these once, or use the defaults. All are adjustable. Store them as confi
 | Sources | All the user names | Mark feeds to skip entirely (such as large community groups), feeds that count only when they mention the user, and any read only on request |
 | Delegated actions | None | Named sources where the assistant may clear items after confirmation |
 | Draft destination | Copy-ready text | Saved in-app drafts only where authorized |
+| Automated pre-sort | None | If a scheduled sweep already sorts some sources, see Optional extras |
 
 ## 2. Ground rules
 
@@ -4869,7 +4944,7 @@ Then go straight into the first non-empty batch in the same message.
 
 Go in bucket order and stop whenever the user wants. Each message shows one batch, or one do-now item, and asks only about what is on screen. End the turn and wait. Answering questions is a decision, not completion: move on only when the user says the batch is done, and until then help them finish it.
 
-**Formatting.** Link every item or person you name, including in recaps and question titles, and link any other conversation the user must visit. Number questions and letter options so the user can reply `1b, 2a`. Never show status by color alone.
+**Formatting.** Link every item or person you name, including in recaps and question titles, and link any other conversation the user must visit. Write each linked item as one compact line starting with a bullet and a bold number, with lettered options inline (**a.**, **b.**), so the user can reply `1b, 2a`; this tends to render more cleanly than nested lists full of links (adjust to your display). When one item needs several questions, give the context and links first, then the questions as a plain numbered list with no links, in a separate message. Never show status by color alone.
 
 **Group by person first.** When one person accounts for several items, show their pile once, split into "needs you", "discussion", and "reading or FYI", and suggest one way to batch it, such as one task or an existing one-to-one.
 
@@ -4879,7 +4954,7 @@ Go in bucket order and stop whenever the user wants. Each message shows one batc
 4. **Task.** Link, suggested name, due date. Create each one the user says to task.
 5. **No action.** Counts by type, naming only items the user might be surprised to see here.
 
-*Example (fictional).* A friend writes "Still in for Lantern Night?" A search shows it is a Friday supper club dinner planned in a group chat, and the calendar shows a clash. The quick win reads: "[Lantern Night](link): Friday supper club dinner from the group chat; clashes with your evening hold. a) confirm and move the hold, b) decline."
+*Example (fictional).* A friend writes "Still in for Lantern Night?" A search shows it is a Friday supper club dinner planned in a group chat, and the calendar shows a clash. The quick win reads: "• **1.** [Lantern Night](link): Friday supper club dinner from the group chat; clashes with your evening hold. **a.** confirm and move the hold **b.** decline"
 
 **Meetings.** When an item asks for a meeting, check for meetings already booked with that person soon; one often covers the ask. When a do-now item is prep for an upcoming meeting, offer a meeting-prep workflow once the user decides.
 
@@ -4943,10 +5018,18 @@ Keeping one-off fixes out of the core workflow stops it from bloating into a lis
 - Relaying an ask the user cannot place, or proposing a meeting that already exists.
 - Guessing an owner instead of saying "owner unclear".
 - Inflating a task estimate with other people's time, or forcing a project or area that does not fit.
+- Re-triaging threads a recent automated sweep already sorted, or trusting a stale or failed sweep.
 - Quietly dropping a failed source, inventing links, or taking an undelegated action.
 - Writing every run's lesson into the core workflow instead of the place it belongs.
 
 ## Optional extras
+
+**Scheduled sweeps.** If an automated routine already reads some sources on a schedule, sorts items into these buckets, and drafts the quick ones into a list or dashboard:
+
+- For a routine clear, point the user to that list and stop, offering a fresh sweep if one can be triggered.
+- Run the full workflow for a deep clean, for sources the sweep does not cover, when the user asks for it by name, or when the sweep is stale (older than a threshold the user sets, such as most of a working day) or its last run failed.
+- In a full run, load the sweep's open reply and decision items first. Treat them as already sorted: present them in their buckets in section 7 with their drafts, and do not re-triage those threads. Reading the inboxes then only needs to find what the sweep missed.
+- If you are the sweep itself, with nobody there to answer, follow a separate short reference that says which steps apply unattended and what changes: no questions or MIT check, no writes beyond the sweep's own list, and failures recorded where the user will see them first.
 
 **Robust goal queries.** In a database-backed planning system, use stable field identifiers rather than display names, and the system's documented date functions rather than raw string comparisons, which can silently match nothing. Inspect the schema when a query errors.
 

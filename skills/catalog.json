@@ -10,7 +10,7 @@
     },
     {
       "title": "Pressure-test an idea",
-      "description": "Finds the weak points in a strategic idea before you commit, through a steelman, assumption tests, a pre-mortem, and a verdict. Use when you say pressure-test this, stress-test this, or am I wrong.",
+      "description": "Finds weak points in a strategic idea before you commit: steelman, evidence-tested assumptions, pre-mortem, and verdict. Use when you say pressure-test this, stress-test this, or am I wrong.",
       "category": "Think and decide",
       "page": "https://dewierwan.com/skills/pressure-test/",
       "markdown": "https://dewierwan.com/skills/raw/pressure-test.md"

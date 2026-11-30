@@ -51,7 +51,7 @@ Accept a date in `YYYY-MM-DD` format, a relative date such as "yesterday," a dat
 - Before an early-morning cutoff in the user's local time, process the previous day.
 - Otherwise, process the current day.
 
-State the scope once, with the full weekday name, for example: "Scanning meetings for Thursday 23 Apr."
+State the scope once, with the full weekday name, for example: "Reviewing meetings for Thursday 13 Mar."
 
 Check every place where the user's meeting records live, not just the main one. Many people keep a shared team meeting space, a separate private space for sensitive calls or internal one-to-ones, and sometimes a restricted space for a specific function, such as a hiring space that holds reference calls. When a new category of meeting moves to its own space, add that space to the sweep, or those meetings will silently drop out. Sources can differ in how they filter: one may already show only meetings the user attended, while another needs a direct query by date. Query each source for the selected scope, merge the results, and remove any meeting that appears in more than one.
 
@@ -62,7 +62,7 @@ For each meeting, collect:
 - Attendees, only as needed to identify ownership.
 - Transcript, notes, summary, and relevant linked context.
 
-Report a compact count before processing, such as "7 meetings on 23 Apr." Do not infer actions from a title alone.
+Report a compact count before processing, such as "6 meetings on 13 Mar." Do not infer actions from a title alone.
 
 ## 3. Fetch and inspect complete records
 
@@ -245,6 +245,8 @@ Option B: [Skip or alternate task shape]
 
 Wait for answers. Then create or update the remaining tasks, rerunning the duplicate check if an answer changed the outcome.
 
+If nobody is present to answer, for example in a scheduled run, do not wait. Follow the unattended rules in Optional extras instead.
+
 ## 10. Audit and report
 
 Before finishing, verify that:
@@ -259,7 +261,7 @@ Before finishing, verify that:
 - Dates, priority, and estimates are plausible.
 - Each task links to its source record where appropriate.
 - Drafts are ready to send and match the user's preferences.
-- Every uncertain item was asked or explicitly deferred.
+- Every uncertain item was asked, recorded for later review, or explicitly deferred.
 
 Report tersely: meetings reviewed, tasks created or updated with due dates, skipped items with reasons, open questions, and any guidance changes. Keep it plain, with no decoration such as emojis.
 
@@ -278,3 +280,11 @@ Report tersely: meetings reviewed, tasks created or updated with due dates, skip
 Do not turn one-off facts about a person or meeting into permanent rules. Report any changes in one or two bullets.
 
 **Scheduling.** Run the sweep once a day at a time the user chooses. The work typically scales with meeting count, so a heavy day takes longer.
+
+**Unattended runs.** When the sweep runs on a schedule or from an automated routine with nobody available to answer, keep a short, separate set of rules that says exactly what changes, and check for it at the start of the run. Sensible adjustable defaults:
+
+- Create only tasks that clearly pass the readiness gate; when in doubt, hold the item rather than guess.
+- Never send messages, make introductions, or contact anyone; drafts stay in task notes.
+- Instead of waiting for answers, write the batched questions, in the same format as step 9, to one place the user will reliably see, such as a single review task or note for that day.
+- Skip structural edits to the workflow; note proposed changes for the user to approve later.
+- End with the usual terse report so the user can review the run afterward.

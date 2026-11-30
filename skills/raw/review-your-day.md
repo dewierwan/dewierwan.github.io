@@ -9,7 +9,7 @@ Use this at the end of the day to see honestly what happened, name one win and o
 
 ## Quick version
 
-- Ask the user to paste or list what they planned today, what they actually did (calendar, task list, or a quick narration), anything they promised someone, and anything still open. A rough list is enough.
+- Ask the user to paste or list what they planned today, what they actually did (calendar, task list, or a quick narration), anything they promised someone, and anything still open or waiting on them. A rough list is enough.
 - Play the day back in a few neutral lines: plan vs reality and the biggest drift. Point out any untracked promises ("I'll send...") and ask which to keep. Let the user correct anything.
 - Open with one specific observation about the day, then let the user talk.
 - Ask for a rating only after the context is on the table, plus a one-line reason.
@@ -28,10 +28,13 @@ Collect everything in one batch before asking anything, so the conversation is n
 - any log of what the user actually did, and any personal calendar;
 - tasks completed, plus open tasks (for the commitments check);
 - messages and documents the user sent or edited, and meeting notes if they keep them;
+- the user's waiting list of replies and decisions they owe, if they keep one, including items cleared today;
 - the user's own AI assistant conversations from that day, if available;
 - the last few day ratings, for the streak check.
 
-**No connected tools?** Ask for the same material in one message: "Paste or list your plan for today, what you actually did, anything you finished, sent, or promised, and any loose ends. A quick narration works too."
+If the user keeps a single waiting list that already sweeps their email, chat, and documents, read that list for open items instead of combing each inbox separately. One trusted source beats several partial ones, and it avoids double-counting.
+
+**No connected tools?** Ask for the same material in one message: "Paste or list your plan for today, what you actually did, anything you finished, sent, or promised, and any loose ends or things still waiting on you. A quick narration works too."
 
 If no plan was written, use the first stand-in with substance: a rough day-shape in the user's notes, yesterday's forecast, a priority list from earlier in the conversation, or goal-tagged calendar blocks. Say once which one you used. A planned catch-up day is not a miss.
 
@@ -45,7 +48,7 @@ Before any reflective question, show a plain-language overview of about 10 to 15
 
 - **Plan vs reality:** three to five neutral sentences naming the biggest drift. Show, don't judge.
 - **By source:** meetings with any key decision, focus blocks planned (calendar and scheduled task blocks) vs what the activity log shows was used, tasks shipped, messages sent grouped by person or channel, documents touched, and up to three themes from AI conversations. Drop empty categories.
-- **Open loops:** at most three items likely to rattle tonight.
+- **Open loops (optional):** what was cleared today, what's still waiting, and at most three items likely to rattle tonight, most urgent first.
 
 In plain chat, the overview is the user's own list played back, tidied and compared against the plan.
 
@@ -136,7 +139,7 @@ The latest instruction wins: "I just want to sleep" overrides an earlier "review
 
 ## Worked example
 
-Alex planned to finish the product launch email. The overview shows the morning went to customer replies and the email was started late but not sent. The commitments check finds "I'll send Jordan the pricing sheet" with no matching task; Alex asks for it as a task due Thursday.
+Alex planned to finish the product launch email. The overview shows the morning went to customer replies and the email was started late but not sent. Alex's waiting list shows four replies cleared today and two still open. The commitments check finds "I'll send Jordan the pricing sheet" with no matching task; Alex asks for it as a task due Thursday.
 
 The assistant opens: "The launch email block went to customer replies. Did those need to happen today?" Alex says about half did; the rest felt easier than the email. That is backlog plus some avoidance, and the lever logged is a single-task first hour. Rating: slightly below neutral. Win: the email has a full draft. Drain: the inbox pull. Offload: "launch date still unconfirmed with the team". Saved in under ten minutes.
 

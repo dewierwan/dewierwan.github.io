@@ -11,8 +11,8 @@ Build a well-sourced context brief on a person, organization, project, topic, or
 
 - Decide how much effort the request deserves: a quick reminder, a standard brief, or a deep dive before a high-stakes decision. Say which one you picked in one line.
 - If the subject is truly ambiguous, such as a bare name or a one-word topic, ask one short clarifying question. Otherwise, proceed.
-- Without connected tools, ask the user to paste what matters: recent emails, chat threads, documents, links, and especially notes from any recent meeting with the subject, which are often the richest source.
-- Organize findings by theme, not by source, and lead with what matters most for the user's next action. Resolve contradictions instead of listing both sides blindly.
+- Without connected tools, ask the user to paste what matters: recent emails, chat threads, documents, links, and especially notes from any recent meeting with the subject, which are often the richest source. For a project or decision, ask for the raw records (data exports, transcripts, logs) ahead of summaries of them.
+- Organize findings by theme, not by source, and lead with what matters most for the user's next action. Resolve contradictions instead of listing both sides blindly, and flag claims that rest only on someone's account.
 - Tie every claim to where it came from (the pasted email, the meeting notes, a link the user gave), placing any link inline on the words that name the source. Never invent a link or a fact.
 - End with a short "Open questions / gaps" list: what no material answered and where the answer probably lives.
 
@@ -61,6 +61,10 @@ The subject type tells you which sources matter most.
 
 For hiring matters, focus on role-relevant capabilities, alignment with the role's requirements, and evidence that actually reflects relevant performance.
 
+### Start from the raw records
+
+For a standard or deep gather on a project, topic, or decision, ask before searching: what would a top professional in this field look at first? Put that in the search. Prefer the records themselves, such as database rows, analytics events, meeting transcripts, and code and its history, ahead of what people said about them in chat, email, or a summary document. Chatter shows what people believe; records show what happened. Skip this step for a quick look, and for a person or organization with no data of the user's own behind them.
+
 ### Clarify only when necessary
 
 If the subject is truly ambiguous, ask **one** short clarifying question before searching. A wrong-target search wastes a lot of effort. If the subject is clear, go ahead. The default is to proceed, not to ask.
@@ -102,6 +106,8 @@ These apply whatever tools the user has. Apply them fully on deep searches and l
 
 Combine findings into one brief organized by theme, not by tool. Lead with what matters most for the user's next action. Resolve contradictions rather than listing both blindly, for example: "A news profile says they work at Organization A; their dated professional profile says they left in March. The profile is more recent and more likely correct."
 
+Where the records and people's account of them disagree, say so, and note which claims rest only on someone's account. For example: "The team thread describes sign-ups as 'way up', but the [enrollment table](link) shows a small rise. The larger figure rests only on the thread."
+
 **Every sourced claim has a link somewhere in the brief.** A quote without a link is not finished. Write each link inline and in context, as a hyperlink on the words that name the source, for example: "The [program officer's email of 2 May](link) asks for a revised budget." Never paste a bare URL, and do not add a separate sources list at the end. The user should be able to click straight through from the claim to its evidence.
 
 ### Output template
@@ -117,6 +123,7 @@ Three to five bullets with the most decision-relevant facts.
 
 ## What we know
 Who or what this is, current state, history. By theme, with inline hyperlinks to evidence.
+Note where records and people's accounts disagree.
 
 ## Relationship / timeline
 (For people and organizations) How the user's organization connects to them; chronology of contact.
@@ -161,9 +168,9 @@ The assistant classifies the subject as an organization with an existing relatio
 | Check | Pass condition |
 |---|---|
 | Effort | Tier matches the stakes and is stated in one line |
-| Coverage | Named sources searched; obviously decision-relevant sources, especially recent meeting records, added |
+| Coverage | Named sources searched; obviously decision-relevant sources, especially recent meeting records, added; for standard or deep work on a project, topic, or decision, raw records searched before commentary about them |
 | Evidence | Every sourced claim has a verified link, placed inline on the words naming the source; no bare URLs, no separate sources list, no invented URLs |
-| Conflicts | Contradictions resolved or clearly flagged |
+| Conflicts | Contradictions resolved or clearly flagged; claims resting only on someone's account are marked as such |
 | Gaps | Unavailable or empty relevant sources reported; skipped sources not implied as checked |
 | Delivery | Brief is in the reply as the final block; a separate document only if the user asked for one |
 
@@ -173,6 +180,7 @@ The assistant classifies the subject as an organization with an existing relatio
 |---|---|
 | Searching every system for a quick question | Choose the lighter tier and offer to go deeper |
 | A one-source answer to a high-stakes request | Classify the subject and cover its source cluster |
+| Building the picture from chatter about the records | Start from the raw records; flag claims that rest only on someone's account |
 | Missing what was said in a recent meeting | Read the meeting record when one appears |
 | Trusting stale profiles, notes, or memory | Cross-check against dated, current sources |
 | Reading only part of a document or record | Open hidden sections, tabs, and threads |

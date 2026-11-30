@@ -20,7 +20,7 @@ Complete bundle: https://dewierwan.com/skills/all.md
 ## Catalogue
 
 - [Brainstorm options](https://dewierwan.com/skills/raw/brainstorm.md): Generate genuinely distinct options for a decision, weigh their tradeoffs honestly, and recommend a short ranked set. Use when someone asks for options, alternatives, or ways they could approach something.
-- [Pressure-test an idea](https://dewierwan.com/skills/raw/pressure-test.md): Finds the weak points in a strategic idea before you commit, through a steelman, assumption tests, a pre-mortem, and a verdict. Use when you say pressure-test this, stress-test this, or am I wrong.
+- [Pressure-test an idea](https://dewierwan.com/skills/raw/pressure-test.md): Finds weak points in a strategic idea before you commit: steelman, evidence-tested assumptions, pre-mortem, and verdict. Use when you say pressure-test this, stress-test this, or am I wrong.
 - [Make a decision](https://dewierwan.com/skills/raw/decide.md): Matches decision rigor to stakes and reversibility, records the call with a testable prediction, and reviews it later. Use when asked to help decide, weigh X against Y, or review a past decision.
 - [Solve a problem](https://dewierwan.com/skills/raw/solve-a-problem.md): Takes a non-trivial build or process problem from diagnosis to options, recommendation, and implementation. Use when someone says "build X" or "think it through, don't build yet".
 - [Shape and draft a document](https://dewierwan.com/skills/raw/shape-and-draft.md): Shapes a high-stakes document through evidence review and rounds of questions, then drafts and audits it. Use when writing a strategy doc, proposal, or decision memo that must land.

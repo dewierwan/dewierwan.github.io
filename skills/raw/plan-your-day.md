@@ -24,13 +24,14 @@ Then gather what exists, in one pass (or ask the user to paste it):
 
 - the day's calendar, including personal commitments that shape real free time (read them; never move them);
 - this week's goals and any plan already made for this day;
-- tasks overdue or due on the target day;
+- tasks overdue or due on the target day, including any notes already prepared on them;
+- replies and decisions waiting on the user, if a list or program collects them;
 - how the previous day went against its plan;
 - recent day ratings, energy notes, or sleep, if the user keeps them.
 
 Absence is not evidence. An open-tasks list says nothing about what shipped, so on a same-day "what now?" run, look at today's tasks in every status, including done. An empty query is not proof of a clear day either; check the filter before reporting "no overdue tasks".
 
-If the user keeps a journal or notes marked off limits, don't read them, even for context. If a source fails, say which one and plan from what the user tells you. If there are no weekly goals, ask: "Plan the week first, or proceed without weekly goals?" If you proceed, tie the MIT to a longer-range goal and flag the gap. Never invent goals.
+If the user keeps a journal or notes marked off limits, don't read them, even for context. If a source fails or looks stale, say which one and plan from what the user tells you. If there are no weekly goals, ask: "Plan the week first, or proceed without weekly goals?" If you proceed, tie the MIT to a longer-range goal and flag the gap. Never invent goals.
 
 ## 2. Check the previous day
 
@@ -53,7 +54,7 @@ Every dropped item gets a decision now: carry, push, retire, or delegate. When t
 
 ## 3. Brief and set the load
 
-Give a short brief, about eight bullets at most: target day, weekly goals, whether the weekly plan already mapped this day, meeting load (count timed events, not labels like "focus day") and the biggest open window, overdue and due counts, and anything notable from recent days. Ask one question about energy and wait.
+Give a short brief, about eight bullets at most: target day, weekly goals, whether the weekly plan already mapped this day, meeting load (count timed events, not labels like "focus day") and the biggest open window, overdue and due counts by urgency, replies and decisions waiting (how many are urgent, and when the inboxes were last checked), and anything notable from recent days. Don't skip the waiting-items line, even when it is zero. Ask one question about energy and wait.
 
 **Lighter plan after rough days.** If recent days were low, focus time was thin, or the user reports exhaustion or overwhelm, change the proposal, don't just flag it: "Given the last few days, I'm proposing one MIT, nothing else, and an earlier stop. Ok?" The user picks what counts as a rough stretch.
 
@@ -84,16 +85,20 @@ Two MITs? Merge, demote one to supporting, or defer. Four principles cover most 
 |---|---|
 | Recovery (ill or depleted) | Rest by default, what to cancel, at most two things that can't wait, and "don't catch up on yesterday" under NOT today. |
 | Meeting-heavy or attending an event | One key meeting or conversation plus the artifact it produces, or simply "be present"; deep work moves to the next open day. |
-| Inbox or triage day | A short cap per item; bigger items get a reply with a date and a new task. |
+| Inbox or triage day | Work through the list of waiting replies and decisions with a short cap per item; bigger items get a reply with a date and a new task. |
 | Week not yet planned | Weekly planning is the MIT, early. |
 
 Then agree up to two **supporting** outcomes.
 
 ## 5. Triage overdue tasks
 
-Look only at tasks overdue or due on the target day, sorted by importance then due date. For each: **do today, done, punt, delegate, or delete.** Record each decision as it is made; note who and when for a delegation. If a long list is wearing the user down, offer one bulk move for low-importance items.
+Look only at tasks overdue or due on the target day, sorted by urgency, then importance, then time estimate. If a program or earlier review set those labels and left a reason, quote the reason rather than re-arguing it. If the user disagrees, change the label and move on; a good priority check respects a manual override for a while instead of resetting it the next day. If an assistant already prepared notes on a task, read them before discussing it.
 
-Flag chronic slips. A task open longer than the user's chosen threshold gets: "This has been open N days. Still real, or reshape, delegate, or drop?" Age since creation is a more honest slip signal than due date, especially if open tasks roll forward automatically.
+Keep two dates apart: the **do date** (the day the user plans to work on it) and the **deadline** (a real external due date, often empty). An overdue do date means the plan slipped; a passed deadline is a real problem. Treat them differently.
+
+For each task: **do today, done, punt, delegate, or delete.** Record each decision as it is made; note who and when for a delegation. If a long list is wearing the user down, offer one bulk move for low-importance items.
+
+Flag chronic slips. A task open longer than the user's chosen threshold gets: "This has been open N days. Still real, or reshape, delegate, or drop?" Age since creation is a more honest slip signal than do date, especially if open tasks roll forward automatically.
 
 ## 6. Cut meetings
 
@@ -164,6 +169,7 @@ If the user skips calendar and task updates, still write the plan; the next revi
 - **Going soft.** Be direct: "You named this yesterday too. What's different today?" Call a topic a topic, not an outcome.
 - **Stale snapshot.** If the user edits the calendar mid-session, re-read before touching it.
 - **Reading absence as failure.** Check every status, or ask, before calling an item unfinished.
+- **Confusing do date with deadline.** A task that rolled forward is not necessarily late; check whether a real deadline exists.
 
 ## Worked example
 
@@ -176,8 +182,9 @@ The assistant proposes one: "Launch copy final and sent to the designer by early
 - **Run modes.** Switch from the full flow when the user signals it, and say which steps you skipped. *Fast mode:* the user gives an ordered list; write it in their order around fixed commitments and keep a two-line pre-mortem. *Bedtime-bound:* one proposal with at most three numbered questions, then write. *Going to sleep:* ask nothing; use the blocks they already set; save the plan with a self-contained first line and list open choices as pending.
 - **Forward flags.** For a deadline that can't fit tomorrow but must land within a few days, add a plan section naming the due date, how long it has been open, and which day's plan must surface it.
 - **Working with an auto-scheduler.** Some setups use a program that turns tasks into calendar blocks. There, protecting time means pinning the agreed slot on the task (planned start and end, with the time zone offset, plus a "pinned" marker) and letting the scheduler draw the block and fit other tasks around it. It places those other tasks only in time that is free on both the work and personal calendars, inside a daily working window the user sets, so keep personal commitments on the calendar the scheduler can see. Work with no task gets one first: a short name, due on the target day, and a time estimate. Treat the scheduler's calendar as read-only, don't hand-create or rename blocks for task work, and leave fields it or a time tracker fills in alone. Only non-task items, such as meetings or exercise, go on the calendar directly. A block the user dragged into place there already counts as pinned. The scheduler may take a few minutes to redraw, so re-read before confirming. When checking the previous day, its blocks show what was scheduled, and a done marker shows what finished.
+- **Automatic priority labels.** If a program sets task urgency and importance, have it store a short reason with each label so the plan can quote it, and let manual changes stick for a set period you choose before the program reconsiders them.
 - **Date queries in connected databases.** Filter with the tool's date functions (same day, before, after) rather than text comparisons, and express "due by day X" as "due before the day after X". Comparing a date field with a plain string can return nothing without any error.
 - **Sleep data.** Trackers often file a night under the bedtime date, so last night usually carries yesterday's date. When two sources record the same night, use the one the user trusts more. No record usually means the sync is behind.
-- **Connected signals.** With connected tools, add to the brief: old unanswered email, stale saved action items, and messages awaiting a reply (sender, channel, and age only). Long-waiting items make strong supporting candidates; if a source is down, name it. Because these touch other people's messages, use them only for the user's own planning with clear authorization, read the minimum needed, leave out unrelated or sensitive details, and keep results in the private plan.
+- **Connected inbox signals.** If a program sweeps the user's email and chat into one list of replies and decisions, read that list and its last-run status instead of each inbox separately. Brief the count, how many are urgent, and when the sweep last ran; if it is older than a threshold you choose or part of it failed, say so and offer to rerun it. Without such a program, a quick look at long-waiting messages (sender, channel, and age only) does the same job, and long-waiting items make strong supporting candidates. Because these touch other people's messages, use them only for the user's own planning with clear authorization, read the minimum needed, leave out unrelated or sensitive details, and keep results in the private plan.
 - **Tidy idle sessions.** If your setup can list long-idle assistant sessions, list them at the NOT today step, recommend closing finished ones, and close only those the user names. Skip this when the user is going to sleep.
 - **Improve the workflow.** After each run, quietly note what went wrong or what the user corrected. Put general rules into this workflow by folding them into an existing rule, tool details and long day-shape guides into a separate reference note, and one-off incidents into a short dated log. Consolidate before the workflow grows past a length you choose.
