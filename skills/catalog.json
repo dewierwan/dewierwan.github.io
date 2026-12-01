@@ -178,7 +178,7 @@
     },
     {
       "title": "Check before granting access",
-      "description": "Finds content about an incoming person in shared chat and knowledge spaces and recommends what to restrict first. Use when adding a new hire or advisor, or checking before you add someone.",
+      "description": "Finds content about an incoming person in shared chat, docs and database tools and recommends what to restrict first. Use when adding a new hire or advisor, or checking before you add someone.",
       "category": "Hiring and people",
       "page": "https://dewierwan.com/skills/access-check/",
       "markdown": "https://dewierwan.com/skills/raw/access-check.md"

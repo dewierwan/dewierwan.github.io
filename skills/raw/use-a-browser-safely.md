@@ -5,7 +5,7 @@ description: Completes browser tasks safely: least invasive route, verified acco
 
 # Use a browser safely
 
-Use this workflow when a task has to happen in a web browser: filling a rendered form, changing a dashboard setting, collecting information from a page that only renders with scripts, testing a flow, or working in a signed-in session the user has authorized. It keeps the work on the least invasive route and proves each change landed before anything irreversible happens.
+Use this workflow when a task has to happen in a web browser: filling a rendered form, changing a dashboard setting, collecting information from a page that only renders with scripts, or working in a signed-in session the user has authorized. It keeps the work on the least invasive route and proves each change landed before anything irreversible happens.
 
 ## Quick version
 
@@ -13,9 +13,9 @@ These steps work even with a plain chat assistant that guides you while you do t
 
 - **Look for a shortcut first.** Ask whether the service has an export, official integration, API, or simple form you can use instead of clicking through a complex page.
 - **Check where you are.** Before changing anything, confirm the signed-in account, the workspace or environment, and the exact item you will change. A "permission denied" page usually means the wrong account.
-- **List the fields before typing.** Note each field's label, whether it is required, and its kind (one line, multi-line, rich text, dropdown, checkbox, date). Make dropdown, checkbox, and date choices first, because they can reset the form.
+- **List the fields before typing.** Note each field's label, whether it is required, and its kind (one line, multi-line, rich text, dropdown, checkbox, date, upload). Do uploads and dropdown, checkbox, and date choices first, because they can reset text you already typed.
 - **Read back every field.** After typing, click somewhere neutral and check the value is still there and complete. If the form saves automatically, reopen it and check the saved values.
-- **Stop before the final button.** Confirm required fields, values, and whether the action can be undone. Check the final dialog for extra options, such as also emailing people. For payments, sends, bookings, deletions, sharing data elsewhere, or "cannot be edited" forms, get a clear yes first.
+- **Stop before the final button.** Confirm required fields, values, and whether the action can be undone. Some publish buttons go live with no dialog at all. For payments, sends, bookings, publishing, deletions, or "cannot be edited" forms, get a clear yes first.
 - **Look for proof afterward.** A confirmation message, reference number, or saved record. If you see an error, check whether the action happened before retrying.
 
 ## 1. Follow the central rule
@@ -29,45 +29,41 @@ A fill command usually reports success as long as it did not throw an error. It 
 Use the first route that fits. Do not skip ahead.
 
 1. **Direct interface.** A documented API, export, integration, or plain form endpoint. Look in the service's documentation, the page source (form actions, embedded data), or the requests the page makes. Search and booking widgets often sit on a plain request that is easier to call than the widget is to drive.
-2. **Isolated headless browser.** The default for anything that does not need the user's identity: public forms, extraction, UI testing, screenshots. It never touches the user's own browser. If a site has no API and plain requests come back empty or as a placeholder, the content needs scripts to render, so move to this route.
-3. **The user's signed-in visible browser.** Only when the task truly needs the user's live session, for example when a signed-in view shows details that a logged-out view hides. Never use it for convenience; anything that works headless stays headless.
+2. **Isolated headless browser.** The default for anything that does not need the user's identity: public forms, extraction, UI testing, screenshots. It never touches the user's own browser. If plain requests come back empty or as a placeholder, the content needs scripts to render, so use this route.
+3. **The user's signed-in visible browser.** Only when the task truly needs the user's live session. Never use it for convenience; anything that works headless stays headless.
 
 **Limits.** Do not use undocumented endpoints to get around access controls, terms, rate limits, or anti-abuse systems. In a signed-in session, do not change anything by calling internal endpoints from page scripts; such requests can end the session. Reading state the page already holds is lower risk.
 
-**When a person has to act.** If a site blocks headless automation during general research, accept it and move on; escalate to the signed-in browser only when the user explicitly asked for a task on that site. Human-verification checks, security keys, multi-factor prompts, account choosers, sign-in, and consent screens belong to the user: leave the tab open, say exactly what to click, then re-verify and continue. If you can foresee several such steps, ask once for all of them. Never simulate, bypass, or weaken these checks.
-
-If a page refuses automation entirely, do not fight it. Check whether an API covers the step; otherwise prepare everything the user needs (files, images, the exact text for each field), hand over numbered steps, and verify the result afterward where you can.
+**When a person has to act.** If a site blocks automation during general research, accept it and move on; escalate to the signed-in browser only when the user explicitly asked for a task on that site. Human-verification checks, security keys, multi-factor prompts, account choosers, sign-in, consent screens, paid plan choices, and card entry belong to the user. Leave the tab open, say exactly what to do, then re-verify and continue. If you can foresee several such steps, ask once for all of them. Never simulate, bypass, or weaken these checks. If a page refuses automation entirely, prepare everything the user needs (files, exact text for each field), hand over numbered steps, and verify afterward where you can.
 
 ## 3. Pick the automation style and workspace
 
 - **Step-by-step tool calls** suit one click, one snapshot, or short tasks.
 - **A standalone script** suits long text, many fields, heavy single-page apps, or repeatable runs. If an interactive tool crashes or reports that the page closed, switch to a script rather than rescuing the session.
 
-Give each task its own uniquely named working folder (in the system's temporary area or a place the user chose) for scripts, field records, and screenshots. A shared folder lets parallel sessions overwrite each other, so you might verify the wrong run. Pass secrets through environment variables or a secrets store; never hard-code or log them.
+Give each task its own uniquely named working folder for scripts, field records, and screenshots. A shared folder lets parallel sessions overwrite each other, so you might verify the wrong run. Pass secrets through environment variables or a secrets store; never hard-code or log them.
 
 ## 4. Protect identity, privacy, and the user's browser
 
-When the task touches private messages, records, or information about other people, confirm a legitimate purpose and clear authorization. Use only the minimum relevant pages and data, keep unrelated personal details out of screenshots, logs, and reports, and share results only within the requester's appropriate access boundary.
+When the task reads private messages, records, or information about other people, confirm a legitimate purpose and clear authorization. Use only the minimum relevant pages and data, keep unrelated or sensitive personal details out of screenshots, logs, and reports, and share results only within the requester's appropriate access boundary.
 
 **Rules for the visible browser:**
 
 - **Announce, then act.** For example, "Taking over the browser to update the billing contact." If the user already authorized it for this task, do not ask again.
-- **Work in a fresh window or tab.** Do not reuse the user's tabs unless they point to one.
+- **Work in a fresh window or tab** and open apps at their main address. Alternate or outdated addresses can redirect and drop the task tab. Do not reuse the user's tabs unless they point to one.
 - **Pick the profile directly.** Classify the task (personal, work, test, production); if the user says which, that settles it. Generic "current browser" selectors often pick the last-used profile, and display labels can change, so use a stable identifier.
 - **Do not restart or force-quit the browser** without explicit OK.
 
-**Account preflight gate.** Before any write, answer: Which account (read from a reliable account page)? Which environment? What exact item will change? If any answer is unclear, stop and ask. If your setup has a marker that unlocks write actions, set it only after the check passes.
-
-A "permission denied" page usually means the wrong account or a missing role; admin consoles often need a separate admin account, so ask the user to sign in with it. An error that appears right after navigating may only mean the page is still loading, so wait and retry once.
+**Account preflight gate.** Before any write, answer: Which account (read from a reliable account page)? Which environment? What exact item will change? If any answer is unclear, stop and ask. Admin consoles often need a separate admin account, so ask the user to sign in with it. An error right after navigating may only mean the page is still loading; wait and retry once.
 
 ## 5. Set the task boundary and authorization
 
 Before navigating deeply, identify the target, what will change, the minimum information needed, fields that need the user's judgment, and whether the final action can be undone.
 
-- **Reversible changes** the user asked for can proceed after normal verification.
-- **Irreversible or high-impact actions** need a pre-action record and confirmation unless the user already authorized that exact action: payments, bookings, sends, invitations, publishing, deletions, ownership or access changes, syncing data to another system, anything labeled "cannot be undone."
-- **Reading can leave a visible footprint.** Some sites show other people that the user's account viewed them, opened a message, or saw a post. Even a read-only task like that needs the user's clear yes for the task, given once up front.
-- **Autosaving forms have no separate submit.** Each edit can count as final the moment you make it. Settle the values and any approval before you start, and leave a field empty until you are sure of it.
+- **Reversible changes** the user asked for, including their own preferences, can proceed after normal verification.
+- **Irreversible or high-impact actions** need a pre-action record and confirmation unless the user already authorized that exact action: payments, bookings, sends, invitations, publishing, deletions, ownership or access changes, syncing data elsewhere, anything labeled "cannot be undone." Find these before you start, including buttons that go live with no confirmation dialog.
+- **Autosaving forms have no separate submit.** Each edit can count as final. Settle values and approval first, and leave a field empty until you are sure of it.
+- **Reading can leave a visible footprint.** Some sites show others that the user viewed them or opened a message. Get the user's yes for such a task once, up front.
 - **Credentials stay with the user.** Set up everything around a key or password, then give exact steps to enter it. Never move secrets by automated copy and paste; a copy button can appear to work while the clipboard holds older text.
 
 Honor an explicit request to review first. If authorization is missing, prepare and verify the full result, show it, and ask only for the final action.
@@ -85,28 +81,26 @@ save to WORK_FOLDER + '/form-before.json'
 
 Watch for:
 
-- **Look-alike controls.** Single-line inputs strip line breaks silently. Rich-text editors keep an internal model and may ignore direct value changes.
-- **Hidden sync fields and wrappers.** A hidden input beside a visible editor looks fillable, but the form reads the visible editor. Follow the label relationship to the real element.
+- **Look-alike controls.** Single-line inputs strip line breaks silently. Rich-text editors keep an internal model and may ignore direct value changes. A hidden input beside a visible editor looks fillable, but the form reads the visible editor; follow the label relationship to the real element.
 - **Unstable order.** Never address fields by position; use labels or visible text.
-- **Partial page text.** Extraction can skip panels or include hidden labels, so a status word in the text (or its absence) is not proof. Check a screenshot.
-- **Oversized pages.** A long page's full text can be cut off or withheld by the tool. Go to the dedicated sub-page for the section you need, if one exists, and use a small extractor that returns only the fields the task needs.
-- **Warnings about wider effects.** If a page warns that its action will reset broader settings, leave and find the narrower path.
+- **Incomplete page text.** Extraction can skip panels, include hidden labels, or be cut off on long pages. Check a screenshot, and for long pages open the section's own sub-page and extract only the fields you need.
+- **Wider effects.** Setup wizards may switch on defaults that rewrite pages or settings, some options work only with particular other providers, and bulk tools may warn that they reset broader settings. Review each default and warning, and take the narrowest path.
 
 ## 7. Use the right interaction for each control
 
 | Control | Preferred interaction | Watch for |
 |---|---|---|
 | Single-line input | Normal fill | Line breaks removed; length limits. |
-| Multi-line text area | Fill, then move focus away; if ignored, type or fire input and change events | Some apps commit only on blur or real input. |
+| Multi-line text area | Fill, then move focus away; if ignored, type | Some apps commit only on blur or real input. |
 | Rich-text or code editor | Click, select all, delete, insert with keyboard-style input, blur | Direct writes may be ignored. |
 | Dropdown or combobox | Choose by exact visible option text, wait to settle | Selection can re-render the form. |
 | Checkbox or radio | Read state first; click only if it must change | Clicking toggles a correct value. |
 | Date or time picker | Set values, close by clicking neutral background, check the summary | Close or clear buttons may wipe values. |
-| File upload | Confirm file, destination, and privacy first | Upload may start at once. |
+| File upload | Confirm file, destination, and privacy; do it before typing | Upload may start at once and wipe earlier text. |
 
-- **Do re-rendering choices first,** then text. Blur after every rich-text field, and re-check tricky widgets after later edits.
-- **If a click does nothing or lands wrong,** wait for the layout to settle, locate the target again, and confirm from a screenshot.
-- **Screens without an API** (builders, admin settings) often ignore simple automation. Use real clicks and typing, change one setting at a time, and confirm each.
+- **Do uploads and re-rendering choices first,** then text. Blur after every rich-text field, and re-check tricky widgets after later edits.
+- **A save-draft button may close the editor.** Expect to reopen and re-verify.
+- **If a click does nothing or lands wrong,** wait for the layout to settle, locate the target again, and confirm from a screenshot. Screens without an API often ignore simple automation; use real clicks and typing, one setting at a time.
 
 ## 8. Verify after every fill
 
@@ -115,7 +109,7 @@ Compare each read-back with what you intended. For sensitive content, compare le
 - **Empty after reported success:** the app ignored a direct write.
 - **Short by about one character per paragraph:** a single-line input dropped line breaks.
 - **Short after blank lines:** the editor normalized whitespace; usually fine, note it.
-- **Earlier field now blank:** a re-render reset uncommitted state.
+- **Earlier field now blank:** a selection or upload re-rendered the form.
 
 ## 9. Two-phase run and pre-submit gate
 
@@ -140,8 +134,8 @@ A confirmation request for an irreversible action should state the target, key v
 A click is not proof. Look for a success message, a reference number, a new record, or a setting that persists after a safe reload.
 
 - **Errors can be cosmetic.** Some apps show "something went wrong" after the work finished. Check before retrying, since blind retries can duplicate sends or payments.
-- **Autosaved forms.** Wait for the saved indicator, then open the form in a second view and read the values back.
-- **Use an independent channel** where possible: an API read, a public lookup, or the authoritative source. Know what a record can prove; logs may lack detail or show an intermediary's value rather than the original.
+- **Autosaved forms.** Wait for the saved indicator, then read the values back from a second view.
+- **Use an independent channel** where possible: an API read, a public lookup, or the authoritative source. Logs may lack detail or show an intermediary's value rather than the original.
 - If you cannot confirm, say what you tried and what remains uncertain. Never report an attempt as a success.
 
 ## 11. Common failure patterns
@@ -149,19 +143,16 @@ A click is not proof. Look for a success message, a reference number, a new reco
 | Symptom | Likely cause | Safe response |
 |---|---|---|
 | Fill reports success but field is blank, or earlier fields blank out | Direct write ignored; re-render from stale state | Keyboard-style input, blur after each fill, read back. |
-| A dropdown or checkbox wipes the form | Selection triggers a re-render | Make those choices first. |
+| Text vanishes after a selection or upload | That action re-renders the form | Do selections and uploads first, then type. |
 | Field looks filled but validation says empty | Hidden sync field edited, or no real input event | Fill the visible editor; type and delete a character. |
 | Tool crashes or the page closes mid-flow | Tool layer unstable for heavy work | Switch to a script. |
 | Screenshot does not match what you did | Shared folder overwritten | Use a unique working folder; re-run the check. |
-| Wrong account or permission denied | Last-used profile or missing role | Select the profile directly; ask the user to sign in; re-verify. |
+| Wrong account, permission denied, or task tab vanishes | Last-used profile, missing role, or redirecting address | Select the profile directly, open the main address in a fresh tab, re-verify. |
 | Tab freezes; clicks and screenshots time out | Native dialog or blocking pop-up | Reload; read the message safely or ask the user. |
-| Clicks do nothing or reads come back empty or cut off | Panel ignores input; layout shifted; output truncated | Wait, re-locate, read in slices, undo stray changes. |
-| Full page text is too large or the tool withholds it | Long page exceeds what the tool returns | Open the section's own sub-page and extract only the needed fields. |
-| Logged-out view shows only a name or summary | Details are visible only when signed in | Confirm the task justifies a signed-in visit, then use the signed-in route. |
-| A saved address is dead or now shows a different item | Page removed, renamed, or redirected | Confirm identity on the page itself; record "not found" rather than guessing. |
-| Plain requests return an empty or placeholder response | Content renders only with scripts; no API | Use the headless browser instead. |
-| Top search hit is a related but different item (another format, edition, or companion guide) | Search ranks variants above the original | Confirm title, creator, format, and identifier on the item's own page before acting. |
-| Search results promise something the item's own page does not confirm | Listing filters are approximate | Check each candidate's own detail or calendar before acting. |
+| Clicks do nothing, or reads come back empty or cut off | Panel ignores input; layout shifted; output too large | Wait, re-locate, read a smaller section, undo stray changes. |
+| Plain requests return empty, or a logged-out view shows only a summary | Content needs scripts or a signed-in session | Use headless; use the signed-in route only if the task justifies it. |
+| A search hit, listing, or saved address does not match the item | Variants ranked first, approximate filters, or moved pages | Confirm identity on the item's own page; record "not found" rather than guessing. |
+| Changes went live on click, or setup rewrote pages | No confirmation step; unreviewed defaults | Treat such buttons as irreversible; review defaults before accepting. |
 
 ## 12. Report and keep the procedure current
 
@@ -175,6 +166,7 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 - [ ] Visible-browser use was announced and kept to a fresh window or tab.
 - [ ] Account, environment, and target were verified before any write.
 - [ ] Actions visible to other people, even read-only ones, had the user's yes.
+- [ ] Defaults, warnings, and provider compatibility were reviewed before setup.
 - [ ] Controls were inspected first and addressed by label, not position.
 - [ ] Every change was read back, including autosaved values from a second view.
 - [ ] The pre-submit gate passed, and irreversible actions had a record and authorization.
@@ -183,14 +175,14 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 
 ## Optional extras
 
-**Clipboard and files.** Headless browsers often lack clipboard access, so embed values directly. Some upload buttons create a file input only on click and open the system picker, which automation cannot drive; a small page-script override can attach that input to the page instead. If downloads are blocked, use the service's own save-to-storage option or ask the user. Read only the files the task needs.
+**Clipboard and files.** Headless browsers often lack clipboard access, so embed values directly. Some upload buttons create a file input only on click and open the system picker, which automation cannot drive; a small page-script override can attach that input to the page instead. After an upload, look for a preview that needs an explicit save, since dismissing it can discard the file. If downloads are blocked, use the service's own save-to-storage option or ask the user.
 
 **Faithful paste tests.** A simulated paste event can behave differently from a real one. For an accurate test, place the content on the system clipboard, focus the editor, and press the paste shortcut through real keyboard input. Say first that this overwrites the user's clipboard.
 
 **Native confirmation dialogs.** If a dialog freezes the tab, reload, override the page's confirm function to record the message and decline, then read it. Accept only the exact intended message, and reapply after any reload.
 
-**Batches.** Use separate tabs, each with the full brief, at a modest concurrency you choose. Background tabs may not render fully, so bring an item into view before capturing it. For checking many candidates, a background script that loops and records each result beats clicking one by one; keep the request rate polite. When reading many similar pages, reuse one compact extractor, process them in small batches (size is adjustable), and keep a list of dead or redirected addresses to report at the end.
+**Batches.** Use separate tabs, each with the full brief, at a modest concurrency you choose. Background tabs may not render fully, so bring an item into view before capturing it. For many similar pages, reuse one compact extractor, work in small batches (size is adjustable), keep the request rate polite, and list dead or redirected addresses at the end.
 
-**Apps without a full API.** Some apps expose editor or configuration state to page scripts; reading it can be faster than driving slow views, but it changes between versions. Validate edits first and apply them in one step so a failure cannot leave a half-edited autosaved draft. For slow log dashboards, repeat the page's own read-only query over small time windows (size is adjustable) and add up the results.
+**Apps without a full API.** Some apps expose editor or configuration state to page scripts; reading it can be faster than driving slow views, but it changes between versions. Validate edits first and apply them in one step so a failure cannot leave a half-edited autosaved draft. For slow log dashboards, repeat the page's own read-only query over small time windows and add up the results.
 
 **Admin and schema changes.** Before deleting a field or schema item, check what depends on it. When a save needs a security key or password, prepare the change, describe exactly what will happen, leave that step to the user, and verify the saved state afterward.
