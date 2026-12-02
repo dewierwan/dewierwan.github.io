@@ -5737,8 +5737,9 @@ Before navigating deeply, identify the target, what will change, the minimum inf
 - **Reversible changes** the user asked for, including their own preferences, can proceed after normal verification.
 - **Irreversible or high-impact actions** need a pre-action record and confirmation unless the user already authorized that exact action: payments, bookings, sends, invitations, publishing, deletions, ownership or access changes, syncing data elsewhere, anything labeled "cannot be undone." Find these before you start, including buttons that go live with no confirmation dialog.
 - **Autosaving forms have no separate submit.** Each edit can count as final. Settle values and approval first, and leave a field empty until you are sure of it.
+- **Gather the user's details in one round.** Booking and scheduling flows may ignore the signed-in account and ask for personal details that are not on file. Learn what the whole flow will ask for, then request everything at once instead of stopping at each screen. Enter only what each step requires, and keep it out of logs and reports.
 - **Reading can leave a visible footprint.** Some sites show others that the user viewed them or opened a message. Get the user's yes for such a task once, up front.
-- **Credentials stay with the user.** Set up everything around a key or password, then give exact steps to enter it. Never move secrets by automated copy and paste; a copy button can appear to work while the clipboard holds older text.
+- **Credentials stay with the user.** Set up everything around a key or password, then give exact steps to enter it. Never move secrets by automated copy and paste; a copy button can appear to work while the clipboard holds older text. Some admin and settings pages display keys or tokens in plain text, so avoid screenshots and full page-text reads there, redact anything captured, and never copy a secret into notes or reports.
 
 Honor an explicit request to review first. If authorization is missing, prepare and verify the full result, show it, and ask only for the final action.
 
@@ -5775,6 +5776,7 @@ Watch for:
 - **Do uploads and re-rendering choices first,** then text. Blur after every rich-text field, and re-check tricky widgets after later edits.
 - **A save-draft button may close the editor.** Expect to reopen and re-verify.
 - **If a click does nothing or lands wrong,** wait for the layout to settle, locate the target again, and confirm from a screenshot. Screens without an API often ignore simple automation; use real clicks and typing, one setting at a time.
+- **Keep a steady pace.** A rapid burst of actions can trigger a human-verification check. Space out repeated actions (the pause is yours to adjust) and treat any check that appears as the user's step.
 
 ## 8. Verify after every fill
 
@@ -5795,7 +5797,7 @@ Compare each read-back with what you intended. For sensitive content, compare le
 
 - [ ] Correct account, environment, and target item.
 - [ ] Every required field is non-empty and values match intent.
-- [ ] Dropdowns, dates, recipients, and attachments are correct.
+- [ ] Dropdowns, dates, recipients, quantities, and attachments are correct.
 - [ ] No validation errors or unsaved-change notices remain.
 - [ ] The button is the expected one, and the final dialog has no option ticked that widens the action.
 
@@ -5809,6 +5811,7 @@ A click is not proof. Look for a success message, a reference number, a new reco
 
 - **Errors can be cosmetic.** Some apps show "something went wrong" after the work finished. Check before retrying, since blind retries can duplicate sends or payments.
 - **Autosaved forms.** Wait for the saved indicator, then read the values back from a second view.
+- **Carts and baskets.** Read the final list item by item: product, quantity, and delivery date. Bulk-add shortcuts can silently do nothing, and some offers cap how many units you can buy.
 - **Use an independent channel** where possible: an API read, a public lookup, or the authoritative source. Logs may lack detail or show an intermediary's value rather than the original.
 - If you cannot confirm, say what you tried and what remains uncertain. Never report an attempt as a success.
 
@@ -5826,6 +5829,8 @@ A click is not proof. Look for a success message, a reference number, a new reco
 | Clicks do nothing, or reads come back empty or cut off | Panel ignores input; layout shifted; output too large | Wait, re-locate, read a smaller section, undo stray changes. |
 | Plain requests return empty, or a logged-out view shows only a summary | Content needs scripts or a signed-in session | Use headless; use the signed-in route only if the task justifies it. |
 | A search hit, listing, or saved address does not match the item | Variants ranked first, approximate filters, or moved pages | Confirm identity on the item's own page; record "not found" rather than guessing. |
+| Bulk-add link does nothing, cart quantities are off, or a human check appears mid-task | Shortcut unsupported, pickers differ per item, offers cap units, actions too fast | Add items one at a time at a steady pace, read the cart back, note capped items, hand any check to the user. |
+| A flow asks for details the signed-in account should already have | Flow ignores the account or lacks those records | Ask the user for every needed detail in one round, then continue. |
 | Changes went live on click, or setup rewrote pages | No confirmation step; unreviewed defaults | Treat such buttons as irreversible; review defaults before accepting. |
 
 ## 12. Report and keep the procedure current
@@ -5844,7 +5849,8 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 - [ ] Controls were inspected first and addressed by label, not position.
 - [ ] Every change was read back, including autosaved values from a second view.
 - [ ] The pre-submit gate passed, and irreversible actions had a record and authorization.
-- [ ] Steps that need a person were handed over with exact instructions, in as few requests as possible.
+- [ ] Steps and details that need a person were requested with exact instructions, in as few requests as possible.
+- [ ] No secret shown on a page ended up in a screenshot, log, or report.
 - [ ] Success was confirmed with evidence, and uncertainty was reported.
 
 ## Optional extras
@@ -5859,7 +5865,7 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 
 **Apps without a full API.** Some apps expose editor or configuration state to page scripts; reading it can be faster than driving slow views, but it changes between versions. Validate edits first and apply them in one step so a failure cannot leave a half-edited autosaved draft. For slow log dashboards, repeat the page's own read-only query over small time windows and add up the results.
 
-**Admin and schema changes.** Before deleting a field or schema item, check what depends on it. When a save needs a security key or password, prepare the change, describe exactly what will happen, leave that step to the user, and verify the saved state afterward.
+**Admin and schema changes.** Before deleting a field or schema item, check what depends on it. When a save needs a security key or password, prepare the change, describe exactly what will happen, leave that step to the user, and verify the saved state afterward. When changing an integration's permissions, expect its settings page to show credentials; read only the parts you need.
 
 
 ---
@@ -6300,123 +6306,115 @@ Diagnosis: the wrapper kept a bottom margin meant for a contained card, and the 
 
 ---
 name: recurring-events
-description: Sets up the next date of a recurring community event: date, poster, event page, invites, and site listing. Use when someone says set up this week's event or post the next few.
+description: Sets up the next date of a recurring community event: date, poster, event page, invites, and listing. Use when someone says set up this week's event or post the next few.
 ---
 
 # Run a recurring community event
 
-Use this when you host a regular event, such as a monthly book swap or game night, and want the assistant to set up the next one: date, fresh poster, event page, invites, and any website listing, with as few questions as possible.
+Use this when you host a regular event, such as a monthly book swap or game night, and want an assistant to set up the next one: date, fresh poster, event page, invites, and any website listing, with as few questions as possible.
 
 ## Quick version
 
-- Tell the assistant the series name, the rule for when it happens (for example "first Thursday of each month"), the last event number, and any dates that already have an event.
-- Ask it to work out the next open date with a real calendar, not in its head.
-- Have it reuse last time's description and update only what changed.
-- Describe your last few posters and ask for one fresh idea that is clearly different, written as a single-paragraph image prompt.
-- Paste the finished text into your event page yourself, check it as a guest would, and mark yourself as going if that is your habit.
-- Invite the usual people, then check the invite count before and after sending.
-- If the series has a website or shared calendar, add the new link there too, and note whether that worked.
+- Give the assistant the series name, the recurrence rule (for example "first Thursday of each month"), the last event number, which upcoming dates already have events, and whether invites went out for those.
+- Ask it to work out the next open date with a real calendar, not in its head, and to flag clashes such as holidays or venue closures.
+- Paste last time's description and ask it to update only what changed.
+- Describe your last few posters and ask for one clearly different idea, written as a single-paragraph image prompt.
+- Ask for a short checklist to follow on your event platform yourself: fields in order, what to check on the live page, and the invite count you should expect.
+- Ask it to draft a short final note covering what went live, any clash, and any loose ends, with the event link last.
 
 ## Authorization: confirm once, then act
 
-For your own series, standing authorization is the natural default. Confirm it once, in writing: the series, the usual hosts, who gets invited, and what the assistant may publish and send. After that, each new occurrence should need zero questions. Stop and ask only when something real changes: a new venue, a price, a bigger or different audience, a public listing, or a safety issue.
+For your own series, standing authorization is a sensible default. Confirm it once, in writing: the series, the usual hosts, who gets invited, and what the assistant may publish and send. After that, each new occurrence should need no questions, and the same authorization covers finishing an event an earlier run left half done. Stop and ask only when something real changes: a new venue, a price, a bigger or different audience, a public listing, or a safety issue.
 
-Standing authorization does not override the assistant's own safety controls. Try the send step first. If a tool blocks it anyway, do not look for a workaround: finish creating every event in the batch, then ask the host once to approve all the sends together.
+Standing authorization does not override the assistant's own safety controls. If a tool blocks a send anyway, do not look for a workaround. Finish everything else in the batch, then ask the host once to approve all the sends together.
 
-The invite step reads past guest lists, so use them only to invite people to this series, and only people who agreed to hear about future events. Read only the lists you need, leave out unrelated personal details, keep names and counts inside the host team, and make opting out easy.
+The invite step reads past guest lists. Use them only to invite people to this series who agreed to hear about future events, read only the lists you need, leave out unrelated personal details, and keep names and counts inside the host team.
+
+Decide these once at setup, since they vary by host: usual co-hosts, whether the host is marked as going on each new event, whether a clash means "go ahead and flag it" or "ask first," and visibility, cost, and capacity defaults.
 
 ## 1. Work out the date and number
 
-- Compute the next date from the recurrence rule with a calendar or date tool. Weekday and date errors are the most common mistake.
-- Check the events you already host before picking dates, and skip any date that already has one. "Three new ones" means the next three open dates.
-- Take the highest existing event number and add one. For several events, use sequential numbers, each with its own poster.
-- Check for clashes: a holiday, the venue being closed, or the host being away. A clash does not cancel the event by itself. Go ahead and name the clash in the final report so the host can hand off or cancel.
+- Compute dates from the recurrence rule with a calendar or date tool. Weekday errors are the most common mistake.
+- Check existing events first and skip any date already taken. "Three new ones" means the next three open dates.
+- Treat an upcoming event that exists but never had invites sent as unfinished, not done. Finish it in the same run (send its invites, add any missing co-host) and mention it in the report rather than asking about it. Typical signs: no invited count, or a guest list showing only the host.
+- Take the highest existing number and add one. For several events, use sequential numbers, each with its own poster.
+- Check for clashes: holidays, venue closures, the host being away. Handle them by the rule you chose at setup, and always name them in the report.
 
 ## 2. Make a fresh poster
 
-Look at the last two or three posters first so you do not repeat them. If the usual place you keep them is gone, use the images on the most recent event pages instead; viewing them side by side makes repetition easy to spot.
+Look at the last two or three posters first so you do not repeat them. If your usual archive is unavailable, use the images on recent event pages; seeing them side by side makes repetition obvious.
 
-Keep the series identity steady (the name in the same lettering style, the core activity, a warm and simple look) and change the big idea each time, rather than "same style, new scene." Levers worth pulling:
+Keep the series identity steady (name in the same lettering style, the core activity, a warm and simple look) and change the big idea each time, rather than "same style, new scene." Useful levers:
 
-- **Season, weather, light:** first frost, a rainy window, long summer evening light.
+- **Season, weather, light:** first frost, a rainy window, long evening light.
 - **Viewpoint:** looking up past a teacup, a bird's-eye view of the table.
-- **One witty focal object:** a chess knight wearing a party hat, paperbacks stacked like a lighthouse.
-- **Local texture:** a familiar street corner, the venue's door, a local landmark.
+- **One witty focal object:** a chess knight in a party hat, paperbacks stacked like a lighthouse.
+- **Local texture:** a familiar street corner, the venue's door, a landmark.
 
-One clear joke beats a busy scene. Put these guardrails in the prompt: one clear subject, a restrained palette, clean and correctly spelled lettering, no extra fingers or garbled text, no glossy over-rendered finish or generic "epic" lighting. If the result looks like last time or has obvious generated tells, say so and regenerate once or twice. If the tool offers two options, keep the stronger one.
+One clear idea beats a busy scene. Put guardrails in the prompt: one subject, a restrained palette, clean and correctly spelled lettering, no garbled text or extra fingers, no glossy over-rendered finish. If the result repeats last time or looks obviously generated, say so and regenerate a small number of times.
 
-Practical rules for the image tool:
-
-- **Write the prompt as one paragraph.** In many chat tools Enter sends the message, so a multi-line prompt gets cut off. If that happens, send the rest as a follow-up.
-- **Check before retrying.** Image tools sometimes show an error even though the image finished.
-- **Use an account with enough image capacity.** Limited plans can run out before you can regenerate. For several posters, send each prompt in its own fresh chat at the same time.
+Two practical habits: write the prompt as one paragraph, because in many chat tools Enter sends the message; and check whether an image actually finished before retrying after an error. For several posters, use a separate chat per prompt and an account with enough image capacity.
 
 ## 3. Build the event page
 
 Reuse the stable parts of the last description and update the rest. Fill fields in this order, because date pickers are often fragile:
 
 1. Title, using the series pattern, such as "Book Swap #N".
-2. Date, start and end time. Check the shown date before touching anything else.
+2. Date, start, and end time. Check the shown date before touching anything else.
 3. Location, picking the exact venue, not a similar name.
 4. Description.
-5. Image. Wait for the upload to finish and check it shows before editing anything else.
-6. Co-hosts, if any.
-7. Visibility, cost, and capacity at the series defaults.
+5. Image. Wait for the upload to finish and confirm it shows.
+6. Co-hosts and series defaults for visibility, cost, and capacity.
 
-Some platforms publish on a button labeled "Save" or "Done," so know what it does before pressing it. Then check the live page as a guest would: title, date, time, location, description, and image.
-
-If the host wants it (a choice you set once), RSVP as the host: mark going, leave plus-ones and comments empty, close any follow-up prompts, and confirm the page shows one person going.
+Know what the save button does, since some platforms publish on "Save." Then check the live page as a guest would: title, date, time, location, description, and image. If you chose host RSVP at setup, mark the host as going and confirm the count.
 
 ## 4. Invite the approved audience
 
-Invite past guests of the series one past event at a time, including any early unnumbered events.
+Keep a short note of platform steps known to work (description text, time picker, invite flow, where the invited count appears) and reread it before a batch. Tested notes beat rediscovering the same traps.
 
-- **Pick each past event by its exact name**, not its position in a list. Newly created events join the list and shift the rest.
-- **Check the selection before pressing "Select all."** Some platforms pre-select guests, and pressing it again clears them. Skip past events with nobody to select.
-- **Watch the invite count** rise after each group by roughly that group's size. If it stays flat or drops, stop and look.
+Invite past guests one past event at a time, including any early unnumbered events. Three checks catch most errors:
 
-Send, then confirm the final count where the platform records it, which may be a guest management view rather than the invite panel. If guests still show as "sending," reload once before judging. New events invited from the same past events should land on the same count; a mismatch suggests a missed group.
+- **Pick past events by exact name**, not list position. New events join the list and shift the rest.
+- **Look before pressing "Select all."** Some platforms pre-select guests, and pressing it again clears them.
+- **Watch the invite count** rise by roughly each group's size. If it stays flat or drops, stop and look.
+
+After sending, confirm the final count where the platform records it, and allow a moment for pending sends to settle. New events invited from the same past events should show matching counts; a mismatch suggests a missed group.
 
 ## 5. Update the series website or listing
 
-If the series has its own website, newsletter page, or shared calendar, check how it learns about new events. Many sites show only events listed explicitly, because event links are random and cannot be guessed. Skip this step and new events never appear, and any "next event" link stops at the last one listed.
+If the series has a website, newsletter page, or shared calendar, check how it learns about new events. Many list only links added explicitly, so skipping this step means new events never appear and any "next event" link stops at the last one listed.
 
-- Wait until every event in the batch is live, then add all the new links in one update, starting from the latest version if others also edit the site.
-- If the site pulls dates, images, and status from the event platform, add only the links.
-- If the update fails, say so in the report. The events still exist, so this is a follow-up, not a reason to undo anything.
+Once every event in the batch is live, add all new links in one update, starting from the latest version if others edit the site too. If the update fails, say so in the report; the events still exist, so it is a follow-up, not a reason to undo anything.
 
 ## 6. Report
 
-Keep it short: what was created, date and venue, the invite count, any clash from step 1, whether the website or listing was updated, and the live link as the last line with nothing after it, so it is easy to copy.
+Keep it short: what was created, date and venue, invite count, any unfinished event you completed, any clash, whether the listing was updated, and the live link as the last line with nothing after it, so it is easy to copy.
 
 ## Worked example (invented)
 
-Series: "Second Saturday Board Games," monthly, at a neighborhood café, hosts Priya and Tom, invite list is past guests who have not opted out. The host likes to be marked as going, and a small website lists each event link.
+Series: "Second Saturday Board Games," monthly at a neighborhood café, hosts Priya and Tom. Setup choices: invite past guests who have not opted out, mark the host as going, flag clashes rather than ask.
 
-- Last event was #11 in March. A calendar check gives Saturday 12 April, with no event yet, so this is #12.
-- The café closes early that day. The assistant keeps the usual slot and flags the clash.
-- Last two posters were a meeple on a mountain and a rainy window with cards. This time: a bird's-eye view of a game board laid out like a city park, with one tiny meeple walking a dog. Warm colors, hand-lettered title, nothing else in frame.
-- Description carries over except the date and a new line: "Bring a game you have not played in a year."
-- After publishing, the assistant RSVPs as Priya and the page shows "1 going."
-- Invites: 11 past sessions, count rises from 0 to 46 with no drops. Sent, and the guest view shows 46 invited after one reload.
-- The website now shows #12 as the next event.
+- Last event was #11. A calendar check gives Saturday 12 April with no event yet, so this is #12. The café closes early that day; the assistant keeps the usual slot and flags it.
+- Recent posters were a meeple on a mountain and a rainy window with cards. New idea: a bird's-eye view of a game board laid out like a city park, one tiny meeple walking a dog, hand-lettered title, nothing else in frame.
+- Description carries over except the date and one new line.
+- Invites across 11 past sessions rise from 0 to 46 with no drops; the guest view confirms 46.
 
-Report: "Board Games #12 is live for Sat 12 April at the café. 46 people invited, and the website lists it. Note: the café may close early that day, so you may want to confirm the time." Link on the final line.
+Report: "Board Games #12 is live for Sat 12 April at the café. 46 invited, website updated. The café may close early that day, so you may want to confirm the time." Link on the final line.
 
-If Priya later asks for "three more" and #13 already exists for May, the new ones become #14, #15, and #16 on the June, July, and August dates, added to the website in one update, and all three should show the same invite count.
+Later Priya asks for "three more." #13 already exists for May but has no invites and no co-host, so the assistant adds Tom, sends its invites, creates #14 to #16 for June to August, adds all links in one website update, checks that the counts match, and notes "also finished #13."
 
 ## After each run
 
-Keep only reusable lessons, such as a platform change or an updated template, and update your notes in the same session. Before editing, check your own rule for where a lesson belongs: in this workflow, in a shared note on general tool mechanics that applies beyond this series, or in a separate lessons file kept for this workflow.
+Keep only reusable lessons, such as a platform change or an updated template, and update your notes in the same session. Put general tool mechanics in a shared note, and platform-specific steps in the tested-steps note for this workflow.
 
 ## Optional extras
 
 For assistants that drive a browser or other connected tools:
 
-- **Right account for each site:** the image tool and event platform may use different browser profiles, accounts, or workspaces with different limits. Route each site correctly and verify the active account before acting.
-- **Reviewing past posters without a browser:** fetch the last few event pages from your own event list, pull out each poster at a small size, and join them into one strip to review in a single view.
-- **Stale text in input boxes:** scripted sending can leave an old prompt in a chat box. Read it before typing; replace it if it was automated, and save it and tell the host if they wrote it. Clear the box when done.
-- **File handling:** avoid buttons that open a native file dialog the tool cannot control; use the page's file input or the tool's file-chooser support, from a folder the tool can read. If the browser blocks repeat downloads, capture the image another way, such as a full-size screenshot of just the image, with its tab in front.
-- **Verify after every on-screen change:** pages shift when controls appear, windows resize, or content is still loading. Take a fresh screenshot before each click after any shift, confirm nothing changed by accident, close pickers by clicking empty background, and retype if early typing was lost.
-- **Scripted invite loop:** handle one past event per call to stay under time limits, group a handful of calls into a batch, normalize unusual spaces before matching labels, wait for each list to load, and read the count after each pass.
-- **Website built from a code repository:** keep a small script that adds event links to the site's list. Pull the latest version, run the script once with all new links, calling it by its full path so it works from whatever folder the session happens to be in, commit with a message naming the event numbers, publish, and confirm the events appear.
+- **Right account per site:** the image tool and event platform may use different profiles or workspaces with different limits. Verify the active account before acting.
+- **Reviewing posters without a browser:** fetch recent event pages from your own list, extract each poster at small size, and join them into one strip.
+- **Stale input text:** scripted sending can leave an old prompt in a chat box. Read it first; replace it if automated, keep it and tell the host if they wrote it, and clear the box when done.
+- **Files:** avoid native file dialogs the tool cannot control; use the page's file input or the tool's file-chooser support. If repeat downloads are blocked, capture the image another way, such as a full-size screenshot of it.
+- **Verify after layout changes:** take a fresh screenshot before clicking after anything shifts, close pickers by clicking empty background, and retype if early typing was lost.
+- **Scripted invite loop:** one past event per call to stay under time limits, normalize unusual spaces before matching labels, wait for lists to load, and read the count after each pass. Save working snippets, including how to spot an unfinished event, in your tested-steps note.
+- **Website from a code repository:** keep a small script that adds event links. Pull the latest version, run it once with all new links using its full path, commit with a message naming the event numbers, publish, and confirm the events appear.

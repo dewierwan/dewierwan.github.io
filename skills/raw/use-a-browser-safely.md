@@ -63,8 +63,9 @@ Before navigating deeply, identify the target, what will change, the minimum inf
 - **Reversible changes** the user asked for, including their own preferences, can proceed after normal verification.
 - **Irreversible or high-impact actions** need a pre-action record and confirmation unless the user already authorized that exact action: payments, bookings, sends, invitations, publishing, deletions, ownership or access changes, syncing data elsewhere, anything labeled "cannot be undone." Find these before you start, including buttons that go live with no confirmation dialog.
 - **Autosaving forms have no separate submit.** Each edit can count as final. Settle values and approval first, and leave a field empty until you are sure of it.
+- **Gather the user's details in one round.** Booking and scheduling flows may ignore the signed-in account and ask for personal details that are not on file. Learn what the whole flow will ask for, then request everything at once instead of stopping at each screen. Enter only what each step requires, and keep it out of logs and reports.
 - **Reading can leave a visible footprint.** Some sites show others that the user viewed them or opened a message. Get the user's yes for such a task once, up front.
-- **Credentials stay with the user.** Set up everything around a key or password, then give exact steps to enter it. Never move secrets by automated copy and paste; a copy button can appear to work while the clipboard holds older text.
+- **Credentials stay with the user.** Set up everything around a key or password, then give exact steps to enter it. Never move secrets by automated copy and paste; a copy button can appear to work while the clipboard holds older text. Some admin and settings pages display keys or tokens in plain text, so avoid screenshots and full page-text reads there, redact anything captured, and never copy a secret into notes or reports.
 
 Honor an explicit request to review first. If authorization is missing, prepare and verify the full result, show it, and ask only for the final action.
 
@@ -101,6 +102,7 @@ Watch for:
 - **Do uploads and re-rendering choices first,** then text. Blur after every rich-text field, and re-check tricky widgets after later edits.
 - **A save-draft button may close the editor.** Expect to reopen and re-verify.
 - **If a click does nothing or lands wrong,** wait for the layout to settle, locate the target again, and confirm from a screenshot. Screens without an API often ignore simple automation; use real clicks and typing, one setting at a time.
+- **Keep a steady pace.** A rapid burst of actions can trigger a human-verification check. Space out repeated actions (the pause is yours to adjust) and treat any check that appears as the user's step.
 
 ## 8. Verify after every fill
 
@@ -121,7 +123,7 @@ Compare each read-back with what you intended. For sensitive content, compare le
 
 - [ ] Correct account, environment, and target item.
 - [ ] Every required field is non-empty and values match intent.
-- [ ] Dropdowns, dates, recipients, and attachments are correct.
+- [ ] Dropdowns, dates, recipients, quantities, and attachments are correct.
 - [ ] No validation errors or unsaved-change notices remain.
 - [ ] The button is the expected one, and the final dialog has no option ticked that widens the action.
 
@@ -135,6 +137,7 @@ A click is not proof. Look for a success message, a reference number, a new reco
 
 - **Errors can be cosmetic.** Some apps show "something went wrong" after the work finished. Check before retrying, since blind retries can duplicate sends or payments.
 - **Autosaved forms.** Wait for the saved indicator, then read the values back from a second view.
+- **Carts and baskets.** Read the final list item by item: product, quantity, and delivery date. Bulk-add shortcuts can silently do nothing, and some offers cap how many units you can buy.
 - **Use an independent channel** where possible: an API read, a public lookup, or the authoritative source. Logs may lack detail or show an intermediary's value rather than the original.
 - If you cannot confirm, say what you tried and what remains uncertain. Never report an attempt as a success.
 
@@ -152,6 +155,8 @@ A click is not proof. Look for a success message, a reference number, a new reco
 | Clicks do nothing, or reads come back empty or cut off | Panel ignores input; layout shifted; output too large | Wait, re-locate, read a smaller section, undo stray changes. |
 | Plain requests return empty, or a logged-out view shows only a summary | Content needs scripts or a signed-in session | Use headless; use the signed-in route only if the task justifies it. |
 | A search hit, listing, or saved address does not match the item | Variants ranked first, approximate filters, or moved pages | Confirm identity on the item's own page; record "not found" rather than guessing. |
+| Bulk-add link does nothing, cart quantities are off, or a human check appears mid-task | Shortcut unsupported, pickers differ per item, offers cap units, actions too fast | Add items one at a time at a steady pace, read the cart back, note capped items, hand any check to the user. |
+| A flow asks for details the signed-in account should already have | Flow ignores the account or lacks those records | Ask the user for every needed detail in one round, then continue. |
 | Changes went live on click, or setup rewrote pages | No confirmation step; unreviewed defaults | Treat such buttons as irreversible; review defaults before accepting. |
 
 ## 12. Report and keep the procedure current
@@ -170,7 +175,8 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 - [ ] Controls were inspected first and addressed by label, not position.
 - [ ] Every change was read back, including autosaved values from a second view.
 - [ ] The pre-submit gate passed, and irreversible actions had a record and authorization.
-- [ ] Steps that need a person were handed over with exact instructions, in as few requests as possible.
+- [ ] Steps and details that need a person were requested with exact instructions, in as few requests as possible.
+- [ ] No secret shown on a page ended up in a screenshot, log, or report.
 - [ ] Success was confirmed with evidence, and uncertainty was reported.
 
 ## Optional extras
@@ -185,4 +191,4 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 
 **Apps without a full API.** Some apps expose editor or configuration state to page scripts; reading it can be faster than driving slow views, but it changes between versions. Validate edits first and apply them in one step so a failure cannot leave a half-edited autosaved draft. For slow log dashboards, repeat the page's own read-only query over small time windows and add up the results.
 
-**Admin and schema changes.** Before deleting a field or schema item, check what depends on it. When a save needs a security key or password, prepare the change, describe exactly what will happen, leave that step to the user, and verify the saved state afterward.
+**Admin and schema changes.** Before deleting a field or schema item, check what depends on it. When a save needs a security key or password, prepare the change, describe exactly what will happen, leave that step to the user, and verify the saved state afterward. When changing an integration's permissions, expect its settings page to show credentials; read only the parts you need.

@@ -1,98 +1,86 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="robots" content="noindex,nofollow,noarchive"><title>Run a recurring community event · AI skills</title><meta name="description" content="Sets up the next date of a recurring community event: date, poster, event page, invites, and site listing. Use when someone says set up this week&#39;s event or post the next few.">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>Run a recurring community event · AI skills</title><meta name="description" content="Sets up the next date of a recurring community event: date, poster, event page, invites, and listing. Use when someone says set up this week&#39;s event or post the next few.">
 <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="alternate" type="text/markdown" href="/skills/raw/recurring-events.md"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23111111%22/><text x=%2250%22 y=%2253%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-family=%22Georgia, 'Times New Roman', serif%22 font-size=%2246%22 letter-spacing=%221%22 fill=%22%23ffffff%22>DE</text></svg>"><link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/skills/styles.css"></head><body><main><a class="back" href="/skills/">← Skills</a><header class="skill-header"><h1>Run a recurring community event</h1><p class="description">Sets up the next date of a recurring community event: date, poster, event page, invites, and site listing. Use when someone says set up this week&#39;s event or post the next few.</p><div class="skill-actions"><a href="/skills/raw/recurring-events.md">Raw Markdown</a><button class="copy" type="button" data-copy="/skills/raw/recurring-events.md">Copy Markdown</button></div></header><article class="skill-body"><p>Use this when you host a regular event, such as a monthly book swap or game night, and want the assistant to set up the next one: date, fresh poster, event page, invites, and any website listing, with as few questions as possible.</p>
+<link rel="alternate" type="text/markdown" href="/skills/raw/recurring-events.md"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23111111%22/><text x=%2250%22 y=%2253%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-family=%22Georgia, 'Times New Roman', serif%22 font-size=%2246%22 letter-spacing=%221%22 fill=%22%23ffffff%22>DE</text></svg>"><link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/skills/styles.css"></head><body><main><a class="back" href="/skills/">← Skills</a><header class="skill-header"><h1>Run a recurring community event</h1><p class="description">Sets up the next date of a recurring community event: date, poster, event page, invites, and listing. Use when someone says set up this week&#39;s event or post the next few.</p><div class="skill-actions"><a href="/skills/raw/recurring-events.md">Raw Markdown</a><button class="copy" type="button" data-copy="/skills/raw/recurring-events.md">Copy Markdown</button></div></header><article class="skill-body"><p>Use this when you host a regular event, such as a monthly book swap or game night, and want an assistant to set up the next one: date, fresh poster, event page, invites, and any website listing, with as few questions as possible.</p>
 <h3>Quick version</h3>
 <ul>
-<li>Tell the assistant the series name, the rule for when it happens (for example &quot;first Thursday of each month&quot;), the last event number, and any dates that already have an event.</li>
-<li>Ask it to work out the next open date with a real calendar, not in its head.</li>
-<li>Have it reuse last time&#39;s description and update only what changed.</li>
-<li>Describe your last few posters and ask for one fresh idea that is clearly different, written as a single-paragraph image prompt.</li>
-<li>Paste the finished text into your event page yourself, check it as a guest would, and mark yourself as going if that is your habit.</li>
-<li>Invite the usual people, then check the invite count before and after sending.</li>
-<li>If the series has a website or shared calendar, add the new link there too, and note whether that worked.</li>
+<li>Give the assistant the series name, the recurrence rule (for example &quot;first Thursday of each month&quot;), the last event number, which upcoming dates already have events, and whether invites went out for those.</li>
+<li>Ask it to work out the next open date with a real calendar, not in its head, and to flag clashes such as holidays or venue closures.</li>
+<li>Paste last time&#39;s description and ask it to update only what changed.</li>
+<li>Describe your last few posters and ask for one clearly different idea, written as a single-paragraph image prompt.</li>
+<li>Ask for a short checklist to follow on your event platform yourself: fields in order, what to check on the live page, and the invite count you should expect.</li>
+<li>Ask it to draft a short final note covering what went live, any clash, and any loose ends, with the event link last.</li>
 </ul>
 <h3>Authorization: confirm once, then act</h3>
-<p>For your own series, standing authorization is the natural default. Confirm it once, in writing: the series, the usual hosts, who gets invited, and what the assistant may publish and send. After that, each new occurrence should need zero questions. Stop and ask only when something real changes: a new venue, a price, a bigger or different audience, a public listing, or a safety issue.</p>
-<p>Standing authorization does not override the assistant&#39;s own safety controls. Try the send step first. If a tool blocks it anyway, do not look for a workaround: finish creating every event in the batch, then ask the host once to approve all the sends together.</p>
-<p>The invite step reads past guest lists, so use them only to invite people to this series, and only people who agreed to hear about future events. Read only the lists you need, leave out unrelated personal details, keep names and counts inside the host team, and make opting out easy.</p>
+<p>For your own series, standing authorization is a sensible default. Confirm it once, in writing: the series, the usual hosts, who gets invited, and what the assistant may publish and send. After that, each new occurrence should need no questions, and the same authorization covers finishing an event an earlier run left half done. Stop and ask only when something real changes: a new venue, a price, a bigger or different audience, a public listing, or a safety issue.</p>
+<p>Standing authorization does not override the assistant&#39;s own safety controls. If a tool blocks a send anyway, do not look for a workaround. Finish everything else in the batch, then ask the host once to approve all the sends together.</p>
+<p>The invite step reads past guest lists. Use them only to invite people to this series who agreed to hear about future events, read only the lists you need, leave out unrelated personal details, and keep names and counts inside the host team.</p>
+<p>Decide these once at setup, since they vary by host: usual co-hosts, whether the host is marked as going on each new event, whether a clash means &quot;go ahead and flag it&quot; or &quot;ask first,&quot; and visibility, cost, and capacity defaults.</p>
 <h3>1. Work out the date and number</h3>
 <ul>
-<li>Compute the next date from the recurrence rule with a calendar or date tool. Weekday and date errors are the most common mistake.</li>
-<li>Check the events you already host before picking dates, and skip any date that already has one. &quot;Three new ones&quot; means the next three open dates.</li>
-<li>Take the highest existing event number and add one. For several events, use sequential numbers, each with its own poster.</li>
-<li>Check for clashes: a holiday, the venue being closed, or the host being away. A clash does not cancel the event by itself. Go ahead and name the clash in the final report so the host can hand off or cancel.</li>
+<li>Compute dates from the recurrence rule with a calendar or date tool. Weekday errors are the most common mistake.</li>
+<li>Check existing events first and skip any date already taken. &quot;Three new ones&quot; means the next three open dates.</li>
+<li>Treat an upcoming event that exists but never had invites sent as unfinished, not done. Finish it in the same run (send its invites, add any missing co-host) and mention it in the report rather than asking about it. Typical signs: no invited count, or a guest list showing only the host.</li>
+<li>Take the highest existing number and add one. For several events, use sequential numbers, each with its own poster.</li>
+<li>Check for clashes: holidays, venue closures, the host being away. Handle them by the rule you chose at setup, and always name them in the report.</li>
 </ul>
 <h3>2. Make a fresh poster</h3>
-<p>Look at the last two or three posters first so you do not repeat them. If the usual place you keep them is gone, use the images on the most recent event pages instead; viewing them side by side makes repetition easy to spot.</p>
-<p>Keep the series identity steady (the name in the same lettering style, the core activity, a warm and simple look) and change the big idea each time, rather than &quot;same style, new scene.&quot; Levers worth pulling:</p>
+<p>Look at the last two or three posters first so you do not repeat them. If your usual archive is unavailable, use the images on recent event pages; seeing them side by side makes repetition obvious.</p>
+<p>Keep the series identity steady (name in the same lettering style, the core activity, a warm and simple look) and change the big idea each time, rather than &quot;same style, new scene.&quot; Useful levers:</p>
 <ul>
-<li><strong>Season, weather, light:</strong> first frost, a rainy window, long summer evening light.</li>
+<li><strong>Season, weather, light:</strong> first frost, a rainy window, long evening light.</li>
 <li><strong>Viewpoint:</strong> looking up past a teacup, a bird&#39;s-eye view of the table.</li>
-<li><strong>One witty focal object:</strong> a chess knight wearing a party hat, paperbacks stacked like a lighthouse.</li>
-<li><strong>Local texture:</strong> a familiar street corner, the venue&#39;s door, a local landmark.</li>
+<li><strong>One witty focal object:</strong> a chess knight in a party hat, paperbacks stacked like a lighthouse.</li>
+<li><strong>Local texture:</strong> a familiar street corner, the venue&#39;s door, a landmark.</li>
 </ul>
-<p>One clear joke beats a busy scene. Put these guardrails in the prompt: one clear subject, a restrained palette, clean and correctly spelled lettering, no extra fingers or garbled text, no glossy over-rendered finish or generic &quot;epic&quot; lighting. If the result looks like last time or has obvious generated tells, say so and regenerate once or twice. If the tool offers two options, keep the stronger one.</p>
-<p>Practical rules for the image tool:</p>
-<ul>
-<li><strong>Write the prompt as one paragraph.</strong> In many chat tools Enter sends the message, so a multi-line prompt gets cut off. If that happens, send the rest as a follow-up.</li>
-<li><strong>Check before retrying.</strong> Image tools sometimes show an error even though the image finished.</li>
-<li><strong>Use an account with enough image capacity.</strong> Limited plans can run out before you can regenerate. For several posters, send each prompt in its own fresh chat at the same time.</li>
-</ul>
+<p>One clear idea beats a busy scene. Put guardrails in the prompt: one subject, a restrained palette, clean and correctly spelled lettering, no garbled text or extra fingers, no glossy over-rendered finish. If the result repeats last time or looks obviously generated, say so and regenerate a small number of times.</p>
+<p>Two practical habits: write the prompt as one paragraph, because in many chat tools Enter sends the message; and check whether an image actually finished before retrying after an error. For several posters, use a separate chat per prompt and an account with enough image capacity.</p>
 <h3>3. Build the event page</h3>
 <p>Reuse the stable parts of the last description and update the rest. Fill fields in this order, because date pickers are often fragile:</p>
 <ol>
 <li>Title, using the series pattern, such as &quot;Book Swap #N&quot;.</li>
-<li>Date, start and end time. Check the shown date before touching anything else.</li>
+<li>Date, start, and end time. Check the shown date before touching anything else.</li>
 <li>Location, picking the exact venue, not a similar name.</li>
 <li>Description.</li>
-<li>Image. Wait for the upload to finish and check it shows before editing anything else.</li>
-<li>Co-hosts, if any.</li>
-<li>Visibility, cost, and capacity at the series defaults.</li>
+<li>Image. Wait for the upload to finish and confirm it shows.</li>
+<li>Co-hosts and series defaults for visibility, cost, and capacity.</li>
 </ol>
-<p>Some platforms publish on a button labeled &quot;Save&quot; or &quot;Done,&quot; so know what it does before pressing it. Then check the live page as a guest would: title, date, time, location, description, and image.</p>
-<p>If the host wants it (a choice you set once), RSVP as the host: mark going, leave plus-ones and comments empty, close any follow-up prompts, and confirm the page shows one person going.</p>
+<p>Know what the save button does, since some platforms publish on &quot;Save.&quot; Then check the live page as a guest would: title, date, time, location, description, and image. If you chose host RSVP at setup, mark the host as going and confirm the count.</p>
 <h3>4. Invite the approved audience</h3>
-<p>Invite past guests of the series one past event at a time, including any early unnumbered events.</p>
+<p>Keep a short note of platform steps known to work (description text, time picker, invite flow, where the invited count appears) and reread it before a batch. Tested notes beat rediscovering the same traps.</p>
+<p>Invite past guests one past event at a time, including any early unnumbered events. Three checks catch most errors:</p>
 <ul>
-<li><strong>Pick each past event by its exact name</strong>, not its position in a list. Newly created events join the list and shift the rest.</li>
-<li><strong>Check the selection before pressing &quot;Select all.&quot;</strong> Some platforms pre-select guests, and pressing it again clears them. Skip past events with nobody to select.</li>
-<li><strong>Watch the invite count</strong> rise after each group by roughly that group&#39;s size. If it stays flat or drops, stop and look.</li>
+<li><strong>Pick past events by exact name</strong>, not list position. New events join the list and shift the rest.</li>
+<li><strong>Look before pressing &quot;Select all.&quot;</strong> Some platforms pre-select guests, and pressing it again clears them.</li>
+<li><strong>Watch the invite count</strong> rise by roughly each group&#39;s size. If it stays flat or drops, stop and look.</li>
 </ul>
-<p>Send, then confirm the final count where the platform records it, which may be a guest management view rather than the invite panel. If guests still show as &quot;sending,&quot; reload once before judging. New events invited from the same past events should land on the same count; a mismatch suggests a missed group.</p>
+<p>After sending, confirm the final count where the platform records it, and allow a moment for pending sends to settle. New events invited from the same past events should show matching counts; a mismatch suggests a missed group.</p>
 <h3>5. Update the series website or listing</h3>
-<p>If the series has its own website, newsletter page, or shared calendar, check how it learns about new events. Many sites show only events listed explicitly, because event links are random and cannot be guessed. Skip this step and new events never appear, and any &quot;next event&quot; link stops at the last one listed.</p>
-<ul>
-<li>Wait until every event in the batch is live, then add all the new links in one update, starting from the latest version if others also edit the site.</li>
-<li>If the site pulls dates, images, and status from the event platform, add only the links.</li>
-<li>If the update fails, say so in the report. The events still exist, so this is a follow-up, not a reason to undo anything.</li>
-</ul>
+<p>If the series has a website, newsletter page, or shared calendar, check how it learns about new events. Many list only links added explicitly, so skipping this step means new events never appear and any &quot;next event&quot; link stops at the last one listed.</p>
+<p>Once every event in the batch is live, add all new links in one update, starting from the latest version if others edit the site too. If the update fails, say so in the report; the events still exist, so it is a follow-up, not a reason to undo anything.</p>
 <h3>6. Report</h3>
-<p>Keep it short: what was created, date and venue, the invite count, any clash from step 1, whether the website or listing was updated, and the live link as the last line with nothing after it, so it is easy to copy.</p>
+<p>Keep it short: what was created, date and venue, invite count, any unfinished event you completed, any clash, whether the listing was updated, and the live link as the last line with nothing after it, so it is easy to copy.</p>
 <h3>Worked example (invented)</h3>
-<p>Series: &quot;Second Saturday Board Games,&quot; monthly, at a neighborhood café, hosts Priya and Tom, invite list is past guests who have not opted out. The host likes to be marked as going, and a small website lists each event link.</p>
+<p>Series: &quot;Second Saturday Board Games,&quot; monthly at a neighborhood café, hosts Priya and Tom. Setup choices: invite past guests who have not opted out, mark the host as going, flag clashes rather than ask.</p>
 <ul>
-<li>Last event was #11 in March. A calendar check gives Saturday 12 April, with no event yet, so this is #12.</li>
-<li>The café closes early that day. The assistant keeps the usual slot and flags the clash.</li>
-<li>Last two posters were a meeple on a mountain and a rainy window with cards. This time: a bird&#39;s-eye view of a game board laid out like a city park, with one tiny meeple walking a dog. Warm colors, hand-lettered title, nothing else in frame.</li>
-<li>Description carries over except the date and a new line: &quot;Bring a game you have not played in a year.&quot;</li>
-<li>After publishing, the assistant RSVPs as Priya and the page shows &quot;1 going.&quot;</li>
-<li>Invites: 11 past sessions, count rises from 0 to 46 with no drops. Sent, and the guest view shows 46 invited after one reload.</li>
-<li>The website now shows #12 as the next event.</li>
+<li>Last event was #11. A calendar check gives Saturday 12 April with no event yet, so this is #12. The café closes early that day; the assistant keeps the usual slot and flags it.</li>
+<li>Recent posters were a meeple on a mountain and a rainy window with cards. New idea: a bird&#39;s-eye view of a game board laid out like a city park, one tiny meeple walking a dog, hand-lettered title, nothing else in frame.</li>
+<li>Description carries over except the date and one new line.</li>
+<li>Invites across 11 past sessions rise from 0 to 46 with no drops; the guest view confirms 46.</li>
 </ul>
-<p>Report: &quot;Board Games #12 is live for Sat 12 April at the café. 46 people invited, and the website lists it. Note: the café may close early that day, so you may want to confirm the time.&quot; Link on the final line.</p>
-<p>If Priya later asks for &quot;three more&quot; and #13 already exists for May, the new ones become #14, #15, and #16 on the June, July, and August dates, added to the website in one update, and all three should show the same invite count.</p>
+<p>Report: &quot;Board Games #12 is live for Sat 12 April at the café. 46 invited, website updated. The café may close early that day, so you may want to confirm the time.&quot; Link on the final line.</p>
+<p>Later Priya asks for &quot;three more.&quot; #13 already exists for May but has no invites and no co-host, so the assistant adds Tom, sends its invites, creates #14 to #16 for June to August, adds all links in one website update, checks that the counts match, and notes &quot;also finished #13.&quot;</p>
 <h3>After each run</h3>
-<p>Keep only reusable lessons, such as a platform change or an updated template, and update your notes in the same session. Before editing, check your own rule for where a lesson belongs: in this workflow, in a shared note on general tool mechanics that applies beyond this series, or in a separate lessons file kept for this workflow.</p>
+<p>Keep only reusable lessons, such as a platform change or an updated template, and update your notes in the same session. Put general tool mechanics in a shared note, and platform-specific steps in the tested-steps note for this workflow.</p>
 <h3>Optional extras</h3>
 <p>For assistants that drive a browser or other connected tools:</p>
 <ul>
-<li><strong>Right account for each site:</strong> the image tool and event platform may use different browser profiles, accounts, or workspaces with different limits. Route each site correctly and verify the active account before acting.</li>
-<li><strong>Reviewing past posters without a browser:</strong> fetch the last few event pages from your own event list, pull out each poster at a small size, and join them into one strip to review in a single view.</li>
-<li><strong>Stale text in input boxes:</strong> scripted sending can leave an old prompt in a chat box. Read it before typing; replace it if it was automated, and save it and tell the host if they wrote it. Clear the box when done.</li>
-<li><strong>File handling:</strong> avoid buttons that open a native file dialog the tool cannot control; use the page&#39;s file input or the tool&#39;s file-chooser support, from a folder the tool can read. If the browser blocks repeat downloads, capture the image another way, such as a full-size screenshot of just the image, with its tab in front.</li>
-<li><strong>Verify after every on-screen change:</strong> pages shift when controls appear, windows resize, or content is still loading. Take a fresh screenshot before each click after any shift, confirm nothing changed by accident, close pickers by clicking empty background, and retype if early typing was lost.</li>
-<li><strong>Scripted invite loop:</strong> handle one past event per call to stay under time limits, group a handful of calls into a batch, normalize unusual spaces before matching labels, wait for each list to load, and read the count after each pass.</li>
-<li><strong>Website built from a code repository:</strong> keep a small script that adds event links to the site&#39;s list. Pull the latest version, run the script once with all new links, calling it by its full path so it works from whatever folder the session happens to be in, commit with a message naming the event numbers, publish, and confirm the events appear.</li>
+<li><strong>Right account per site:</strong> the image tool and event platform may use different profiles or workspaces with different limits. Verify the active account before acting.</li>
+<li><strong>Reviewing posters without a browser:</strong> fetch recent event pages from your own list, extract each poster at small size, and join them into one strip.</li>
+<li><strong>Stale input text:</strong> scripted sending can leave an old prompt in a chat box. Read it first; replace it if automated, keep it and tell the host if they wrote it, and clear the box when done.</li>
+<li><strong>Files:</strong> avoid native file dialogs the tool cannot control; use the page&#39;s file input or the tool&#39;s file-chooser support. If repeat downloads are blocked, capture the image another way, such as a full-size screenshot of it.</li>
+<li><strong>Verify after layout changes:</strong> take a fresh screenshot before clicking after anything shifts, close pickers by clicking empty background, and retype if early typing was lost.</li>
+<li><strong>Scripted invite loop:</strong> one past event per call to stay under time limits, normalize unusual spaces before matching labels, wait for lists to load, and read the count after each pass. Save working snippets, including how to spot an unfinished event, in your tested-steps note.</li>
+<li><strong>Website from a code repository:</strong> keep a small script that adds event links. Pull the latest version, run it once with all new links using its full path, commit with a message naming the event numbers, publish, and confirm the events appear.</li>
 </ul></article><footer><a href="/skills/LICENSE.txt">CC0</a></footer></main><script>document.querySelector('[data-copy]').addEventListener('click',async function(){try{const text=await fetch(this.dataset.copy).then(r=>{if(!r.ok)throw new Error();return r.text()});await navigator.clipboard.writeText(text);this.textContent='Copied'}catch{this.textContent='Open raw Markdown'}})</script></body></html>
