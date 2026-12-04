@@ -137,7 +137,7 @@ A click is not proof. Look for a success message, a reference number, a new reco
 
 - **Errors can be cosmetic.** Some apps show "something went wrong" after the work finished. Check before retrying, since blind retries can duplicate sends or payments.
 - **Autosaved forms.** Wait for the saved indicator, then read the values back from a second view.
-- **Carts and baskets.** Read the final list item by item: product, quantity, and delivery date. Bulk-add shortcuts can silently do nothing, and some offers cap how many units you can buy.
+- **Carts and baskets.** The same care applies to work and personal store accounts, and to looking up past orders. Read the final list item by item: product, quantity, and delivery date. Bulk-add shortcuts can silently do nothing, and some offers cap how many units you can buy. When reordering from past orders, confirm each item on its own page still matches (same product, size, and seller).
 - **Use an independent channel** where possible: an API read, a public lookup, or the authoritative source. Logs may lack detail or show an intermediary's value rather than the original.
 - If you cannot confirm, say what you tried and what remains uncertain. Never report an attempt as a success.
 
@@ -155,7 +155,7 @@ A click is not proof. Look for a success message, a reference number, a new reco
 | Clicks do nothing, or reads come back empty or cut off | Panel ignores input; layout shifted; output too large | Wait, re-locate, read a smaller section, undo stray changes. |
 | Plain requests return empty, or a logged-out view shows only a summary | Content needs scripts or a signed-in session | Use headless; use the signed-in route only if the task justifies it. |
 | A search hit, listing, or saved address does not match the item | Variants ranked first, approximate filters, or moved pages | Confirm identity on the item's own page; record "not found" rather than guessing. |
-| Bulk-add link does nothing, cart quantities are off, or a human check appears mid-task | Shortcut unsupported, pickers differ per item, offers cap units, actions too fast | Add items one at a time at a steady pace, read the cart back, note capped items, hand any check to the user. |
+| Bulk-add link does nothing, cart quantities are off, or a human check appears mid-task (work or personal store) | Shortcut unsupported, pickers differ per item, offers cap units, actions too fast | Add items one at a time at a steady pace, read the cart back, note capped items, hand any check to the user. |
 | A flow asks for details the signed-in account should already have | Flow ignores the account or lacks those records | Ask the user for every needed detail in one round, then continue. |
 | Changes went live on click, or setup rewrote pages | No confirmation step; unreviewed defaults | Treat such buttons as irreversible; review defaults before accepting. |
 
