@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Photo scavenger hunt</title>
+<meta name="description" content="Photos from the BlueDot off-site photo scavenger hunt, 6 Dec 2026.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: 'Atkinson Hyperlegible Next';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: block; /* never show text in a stand-in font: it waits a moment for the real one */
+    src: url('/fonts/atkinson-hyperlegible-next-latin.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Bricolage Grotesque';
+    font-style: normal;
+    font-weight: 400 700;
+    font-stretch: 100%;
+    font-display: block;
+    src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  }
+  /* Stand-ins used only to lay the page out while the real fonts download (the text is hidden until then). */
+  @font-face {
+    font-family: 'Atkinson Fallback';
+    src: local('Arial');
+    size-adjust: 99.47%;
+    ascent-override: 98.52%;
+    descent-override: 32.17%;
+    line-gap-override: 0%;
+  }
+  @font-face {
+    font-family: 'Bricolage Fallback';
+    font-weight: 400 700;
+    src: local('Arial Bold'), local('Arial-BoldMT'), local('Arial');
+    size-adjust: 100.47%;
+    ascent-override: 92.57%;
+    descent-override: 26.87%;
+    line-gap-override: 0%;
+  }
+
+  :root {
+    --bg: #ffffff;
+    --text: #111111;
+    --muted: #6b6b6b; /* only for the one line under a slide's title */
+    /* Every size follows the window, so a slide always fits on one screen, from a phone to a projector. */
+    --pad-x: max(12px, 2vw);
+    --h1: min(5vh, 6.4vw);
+    --sub: max(12px, min(2.5vh, 3.6vw));
+    --label: max(12px, min(2.4vh, 3.4vw));
+    --small: max(11px, min(1.7vh, 2.2vw));
+    --ui: max(12px, min(1.7vh, 2.4vw));
+    --btn: calc(var(--ui) * 2.3);
+    --bar: calc(var(--btn) + max(8px, 1.2vh));
+  }
+  @media (pointer: coarse) {
+    :root { --btn: max(44px, calc(var(--ui) * 2.3)); }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212;
+      --text: #ededed;
+      --muted: #a3a3a3;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Atkinson Hyperlegible Next', 'Atkinson Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1 {
+    font-family: 'Bricolage Grotesque', 'Bricolage Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  button {
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--text);
+    border-radius: 8px;
+    height: var(--btn);
+    min-width: var(--btn);
+    padding: 0 0.8em;
+    cursor: pointer;
+  }
+
+  #stage { position: fixed; inset: 0; }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: max(10px, 2.2vh) var(--pad-x) calc(var(--bar) + max(8px, 1.4vh));
+  }
+  .head { margin: 0 0 max(8px, 1.4vh); }
+  .head h1 { font-size: var(--h1); line-height: 1.1; }
+  .meta { margin: 0.5vh 0 0; font-size: var(--sub); line-height: 1.3; color: var(--muted); }
+  .meta b { color: var(--text); }
+
+  /* A photo keeps its shape and is as large as its tile allows; the box around it is exactly the photo,
+     so a winner's crown sits on the photo's own corner. */
+  .tile {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    container-type: size;
+    position: relative;
+  }
+  .ph {
+    position: relative;
+    flex: none;
+    width: min(100cqw, calc(100cqh * var(--r)));
+    aspect-ratio: var(--r);
+  }
+  .ph img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; cursor: zoom-in; }
+  @supports not (width: 1cqw) {
+    .ph { position: absolute; inset: 0; width: auto; aspect-ratio: auto; }
+    .ph img { object-fit: contain; }
+  }
+  .badge {
+    position: absolute;
+    top: max(4px, 0.8vh);
+    right: max(4px, 0.8vh);
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.28em 0.7em 0.28em 0.5em;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #111111;
+    font-size: var(--small);
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+  }
+  .badge svg { width: 1.25em; height: 1.25em; fill: currentColor; flex: none; }
+  .badge.mini { padding: 0.22em; top: 3px; right: 3px; }
+  .badge.mini svg { width: 1.1em; height: 1.1em; }
+
+  .grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: max(8px, 1.2vw);
+  }
+  .col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .col .tile { align-items: flex-start; } /* each photo sits right under its team's name */
+  .label { font-size: var(--label); font-weight: 700; text-align: center; margin-bottom: max(4px, 0.8vh); }
+  .big { flex: 1; min-height: 0; display: flex; }
+
+  .bonus {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: max(8px, 1.2vw);
+  }
+  .bonus .tile, .all .tile { flex: none; }
+
+  /* Recap: one row per team on a wide screen, one row per category on a tall one. */
+  .all {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: auto repeat(7, minmax(0, 1fr));
+    grid-template-rows: auto repeat(4, minmax(0, 1fr));
+    gap: max(4px, 0.6vw);
+    font-size: var(--small);
+  }
+  .all .ch, .all .rh { font-weight: 700; line-height: 1.2; }
+  .all .ch { grid-row: 1; grid-column: calc(var(--c) + 1); text-align: center; align-self: end; }
+  .all .rh { grid-column: 1; grid-row: calc(var(--t) + 1); align-self: center; padding-right: 0.6em; }
+  .all .rh small { display: block; font-size: 1em; font-weight: 400; margin-top: 0.2em; }
+  .all .tile { grid-column: calc(var(--c) + 1); grid-row: calc(var(--t) + 1); }
+  .short { display: none; }
+
+  .center { align-items: center; justify-content: center; text-align: center; }
+  .center h1 { font-size: min(10vh, 11vw); line-height: 1.05; max-width: 92vw; text-wrap: balance; }
+  .center .meta { font-size: max(14px, min(3.2vh, 4.4vw)); margin: 0 0 1.2vh; }
+  .cats {
+    list-style: none;
+    padding: 0;
+    margin: 4vh 0 0;
+    display: grid;
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    column-gap: 6vw;
+    row-gap: 0.9vh;
+    text-align: left;
+    font-size: max(14px, min(3vh, 4.2vw));
+    line-height: 1.35;
+  }
+  .cats b { display: inline-block; min-width: 1.4em; }
+  .hint { margin: 4vh 0 0; font-size: max(12px, min(2vh, 3.4vw)); }
+
+  @media (max-width: 699px), (max-aspect-ratio: 1/1) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+    .bonus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .all { grid-template-columns: auto repeat(4, minmax(0, 1fr)); grid-template-rows: auto repeat(7, minmax(0, 1fr)); }
+    .all .ch { grid-column: 1; grid-row: calc(var(--c) + 1); text-align: left; align-self: center; padding-right: 0.6em; }
+    .all .rh { grid-row: 1; grid-column: calc(var(--t) + 1); text-align: center; align-self: end; padding-right: 0; }
+    .all .tile { grid-column: calc(var(--t) + 1); grid-row: calc(var(--c) + 1); }
+    .full { display: none; }
+    .short { display: inline; }
+    .cats { grid-template-rows: none; grid-auto-flow: row; }
+  }
+
+  #bar, #nav {
+    position: fixed;
+    bottom: max(8px, 1.2vh);
+    display: flex;
+    gap: max(6px, 0.5vw);
+    align-items: center;
+    font-size: var(--ui);
+    z-index: 5;
+  }
+  #bar { left: var(--pad-x); }
+  #nav { right: var(--pad-x); }
+  #count { min-width: 5.2em; text-align: center; font-variant-numeric: tabular-nums; }
+
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.96);
+    z-index: 30;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 97vw; max-height: 88vh; object-fit: contain; }
+  #lbcap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: max(10px, 1.8vh);
+    padding: 0 12px;
+    text-align: center;
+    color: #ededed;
+    font-size: var(--sub);
+  }
+</style>
+</head>
+<body>
+<main id="stage"></main>
+
+<div id="bar"><button id="bFull" type="button" hidden>Full screen</button></div>
+<div id="nav">
+  <button id="prev" type="button" aria-label="Previous slide">&#8249;</button>
+  <span id="count"></span>
+  <button id="next" type="button" aria-label="Next slide">&#8250;</button>
+</div>
+<div id="lightbox"></div>
+
+<script>
+const TEAMS = [
+  { id: 'eleni', name: "Eleni's team", short: 'Eleni' },
+  { id: 'caitlin', name: "Caitlin's team", short: 'Caitlin' },
+  { id: 'yash', name: "Yash's team", short: 'Yash' },
+  { id: 'sam', name: "Sam's team", short: 'Sam' }
+];
+const CATS = [
+  { id: 'logo', name: 'BlueDot logo', short: 'Logo', winner: 'sam' },
+  { id: 'animal', name: 'Touch a live animal', short: 'Animal', winner: 'sam' },
+  { id: 'tree', name: 'Team selfie up a tree', short: 'Tree', winner: 'eleni' },
+  { id: 'swim', name: 'A human swimming', short: 'Swim', winner: 'eleni' },
+  { id: 'action', name: 'Basketball action shot', short: 'Action', winner: 'sam' },
+  { id: 'fire', name: 'A live fire outside', short: 'Fire', winner: 'caitlin' },
+  { id: 'surprise', name: 'Surprise photo', short: 'Surprise', winner: 'eleni' }
+];
+const OVERALL = { team: 'eleni', cat: 'swim' };
+const ENTRY = {
+  'logo|eleni': 'eleni-logo', 'logo|caitlin': 'caitlin-logo', 'logo|yash': 'yash-logo', 'logo|sam': 'sam-ripples',
+  'animal|eleni': 'eleni-kite', 'animal|caitlin': 'caitlin-animal', 'animal|yash': 'yash-animal', 'animal|sam': 'sam-dog',
+  'tree|eleni': 'eleni-tree', 'tree|caitlin': 'caitlin-tree', 'tree|yash': 'yash-tree', 'tree|sam': 'sam-tree',
+  'swim|eleni': 'eleni-swim', 'swim|caitlin': 'caitlin-swim', 'swim|yash': 'yash-swim', 'swim|sam': 'sam-lift',
+  'action|eleni': 'eleni-action', 'action|caitlin': 'caitlin-action', 'action|yash': 'yash-action', 'action|sam': 'sam-surf',
+  'fire|eleni': 'eleni-fire', 'fire|caitlin': 'caitlin-fire', 'fire|yash': 'yash-fire', 'fire|sam': 'sam-fire',
+  'surprise|eleni': 'eleni-wildlife', 'surprise|caitlin': 'caitlin-teepee', 'surprise|yash': 'yash-above', 'surprise|sam': 'sam-cactus'
+};
+const BONUS = ['sam-silver-swim', 'sam-silver-carry', 'sam-silver-lineup', 'sam-silver-cactus', 'sam-real-person'];
+const ALT = {
+  'eleni-logo': 'Four people lying in a ring on the grass around one curled up in the middle',
+  'eleni-kite': 'Someone sticking their tongue out at a butterfly kite',
+  'eleni-tree': 'Five people up in a tree',
+  'eleni-swim': 'Someone sitting in a pond under a small waterfall while teammates feed them and pour a drink',
+  'eleni-action': 'Three people jumping for a soccer ball in the woods',
+  'eleni-fire': 'Someone holding a burning stick with a cup on it',
+  'eleni-wildlife': 'A drink being poured into a mouth under a Do not feed the wildlife sign',
+  'caitlin-logo': 'A ring of log stumps with a green umbrella',
+  'caitlin-animal': 'A distant cow lined up to stand on an open hand',
+  'caitlin-tree': 'Four people climbing a tree',
+  'caitlin-swim': 'Someone swimming in a pond wearing a blue cap',
+  'caitlin-action': 'A yellow ball hitting someone in the face',
+  'caitlin-fire': 'Someone held horizontally above a fire pit',
+  'caitlin-teepee': 'Four faces peeking out of a wooden teepee',
+  'yash-logo': 'Four people lying in a ring on the ground',
+  'yash-animal': 'Group selfie around a small shell held in open hands',
+  'yash-tree': 'Five people on a huge fallen tree trunk',
+  'yash-swim': 'Two people wading in the bay',
+  'yash-action': 'Players reaching to block a basketball',
+  'yash-fire': 'Group selfie behind a lit lighter',
+  'yash-above': 'Selfie from above with three people crouching below',
+  'sam-ripples': 'Ripple rings on the bay beside a pier',
+  'sam-dog': 'Someone cuddling a small dog in front of a cardboard cutout',
+  'sam-tree': 'People high up in a tall eucalyptus tree',
+  'sam-lift': 'A cardboard cutout held overhead by someone standing in the bay',
+  'sam-surf': 'Someone surfing on a cardboard cutout in the bay',
+  'sam-fire': 'A cardboard cutout standing behind a fire pit',
+  'sam-cactus': 'A cardboard cutout and a person among cactus plants',
+  'sam-silver-swim': 'Three people swimming with a cardboard cutout',
+  'sam-silver-carry': 'Three people carrying a cardboard cutout overhead in the bay',
+  'sam-silver-lineup': 'Three people and a cardboard cutout standing in the bay with arms crossed',
+  'sam-silver-cactus': 'A cardboard cutout standing in a cactus patch',
+  'sam-real-person': 'The person the cardboard cutout is based on, arms crossed'
+};
+const DIM = {"caitlin-action":[1077,808],"caitlin-animal":[1280,960],"caitlin-fire":[1280,961],"caitlin-logo":[1280,960],"caitlin-swim":[960,1280],"caitlin-teepee":[960,1280],"caitlin-tree":[960,1280],"eleni-action":[1500,2000],"eleni-fire":[1500,2000],"eleni-kite":[1500,2000],"eleni-logo":[1500,2000],"eleni-swim":[2000,1500],"eleni-tree":[1500,2000],"eleni-wildlife":[1500,2000],"sam-cactus":[1500,2000],"sam-dog":[1500,2000],"sam-fire":[1500,2000],"sam-lift":[1500,2000],"sam-real-person":[1500,2000],"sam-ripples":[1500,2000],"sam-silver-cactus":[2000,1500],"sam-silver-carry":[2000,1500],"sam-silver-lineup":[2000,1500],"sam-silver-swim":[2000,1500],"sam-surf":[2000,1500],"sam-tree":[738,1600],"yash-above":[1500,2000],"yash-action":[836,627],"yash-animal":[836,627],"yash-fire":[2000,1500],"yash-logo":[539,539],"yash-swim":[1500,2000],"yash-tree":[1500,2000]}; // width and height of each photo in pixels
+
+const $ = (s) => document.querySelector(s);
+const teamName = (id) => TEAMS.find((t) => t.id === id).name;
+const WHERE = {};
+for (const c of CATS) for (const t of TEAMS) WHERE[ENTRY[c.id + '|' + t.id]] = `${c.name} · ${t.name}`;
+for (const p of BONUS) WHERE[p] = "Bonus · Sam's team";
+
+const CROWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v2.5H3zM3 16 1.5 6.5l5.5 4 5-7 5 7 5.5-4L21 16z"/></svg>';
+const badge = (text) => `<span class="badge">${CROWN}<span>${text}</span></span>`;
+const miniBadge = '<span class="badge mini" role="img" aria-label="Winner">' + CROWN + '</span>';
+
+function photo(id, opts = {}) {
+  const [w, h] = DIM[id];
+  const place = opts.place ? ` style="${opts.place}"` : '';
+  return `<div class="tile"${place}><div class="ph" style="--r:${(w / h).toFixed(4)}">` +
+    `<img data-photo="${id}" src="${opts.thumb ? 'thumbs' : 'photos'}/${id}.jpg" alt="${ALT[id]}" width="${w}" height="${h}">` +
+    `${opts.badge || ''}</div></div>`;
+}
+
+const slides = [{ type: 'title' }];
+for (const c of CATS) {
+  slides.push({ type: 'cat', cat: c });
+  for (const t of TEAMS) slides.push({ type: 'single', cat: c, team: t, photo: ENTRY[c.id + '|' + t.id] });
+  slides.push({ type: 'side', cat: c });
+}
+slides.push({ type: 'bonus' }, { type: 'winner' }, { type: 'all' });
+
+let idx = 0;
+const lb = { open: false, list: [], i: 0 };
+
+function photosOn(s) {
+  if (!s) return [];
+  if (s.type === 'single') return [s.photo];
+  if (s.type === 'side') return TEAMS.map((t) => ENTRY[s.cat.id + '|' + t.id]);
+  if (s.type === 'bonus') return BONUS;
+  if (s.type === 'winner') return [ENTRY[OVERALL.cat + '|' + OVERALL.team]];
+  return [];
+}
+
+function render() {
+  idx = Math.max(0, Math.min(idx, slides.length - 1));
+  const s = slides[idx];
+  const n = s.cat ? CATS.indexOf(s.cat) + 1 : 0;
+  const of = `Category ${n} of ${CATS.length}`;
+  let h = '';
+  if (s.type === 'title') {
+    h = `<div class="slide center"><p class="meta">BlueDot off-site, 6 Dec 2026</p><h1>Photo scavenger hunt</h1>
+      <ol class="cats">${CATS.map((c, i) => `<li><b>${i + 1}</b>${c.name}</li>`).join('')}</ol>
+      <p class="hint">Use the arrow keys or swipe. Tap a photo to enlarge it.</p></div>`;
+  } else if (s.type === 'cat') {
+    h = `<div class="slide center"><p class="meta">${of}</p><h1>${s.cat.name}</h1></div>`;
+  } else if (s.type === 'single') {
+    h = `<div class="slide"><div class="head"><h1>${s.cat.name}</h1><p class="meta"><b>${s.team.name}</b> · ${of}</p></div>
+      <div class="big">${photo(s.photo)}</div></div>`;
+  } else if (s.type === 'side') {
+    h = `<div class="slide"><div class="head"><h1>${s.cat.name}</h1><p class="meta">${of} · winner: <b>${teamName(s.cat.winner)}</b></p></div><div class="grid">` +
+      TEAMS.map((t) => {
+        const top = s.cat.id === OVERALL.cat && t.id === OVERALL.team;
+        const b = t.id === s.cat.winner ? badge(top ? 'Top photo overall' : 'Winner') : '';
+        return `<div class="col"><div class="label">${t.name}</div>${photo(ENTRY[s.cat.id + '|' + t.id], { badge: b })}</div>`;
+      }).join('') + `</div></div>`;
+  } else if (s.type === 'bonus') {
+    h = `<div class="slide"><div class="head"><h1>Bonus: unofficial extras</h1><p class="meta"><b>Sam's team</b> · not official entries</p></div>
+      <div class="bonus">${BONUS.map((p) => photo(p)).join('')}</div></div>`;
+  } else if (s.type === 'winner') {
+    const cat = CATS.find((c) => c.id === OVERALL.cat);
+    h = `<div class="slide"><div class="head"><h1>Overall winner: ${teamName(OVERALL.team)}</h1><p class="meta">Top photo of the hunt: <b>${cat.name}</b></p></div>
+      <div class="big">${photo(ENTRY[OVERALL.cat + '|' + OVERALL.team], { badge: badge('Top photo overall') })}</div></div>`;
+  } else {
+    h = `<div class="slide"><div class="head"><h1>All entries</h1><p class="meta">A crown marks each category's winner · overall winner: <b>${teamName(OVERALL.team)}</b></p></div><div class="all">` +
+      CATS.map((c, i) => `<div class="ch" style="--c:${i + 1}"><span class="full">${c.name}</span><span class="short">${c.short}</span></div>`).join('') +
+      TEAMS.map((t, j) => `<div class="rh" style="--t:${j + 1}"><span class="full">${t.name}</span><span class="short">${t.short}</span></div>`).join('') +
+      CATS.map((c, i) => TEAMS.map((t, j) => photo(ENTRY[c.id + '|' + t.id], {
+        thumb: true, place: `--c:${i + 1};--t:${j + 1}`, badge: t.id === c.winner ? miniBadge : ''
+      })).join('')).join('') + `</div></div>`;
+  }
+  $('#stage').innerHTML = h;
+  $('#count').textContent = `${idx + 1} / ${slides.length}`;
+  $('#prev').disabled = idx === 0;
+  $('#next').disabled = idx === slides.length - 1;
+  try { history.replaceState(null, '', idx ? '#' + (idx + 1) : location.pathname + location.search); } catch (e) { /* not allowed on some file viewers */ }
+  for (const p of photosOn(slides[idx + 1])) { const im = new Image(); im.src = 'photos/' + p + '.jpg'; }
+}
+function go(d) { idx += d; render(); }
+
+function showLB() {
+  const id = lb.list[lb.i];
+  const count = lb.list.length > 1 ? ` (${lb.i + 1} of ${lb.list.length})` : '';
+  $('#lightbox').innerHTML = `<img src="photos/${id}.jpg" alt="${ALT[id]}"><div id="lbcap">${WHERE[id]}${count}</div>`;
+}
+function openLB(list, id) { lb.list = list; lb.i = Math.max(0, list.indexOf(id)); lb.open = true; showLB(); $('#lightbox').classList.add('open'); }
+function closeLB() { lb.open = false; $('#lightbox').classList.remove('open'); $('#lightbox').innerHTML = ''; }
+function stepLB(d) { const j = lb.i + d; if (j < 0 || j >= lb.list.length) { closeLB(); return; } lb.i = j; showLB(); }
+
+function fullScreen() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}
+if (document.documentElement.requestFullscreen) $('#bFull').hidden = false;
+
+let swipe = null;
+let swipedAt = 0;
+document.addEventListener('touchstart', (e) => { const t = e.changedTouches[0]; swipe = { x: t.clientX, y: t.clientY }; }, { passive: true });
+document.addEventListener('touchend', (e) => {
+  if (!swipe) return;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - swipe.x;
+  const dy = t.clientY - swipe.y;
+  swipe = null;
+  if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+  swipedAt = Date.now();
+  if (lb.open) stepLB(dx < 0 ? 1 : -1); else go(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+document.addEventListener('click', (e) => {
+  if (Date.now() - swipedAt < 400) return; // the tap that ends a swipe
+  const hit = (sel) => (e.target.closest ? e.target.closest(sel) : null);
+  if (hit('#lightbox')) { closeLB(); return; }
+  if (hit('#prev')) { go(-1); return; }
+  if (hit('#next')) { go(1); return; }
+  if (hit('#bFull')) { fullScreen(); return; }
+  const im = hit('img[data-photo]');
+  if (im) { openLB([...$('#stage').querySelectorAll('img[data-photo]')].map((x) => x.dataset.photo), im.dataset.photo); return; }
+  if (hit('#stage')) go(e.clientX < window.innerWidth * 0.3 ? -1 : 1); // tap the left edge to go back, anywhere else to go on
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (lb.open) {
+    if (k === 'Escape') closeLB();
+    else if (k === 'ArrowRight' || k === ' ') stepLB(1);
+    else if (k === 'ArrowLeft') stepLB(-1);
+    else return;
+    e.preventDefault();
+    return;
+  }
+  if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') go(1);
+  else if (k === 'ArrowLeft' || k === 'PageUp') go(-1);
+  else if (k === 'Home') { idx = 0; render(); }
+  else if (k === 'End') { idx = slides.length - 1; render(); }
+  else if ((k === 'f' || k === 'F') && document.documentElement.requestFullscreen) fullScreen();
+  else return;
+  e.preventDefault();
+});
+
+function fromHash() { const m = /^#(\d+)$/.exec(location.hash); return m ? parseInt(m[1], 10) - 1 : 0; }
+window.addEventListener('hashchange', () => { const j = fromHash(); if (j !== idx) { idx = j; render(); } });
+idx = fromHash();
+render();
+</script>
+</body>
+</html>
