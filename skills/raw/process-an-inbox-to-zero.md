@@ -112,7 +112,7 @@ Then go straight into the first non-empty batch in the same message.
 
 Go in bucket order and stop whenever the user wants. Each message shows one batch, or one do-now item, and asks only about what is on screen. End the turn and wait. Answering questions is a decision, not completion: move on only when the user says the batch is done, and until then help them finish it.
 
-**Formatting.** Link every item or person you name, including in recaps and question titles, and link any other conversation the user must visit. Write each linked item as one compact line starting with a bullet and a bold number, with lettered options inline (**a.**, **b.**), so the user can reply `1b, 2a`; this tends to render more cleanly than nested lists full of links (adjust to your display). When one item needs several questions, give the context and links first, then the questions as a plain numbered list with no links, in a separate message. Never show status by color alone.
+**Formatting.** Link every item or person you name, including in recaps and question titles, and link any other conversation the user must visit. Write the items as a real numbered Markdown list, with lettered options (**a.**, **b.**) indented under each item, so the user can reply `1b, 2a`. A proper list tends to render more reliably than hand-built bullet lines, especially when items carry links (adjust to your display). When one item needs several questions, give the context and links first, then the questions as a plain numbered list with no links, in a separate message. Never show status by color alone.
 
 **Group by person first.** When one person accounts for several items, show their pile once, split into "needs you", "discussion", and "reading or FYI", and suggest one way to batch it, such as one task or an existing one-to-one.
 
@@ -122,7 +122,13 @@ Go in bucket order and stop whenever the user wants. Each message shows one batc
 4. **Task.** Link, suggested name, due date. Create each one the user says to task.
 5. **No action.** Counts by type, naming only items the user might be surprised to see here.
 
-*Example (fictional).* A friend writes "Still in for Lantern Night?" A search shows it is a Friday supper club dinner planned in a group chat, and the calendar shows a clash. The quick win reads: "• **1.** [Lantern Night](link): Friday supper club dinner from the group chat; clashes with your evening hold. **a.** confirm and move the hold **b.** decline"
+*Example (fictional).* A friend writes "Still in for Lantern Night?" A search shows it is a Friday supper club dinner planned in a group chat, and the calendar shows a clash. The quick win reads:
+
+```markdown
+1. [Lantern Night](link): Friday supper club dinner from the group chat; clashes with your evening hold.
+   - **a.** confirm and move the hold
+   - **b.** decline
+```
 
 **Meetings.** When an item asks for a meeting, check for meetings already booked with that person soon; one often covers the ask. When a do-now item is prep for an upcoming meeting, offer a meeting-prep workflow once the user decides.
 
