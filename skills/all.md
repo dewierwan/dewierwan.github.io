@@ -5873,6 +5873,8 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 
 **Admin and schema changes.** Before deleting a field or changing a computed field's conditions or a synced view's filter, check what depends on it; a change can silently alter data downstream. Record the current settings, make the change through the interface, and check a few affected records afterward. When a save needs a security key or password, prepare the change, describe what will happen, leave that step to the user, and verify afterward. Integration permission pages often show credentials; read only what you need.
 
+**Pending cross-organization invitations.** An unanswered invitation to a shared space with another organization can keep raising reminder badges across every workspace or account the user belongs to. Accepting or declining it is a membership change, so confirm which the user wants, act from the invitation's own page, and then check that the reminder has cleared in each place it appeared.
+
 
 ---
 name: create-a-skill
