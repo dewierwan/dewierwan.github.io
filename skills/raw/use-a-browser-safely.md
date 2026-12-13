@@ -56,7 +56,9 @@ When the task reads private messages, records, or information about other people
 - **Pick the profile directly.** Classify the task (personal, work, test, production); if the user says which, that settles it. Generic "current browser" selectors often pick the last-used profile, and display labels can change, so use a stable identifier.
 - **Do not restart or force-quit the browser** without explicit OK.
 
-**Account preflight gate.** Before any write, answer: Which account (read from a reliable account page)? Which environment? What exact item will change? If any answer is unclear, stop and ask. Admin consoles often need a separate admin account, so ask the user to sign in with it. An error right after navigating may only mean the page is still loading; wait and retry once.
+**Account preflight gate.** Before any write, answer: Which account (read from a reliable account page)? Which environment? What exact item will change? If any answer is unclear, stop and ask. When several accounts are signed in at once, the address may carry an account selector or index; check that it points to the intended account. An error right after navigating may only mean the page is still loading; wait and retry once.
+
+**Admin versus everyday views.** Admin consoles often need a separate admin account, frequently behind a passkey or security key, so ask the user to sign in with it and complete that step. Some actions are refused in the everyday app and only work from the admin console, while some settings for the same object live only in the everyday app. Before starting, work out where each needed setting lives so you do not search the wrong place or change the wrong one.
 
 ## 5. Set the task boundary and authorization
 
@@ -151,7 +153,8 @@ A click is not proof. Look for a success message, a reference number, a new reco
 | Field looks filled but validation says empty | Hidden sync field edited, or no real input event | Fill the visible editor; type and delete a character. |
 | Tool crashes or the page closes mid-flow | Tool layer unstable for heavy work | Switch to a script. |
 | Screenshot does not match what you did | Shared folder overwritten | Use a unique working folder; re-run the check. |
-| Wrong account, permission denied, or task tab vanishes | Last-used profile, missing role, or redirecting address | Select the profile directly, open the main address in a fresh tab, re-verify. |
+| Wrong account, permission denied, or task tab vanishes | Last-used profile, wrong account index in the address, missing role, or redirecting address | Select the profile directly, check the account in the address, open the main address in a fresh tab, re-verify. |
+| The everyday app refuses an action, or a setting is missing from the admin console | Action reserved for admins; settings split between the two views | Use the admin console under the admin account (user signs in); look for per-item settings in the everyday app. |
 | Tab freezes; clicks and screenshots time out | Native dialog or blocking pop-up | Reload; read the message safely or ask the user. |
 | Clicks do nothing, or reads come back empty or cut off | Panel ignores input; layout shifted; output too large | Wait, re-locate, read a smaller section, undo stray changes. |
 | Plain requests return empty, or a logged-out view shows only a summary | Content needs scripts or a signed-in session | Use headless; use the signed-in route only if the task justifies it. |
@@ -191,6 +194,6 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 
 **Apps without a full API.** Some apps expose editor or configuration state to page scripts; reading it can be faster than driving slow views, but it changes between versions. Validate edits first and apply them in one step so a failure cannot leave a half-edited autosaved draft. For slow log dashboards, repeat the page's own read-only query over small time windows and add up the results.
 
-**Admin and schema changes.** Before deleting a field or changing a computed field's conditions or a synced view's filter, check what depends on it; a change can silently alter data downstream. Record the current settings, make the change through the interface, and check a few affected records afterward. When a save needs a security key or password, prepare the change, describe what will happen, leave that step to the user, and verify afterward. Integration permission pages often show credentials; read only what you need.
+**Admin and schema changes.** Before deleting a field or changing a computed field's conditions or a synced view's filter, check what depends on it; a change can silently alter data downstream. Record the current settings, make the change through the interface, and check a few affected records afterward. When a save needs a security key or password, prepare the change, describe what will happen, leave that step to the user, and verify afterward. For groups, mailing lists, and similar shared objects, creation may only be possible in the admin console while membership or posting settings sit in the everyday app; plan both halves, and confirm the result from each view. Integration permission pages often show credentials; read only what you need.
 
 **Pending cross-organization invitations.** An unanswered invitation to a shared space with another organization can keep raising reminder badges across every workspace or account the user belongs to. Accepting or declining it is a membership change, so confirm which the user wants, act from the invitation's own page, and then check that the reminder has cleared in each place it appeared.
