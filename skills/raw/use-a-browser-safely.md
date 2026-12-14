@@ -56,20 +56,20 @@ When the task reads private messages, records, or information about other people
 - **Pick the profile directly.** Classify the task (personal, work, test, production); if the user says which, that settles it. Generic "current browser" selectors often pick the last-used profile, and display labels can change, so use a stable identifier.
 - **Do not restart or force-quit the browser** without explicit OK.
 
-**Account preflight gate.** Before any write, answer: Which account (read from a reliable account page)? Which environment? What exact item will change? If any answer is unclear, stop and ask. When several accounts are signed in at once, the address may carry an account selector or index; check that it points to the intended account. An error right after navigating may only mean the page is still loading; wait and retry once.
+**Account preflight gate.** Before any write, answer: Which account (read from a reliable account page)? Which environment? What exact item will change? If any answer is unclear, stop and ask. When several accounts are signed in at once, the address may carry an account selector; check that it points to the intended account. An error right after navigating may only mean the page is still loading; wait and retry once.
 
-**Admin versus everyday views.** Admin consoles often need a separate admin account, frequently behind a passkey or security key, so ask the user to sign in with it and complete that step. Some actions are refused in the everyday app and only work from the admin console, while some settings for the same object live only in the everyday app. Before starting, work out where each needed setting lives so you do not search the wrong place or change the wrong one.
+**Admin versus everyday views.** Admin consoles often need a separate admin account behind a passkey or security key, so ask the user to sign in and complete that step. Settings for one object can be split between the admin console and the everyday app. Work out where each needed setting lives before you start.
 
 ## 5. Set the task boundary and authorization
 
 Before navigating deeply, identify the target, what will change, the minimum information needed, fields that need the user's judgment, and whether the final action can be undone.
 
 - **Reversible changes** the user asked for, including their own preferences, can proceed after normal verification.
-- **Irreversible or high-impact actions** need a pre-action record and confirmation unless the user already authorized that exact action: payments and recurring charges (paid seats and add-ons often bill per item, every period), bookings, sends, invitations, publishing, deletions, ownership or membership changes, syncing data elsewhere, and anything labeled "cannot be undone." Find these before you start, including buttons that go live with no confirmation dialog.
+- **Irreversible or high-impact actions** need a pre-action record and confirmation unless the user already authorized that exact action: payments and recurring charges, bookings, sends, invitations, publishing, deletions, ownership or membership changes, syncing data elsewhere, and anything labeled "cannot be undone." Find these before you start, including buttons that go live with no confirmation dialog.
 - **Autosaving forms have no separate submit.** Each edit can count as final. Settle values and approval first, and leave a field empty until you are sure of it.
-- **Ask for missing details in one round.** Some flows ignore the signed-in account and ask for details that are not on file. Learn what the whole flow needs, then ask once. Enter only what each step requires.
+- **Ask for missing details in one round.** Learn what the whole flow needs, then ask once. Enter only what each step requires.
 - **Reading can leave a visible footprint.** Some sites show others that the user viewed them or opened a message. Get the user's yes for such a task once, up front.
-- **Credentials stay with the user.** Set up everything around a key or password, then give exact steps to enter it. Never move secrets by automated copy and paste; a copy button can appear to work while the clipboard holds older text. Pages that display keys in plain text should not be screenshotted or fully extracted; redact anything captured.
+- **Credentials stay with the user.** Set up everything around a key or password, then give exact steps to enter it. Never move secrets by automated copy and paste, and do not screenshot or fully extract pages that display keys; redact anything captured.
 
 Honor an explicit request to review first. If authorization is missing, prepare and verify the full result, show it, and ask only for the final action.
 
@@ -88,8 +88,8 @@ Watch for:
 
 - **Look-alike controls.** Single-line inputs strip line breaks silently. Rich-text editors keep an internal model and may ignore direct value changes. A hidden input beside a visible editor looks fillable, but the form reads the visible editor; follow the label relationship to the real element.
 - **Unstable order.** Never address fields by position; use labels or visible text.
-- **Incomplete page text.** Extraction can skip panels, include hidden labels, or be cut off on long pages. Check a screenshot, and for long pages open the section's own sub-page and extract only the fields you need.
-- **Wider effects.** Setup wizards may switch on defaults that rewrite pages or settings, and bulk tools may warn that they reset broader settings. Review each default and warning, and take the narrowest path.
+- **Incomplete page text.** Extraction can skip panels or be cut off on long pages. Check a screenshot, and extract only the section you need.
+- **Wider effects.** Setup wizards may switch on defaults, and bulk tools may reset broader settings. Review each default and warning, and take the narrowest path.
 
 ## 7. Use the right interaction for each control
 
@@ -101,11 +101,11 @@ Watch for:
 | Dropdown or combobox | Choose by exact visible option text, wait to settle | Selection can re-render the form. |
 | Checkbox or radio | Read state first; click only if it must change | Clicking toggles a correct value. |
 | Date or time picker | Set values, close by clicking neutral background, check the summary | Close or clear buttons may wipe values. |
-| File upload | Confirm file, destination, and privacy; do it before typing | Upload may start at once and wipe earlier text. |
+| File upload | Confirm file, destination, and privacy; do it before typing | Upload may wipe earlier text. |
 
 - **Do uploads and re-rendering choices first,** then text. Blur after every rich-text field, and re-check tricky widgets after later edits.
 - **A save-draft button may close the editor.** Expect to reopen and re-verify.
-- **If a click does nothing or lands wrong,** wait for the layout to settle, locate the target again, and confirm from a screenshot. Use real clicks and typing, one setting at a time.
+- **If a click does nothing or lands wrong,** wait for the layout to settle, locate the target again, and confirm from a screenshot.
 - **Keep a steady pace.** A rapid burst of actions can trigger a human-verification check. Space out repeated actions (the pause is yours to adjust).
 
 ## 8. Verify after every fill
@@ -141,8 +141,8 @@ A click is not proof. Look for a success message, a reference number, a new reco
 
 - **Errors can be cosmetic.** Some apps show "something went wrong" after the work finished. Check before retrying, since blind retries can duplicate sends or payments.
 - **Autosaved forms.** Wait for the saved indicator, then read the values back from a second view.
-- **Results can be partial or approximate.** Lists may stop at a display cap, search may match names only, filters may include items that do not fit, and top hits may be a variant. Confirm each item on its own page, say when a list was capped, and never treat a missing search hit as proof of absence.
-- **Use an independent channel** where possible: an API read, a public lookup, or the authoritative source. Logs may lack detail or show an intermediary's value rather than the original.
+- **Results can be partial or approximate.** Lists may stop at a display cap, search may match names only, and top hits may be a variant. Confirm each item on its own page, say when a list was capped, and never treat a missing search hit as proof of absence.
+- **Use an independent channel** where possible: an API read, a public lookup, or the authoritative source.
 - If you cannot confirm, say what you tried and what remains uncertain. Never report an attempt as a success.
 
 ## 11. Common failure patterns
@@ -153,12 +153,9 @@ A click is not proof. Look for a success message, a reference number, a new reco
 | Field looks filled but validation says empty | Hidden sync field edited, or no real input event | Fill the visible editor; type and delete a character. |
 | Tool crashes or the page closes mid-flow | Tool layer unstable for heavy work | Switch to a script. |
 | Screenshot does not match what you did | Shared folder overwritten | Use a unique working folder; re-run the check. |
-| Wrong account, permission denied, or task tab vanishes | Last-used profile, wrong account index in the address, missing role, or redirecting address | Select the profile directly, check the account in the address, open the main address in a fresh tab, re-verify. |
-| The everyday app refuses an action, or a setting is missing from the admin console | Action reserved for admins; settings split between the two views | Use the admin console under the admin account (user signs in); look for per-item settings in the everyday app. |
+| Wrong account, permission denied, or task tab vanishes | Last-used profile, wrong account selector, missing role, or redirecting address | Select the profile directly, open the main address in a fresh tab, re-verify; try the admin view if the action is admin-only. |
 | Tab freezes; clicks and screenshots time out | Native dialog or blocking pop-up | Reload; read the message safely or ask the user. |
 | Clicks do nothing, or reads come back empty or cut off | Panel ignores input; layout shifted; output too large | Wait, re-locate, read a smaller section, undo stray changes. |
-| Plain requests return empty, or a logged-out view shows only a summary | Content needs scripts or a signed-in session | Use headless; use the signed-in route only if the task justifies it. |
-| A list, search, or listing misses or mismatches items | Display caps, name-only search, approximate filters | Confirm items directly; report caps; record "not found" rather than guessing. |
 | Changes went live on click, or a feature added an ongoing cost | No confirmation step; per-item billing; unreviewed defaults | Treat as irreversible; confirm cost and scope before acting. |
 | A human check appears mid-task | Actions too fast, or the site requires it | Slow down; hand the check to the user, then re-verify. |
 
@@ -182,18 +179,14 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 
 ## Optional extras
 
-**Shopping carts.** Bulk-add shortcuts can silently do nothing, quantity pickers differ per item, and some offers cap units. Add items one at a time at a steady pace, then read the cart back item by item: product, quantity, seller, and delivery date. When reordering, confirm each past item still matches on its own page.
+**Repeated actions and carts.** Bulk shortcuts can silently do nothing, and per-item pickers or limits vary. Add items one at a time at a steady pace, then read the result back item by item (item, quantity, source, date).
 
-**Clipboard and files.** Headless browsers often lack clipboard access, so embed values directly. Some upload buttons create a file input only on click and open the system picker, which automation cannot drive; a small page-script override can attach that input to the page instead. After an upload, look for a preview that needs an explicit save, since dismissing it can discard the file. If downloads are blocked, use the service's own save-to-storage option or ask the user.
+**Clipboard, files, and paste.** Headless browsers often lack clipboard access, so embed values directly. Some upload buttons open a system file picker that automation cannot drive; a small page-script override can attach the file input to the page instead, and an upload preview may need an explicit save. A simulated paste can behave differently from a real one; for a faithful test, use the system clipboard and a real paste shortcut, after warning that this overwrites the user's clipboard.
 
-**Faithful paste tests.** A simulated paste event can behave differently from a real one. For an accurate test, place the content on the system clipboard, focus the editor, and press the paste shortcut through real keyboard input. Say first that this overwrites the user's clipboard.
+**Native confirmation dialogs.** If a dialog freezes the tab, reload, override the page's confirm function to record the message and decline, then read it. Accept only the exact intended message.
 
-**Native confirmation dialogs.** If a dialog freezes the tab, reload, override the page's confirm function to record the message and decline, then read it. Accept only the exact intended message, and reapply after any reload.
+**Batches.** Use separate tabs, each with the full brief, at a modest concurrency you choose. Background tabs may not render fully, so bring an item into view before capturing it. For many similar pages, reuse one compact extractor, work in small batches (size is adjustable), and list dead or redirected addresses at the end.
 
-**Batches.** Use separate tabs, each with the full brief, at a modest concurrency you choose. Background tabs may not render fully, so bring an item into view before capturing it. For many similar pages, reuse one compact extractor, work in small batches (size is adjustable), keep the request rate polite, and list dead or redirected addresses at the end.
+**Apps without a full API.** Some apps expose editor or configuration state to page scripts; reading it can be faster than driving slow views, but it changes between versions. Validate edits first and apply them in one step so a failure cannot leave a half-edited autosaved draft. For slow dashboards, repeat the page's own read-only query over small windows and add up the results.
 
-**Apps without a full API.** Some apps expose editor or configuration state to page scripts; reading it can be faster than driving slow views, but it changes between versions. Validate edits first and apply them in one step so a failure cannot leave a half-edited autosaved draft. For slow log dashboards, repeat the page's own read-only query over small time windows and add up the results.
-
-**Admin and schema changes.** Before deleting a field or changing a computed field's conditions or a synced view's filter, check what depends on it; a change can silently alter data downstream. Record the current settings, make the change through the interface, and check a few affected records afterward. When a save needs a security key or password, prepare the change, describe what will happen, leave that step to the user, and verify afterward. For groups, mailing lists, and similar shared objects, creation may only be possible in the admin console while membership or posting settings sit in the everyday app; plan both halves, and confirm the result from each view. Integration permission pages often show credentials; read only what you need.
-
-**Pending cross-organization invitations.** An unanswered invitation to a shared space with another organization can keep raising reminder badges across every workspace or account the user belongs to. Accepting or declining it is a membership change, so confirm which the user wants, act from the invitation's own page, and then check that the reminder has cleared in each place it appeared.
+**Admin, schema, and shared objects.** Before deleting a field or changing a computed field or synced view, check what depends on it, record current settings, and check a few affected records afterward. Shared objects such as groups or mailing lists often split across views: creation in the admin console, while membership, posting settings, and the message archive sit in the everyday app. To read mail sent to a group, first check that an archive exists and the user may view it; turning one on or adding membership is a separate change that needs its own confirmation.
