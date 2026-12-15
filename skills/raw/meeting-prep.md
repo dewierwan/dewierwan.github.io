@@ -261,7 +261,7 @@ Finish by giving the page link and stating any limitations, such as a missing ar
 
 **Post-call review.** For persuasive or high-stakes meetings, offer to schedule a review at a delay the user chooses after the meeting ends. Give it the page location and counterparty's name so it can start without other context. It should record commitments, objections, and next steps with owners and dates and, if the user wants coaching, note recurring patterns in their own approach.
 
-**Tool-specific features.** If your notes system has a meeting-notes or transcription feature, add it only with participant consent and open the page where that feature works. If titles support special elements such as date chips, read the saved result back, since some systems store markup as literal text.
+**Tool-specific features.** If your notes system has a meeting-notes or transcription feature, add it only with participant consent and open the page where that feature works. If titles or page content support special elements such as date chips, use the system's current syntax in both places rather than an older form, since legacy markup may be stored as literal text in some fields or silently converted with warnings in others. Read the saved result back to confirm it rendered as intended.
 
 **Large record searches.** If a search of your records returns more results than you can read, save them and filter by email, organization, or date with your system's query or filtering capability rather than reading them one by one.
 

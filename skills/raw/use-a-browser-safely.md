@@ -54,9 +54,11 @@ When the task reads private messages, records, or information about other people
 - **Announce, then act.** For example, "Taking over the browser to update the billing contact." If the user already authorized it for this task, do not ask again.
 - **Work in a fresh window or tab** and open apps at their main address. Alternate or outdated addresses can redirect and drop the task tab. Do not reuse the user's tabs unless they point to one.
 - **Pick the profile directly.** Classify the task (personal, work, test, production); if the user says which, that settles it. Generic "current browser" selectors often pick the last-used profile, and display labels can change, so use a stable identifier.
+- **Check the device, too.** If browsers on more than one computer connect to the same assistant account, the list can include another computer's browser. Keep a record of stable identifiers for each device and profile, use only those recorded for the device this session runs on, and treat a profile connected only elsewhere as not connected. Before acting, confirm the browser in use is one of this device's.
+- **Identify unknown browsers before use.** If a connected browser's identifier is not in your record, have the user confirm the connection from inside the right window, or, when nobody is at the screen, identify it with a safe, read-only check you define in advance. Then verify the account and add the identifier to the record. An extension reinstall can change identifiers; the account check catches that.
 - **Do not restart or force-quit the browser** without explicit OK.
 
-**Account preflight gate.** Before any write, answer: Which account (read from a reliable account page)? Which environment? What exact item will change? If any answer is unclear, stop and ask. When several accounts are signed in at once, the address may carry an account selector; check that it points to the intended account. An error right after navigating may only mean the page is still loading; wait and retry once.
+**Account preflight gate.** Before any write, answer: Which account (read from a reliable account page)? Which environment? What exact item will change? If any answer is unclear, stop and ask. When several accounts are signed in at once, the address may carry an account selector; check that it points to the intended account. An error right after navigating may only mean the page is still loading; wait and retry once. Tie the verification to the browser you actually checked: if you keep a "verified" marker, record which browser it applies to, create it only after the check passes, and re-verify after switching browsers.
 
 **Admin versus everyday views.** Admin consoles often need a separate admin account behind a passkey or security key, so ask the user to sign in and complete that step. Settings for one object can be split between the admin console and the everyday app. Work out where each needed setting lives before you start.
 
@@ -154,6 +156,7 @@ A click is not proof. Look for a success message, a reference number, a new reco
 | Tool crashes or the page closes mid-flow | Tool layer unstable for heavy work | Switch to a script. |
 | Screenshot does not match what you did | Shared folder overwritten | Use a unique working folder; re-run the check. |
 | Wrong account, permission denied, or task tab vanishes | Last-used profile, wrong account selector, missing role, or redirecting address | Select the profile directly, open the main address in a fresh tab, re-verify; try the admin view if the action is admin-only. |
+| The browser list shows a profile, but actions land somewhere unexpected | It belongs to another device on the same account, or its identifier changed | Use only identifiers recorded for this device; identify unknown ones, re-verify the account, and update the record. |
 | Tab freezes; clicks and screenshots time out | Native dialog or blocking pop-up | Reload; read the message safely or ask the user. |
 | Clicks do nothing, or reads come back empty or cut off | Panel ignores input; layout shifted; output too large | Wait, re-locate, read a smaller section, undo stray changes. |
 | Changes went live on click, or a feature added an ongoing cost | No confirmation step; per-item billing; unreviewed defaults | Treat as irreversible; confirm cost and scope before acting. |
@@ -169,6 +172,7 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 
 - [ ] The least invasive suitable route was used.
 - [ ] Visible-browser use was announced and kept to a fresh window or tab.
+- [ ] The browser in use belonged to this device and matched a recorded identifier.
 - [ ] Account, environment, and target were verified before any write.
 - [ ] Controls were inspected first and addressed by label, not position.
 - [ ] Every change was read back, including autosaved values from a second view.
@@ -190,3 +194,5 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 **Apps without a full API.** Some apps expose editor or configuration state to page scripts; reading it can be faster than driving slow views, but it changes between versions. Validate edits first and apply them in one step so a failure cannot leave a half-edited autosaved draft. For slow dashboards, repeat the page's own read-only query over small windows and add up the results.
 
 **Admin, schema, and shared objects.** Before deleting a field or changing a computed field or synced view, check what depends on it, record current settings, and check a few affected records afterward. Shared objects such as groups or mailing lists often split across views: creation in the admin console, while membership, posting settings, and the message archive sit in the everyday app. To read mail sent to a group, first check that an archive exists and the user may view it; turning one on or adding membership is a separate change that needs its own confirmation.
+
+**Member and guest cleanup.** Workspace settings may have no integration route, so this often happens in the admin view. Before removing members or guests flagged as inactive, check when each was invited: "never active" can simply mean invited very recently. List the proposed removals with their invite dates and get confirmation, since removal is a membership change.

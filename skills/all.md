@@ -4292,7 +4292,7 @@ Finish by giving the page link and stating any limitations, such as a missing ar
 
 **Post-call review.** For persuasive or high-stakes meetings, offer to schedule a review at a delay the user chooses after the meeting ends. Give it the page location and counterparty's name so it can start without other context. It should record commitments, objections, and next steps with owners and dates and, if the user wants coaching, note recurring patterns in their own approach.
 
-**Tool-specific features.** If your notes system has a meeting-notes or transcription feature, add it only with participant consent and open the page where that feature works. If titles support special elements such as date chips, read the saved result back, since some systems store markup as literal text.
+**Tool-specific features.** If your notes system has a meeting-notes or transcription feature, add it only with participant consent and open the page where that feature works. If titles or page content support special elements such as date chips, use the system's current syntax in both places rather than an older form, since legacy markup may be stored as literal text in some fields or silently converted with warnings in others. Read the saved result back to confirm it rendered as intended.
 
 **Large record searches.** If a search of your records returns more results than you can read, save them and filter by email, organization, or date with your system's query or filtering capability rather than reading them one by one.
 
@@ -4858,10 +4858,9 @@ Confirm these once, or use the defaults. All are adjustable. Store them as confi
 | Quick win threshold | About 2 minutes | Short reply, yes or no, RSVP, forward |
 | Batch sizes | Do now 1, others 3 to 5 | Big lists overwhelm; tiny batches feel slow |
 | Chat lookback | About two weeks | Unread views may still show older chats |
-| Sources | All the user names | Mark feeds to skip entirely (such as large community groups), feeds that count only when they mention the user, and any read only on request |
+| Sources | All the user names | Note feeds to skip, feeds that count only when they mention the user, and any read only on request |
 | Delegated actions | None | Named sources where the assistant may clear items after confirmation |
 | Draft destination | Copy-ready text | Saved in-app drafts only where authorized |
-| Automated pre-sort | None | If a scheduled sweep already sorts some sources, see Optional extras |
 
 ## 2. Ground rules
 
@@ -4879,14 +4878,7 @@ This workflow reads other people's messages, so use it only for a legitimate pur
 2. Map the user's words to configured sources ("email", "team chat", "comments", "chats" or a named network, "all"). If scope is unclear, default to all configured sources except request-only ones and say so in one line rather than asking. Naming a personal account counts as the request to read it, read-only.
 3. Read each source's access rules before reading it. The task list is where items go, not an inbox; if the user wants to prioritize tasks, route to a planning workflow.
 
-Then read, in parallel, only the fields you need from the user's planning system, never private fields such as journals:
-
-- **Longer-term goals** for the current period, with deadlines and priority.
-- **Weekly goals** covering today. If several records match, use the one with content.
-- **Today:** intention, plan, and MIT.
-- **Open tasks:** title, status, due date, so you can spot items already tasked.
-
-If a query returns nothing where a record should exist, check the query before reporting a level as missing. If a level really is missing, say so in one line and continue; never invent goals. Summarize the goals in a few lines for yourself and judge every item against them.
+Then read only the fields you need from the user's planning system, never private fields such as journals: longer-term goals with deadlines, weekly goals covering today (if several match, use the one with content), today's intention, plan, and MIT, and open tasks so you can spot items already tasked. If a level is missing, check the query first, then say so in one line and continue; never invent goals. Summarize the goals in a few lines for yourself and judge every item against them.
 
 **MIT check.** If today's MIT is not inbox work and the user is inside or near its planned block, ask once, before reading any inbox: "Is this the most important thing right now, or does it just feel productive?" Trust the answer.
 
@@ -4894,18 +4886,18 @@ If a query returns nothing where a record should exist, check the query before r
 
 Read every source in parallel. For each item collect: source, sender, subject or chat, date and sender of the last message, a one-line gist, and a link.
 
-1. **Get everything from the right view.** Prefer purpose-built inbox, notification, or reply-debt views over general search, which misses saved, unread, and last-sender state. Page past result limits. A notification inbox is at zero only when every uncleared item, read or unread, is processed.
+1. **Use the right view.** Prefer purpose-built inbox, notification, or reply-debt views over general search, which misses saved, unread, and last-sender state. Page past result limits. A notification inbox is at zero only when every uncleared item, read or unread, is processed.
 2. **Group to the decision unit.** Group email by thread. Several notes about one thing, such as comments on one document, are one decision.
-3. **Open when the preview is not enough.** Skip obvious newsletters, receipts, and automated notices unless they point to a deadline, money or security issue, or a record that now needs the user. Otherwise open the full thread, and any attachment that carries the ask, before choosing a bucket. Never task an item you have not seen.
-4. **Judge chats on everything unanswered, and honor the user's own flags.** Read back to the user's last real reply; a logistics exchange or friendly closer can sit on top of an older question. A chat with an unanswered question, or one the user marked to reply to, is never no action until the user says so. Unreads alone are attention debt, not priority.
-5. **Respect skipped feeds, then rank direct above broadcast.** Feeds the user chose to skip stay out of every bucket and count, even when flagged; that choice overrides the flag rule. Otherwise rank direct messages above group messages, unless a group message names the user, asks them something, or carries a deadline. Old items with no open ask are usually stale; group them for one decision.
+3. **Open when the preview is not enough.** Skip obvious newsletters, receipts, and automated notices unless they point to a deadline, money or security issue, or a record that now needs the user. Otherwise open the thread, and any attachment that carries the ask, before choosing a bucket. Never task an item you have not seen.
+4. **Judge chats on everything unanswered.** Read back to the user's last real reply; a closer can sit on top of an older question. A chat with an unanswered question, or one the user marked to reply to, is never no action until the user says so.
+5. **Apply filters, then rank direct above broadcast.** Feeds the user chose to skip, such as large community groups or cold messages from strangers on a chosen network, stay out of every bucket and count, even when flagged. For filtered cold messages, show only senders who clearly clear the user's bar, each with one line on why; a routine cold ask rarely does. Otherwise rank direct messages above group messages unless a group message names the user or asks them something. Old items with no open ask are usually stale; group them for one decision.
 6. **Never invent links.** Copy links from tool output or use a format verified in this setup; otherwise cite sender, subject, and date.
 
 *Example (fictional).* A chat with Robin from the Maple Street Rowing Club ends with the user's "Sounds good!" and Robin's "Great, see you there." Two messages earlier, Robin asked whether the user could host the spring meetup, and nobody answered. The chat is a quick win, not no action.
 
-**Unsent drafts.** For every source in scope, also list unsent drafts, including text left in a messaging composer and drafts made earlier in this run. Each is an item in its own right, whatever its age. A listing is not always an open loop: stored templates, scheduled messages not yet due, and drafts whose thread no longer exists or the user can no longer open are not loose replies, so check a thread-attached draft's thread before counting it. Leave these out of counts and mention each once as what it is. If the user cannot find a listed draft, close it and do not ask again.
+**Unsent drafts.** For every source in scope, list unsent drafts, including composer text and drafts made earlier in this run. Each is an item, whatever its age. Templates, scheduled messages not yet due, and drafts whose thread no longer exists are not open loops: mention each once and leave it out of counts. If the user cannot find a listed draft, close it and do not ask again.
 
-**Failures.** If a source fails or is disconnected, name it, the error, and the missing data. Try the safe repairs in its access rules, continue with the others, and never quietly drop a source or swap in a weaker one. Put failures at the top of the output.
+**Failures.** If a source fails, name it, the error, and the missing data. Try the safe repairs in its access rules, continue with the others, and never quietly drop a source or swap in a weaker one. Put failures at the top of the output.
 
 ## 5. Sort and rank
 
@@ -4917,7 +4909,7 @@ Put every item in exactly one bucket:
 4. **Task:** work over the cap, or work that cannot happen yet. Suggest a name, any implied due date, and why. If an open task already covers it, say so and suggest clearing the inbox copy.
 5. **No action:** FYIs, resolved threads, automated notices, chats that ended with nothing unanswered. Call it "no action", not "delete"; the user clears these.
 
-Sort drafts the same way: a finished reply is a quick win (send it); one still being written is do now or a task; a stale one is a quick win to delete. A draft the user says is deliberate is listed as kept, not open.
+Sort drafts the same way: a finished reply is a quick win; one still being written is do now or a task; a stale one is a quick win to delete. A draft the user says is deliberate is listed as kept, not open.
 
 Rank do now, and order every other bucket, by:
 
@@ -4944,12 +4936,12 @@ Then go straight into the first non-empty batch in the same message.
 
 Go in bucket order and stop whenever the user wants. Each message shows one batch, or one do-now item, and asks only about what is on screen. End the turn and wait. Answering questions is a decision, not completion: move on only when the user says the batch is done, and until then help them finish it.
 
-**Formatting.** Link every item or person you name, including in recaps and question titles, and link any other conversation the user must visit. Write the items as a real numbered Markdown list, with lettered options (**a.**, **b.**) indented under each item, so the user can reply `1b, 2a`. A proper list tends to render more reliably than hand-built bullet lines, especially when items carry links (adjust to your display). When one item needs several questions, give the context and links first, then the questions as a plain numbered list with no links, in a separate message. Never show status by color alone.
+**Formatting.** Link every item, person, or conversation you name, including in recaps. Write items as a real numbered list with lettered options indented under each, so the user can reply `1b, 2a`. When one item needs several questions, give context and links first, then the questions as a plain numbered list in a separate message. Never show status by color alone.
 
 **Group by person first.** When one person accounts for several items, show their pile once, split into "needs you", "discussion", and "reading or FYI", and suggest one way to batch it, such as one task or an existing one-to-one.
 
-1. **Do now, one per message.** Read the full thread and check the calendar around any dates it mentions. Gather only the context this decision needs. Before saying the user still owes a reply or introduction, check replies inside threads and the other channels they use; it is often already done. For hiring or assessment items, use the user's chosen guidance and authorized evidence about role-relevant capabilities, role alignment, and whether an assessment distinguishes relevant performance. Write a short paragraph: who, what they want, what happens if it waits, and the recommended action, with evidence linked. Ask one to three questions only the user can answer.
-2. **Quick wins.** Each item gets a link, a line saying what the thing is, and one recommended action. If a message refers to something you cannot explain, find it first rather than relaying the ask blind. When one item spans several conversations, say what each is waiting on. Say how many remain.
+1. **Do now, one per message.** Read the full thread and check the calendar around any dates it mentions. Gather only the context this decision needs. Before saying the user still owes a reply, check thread replies and other channels; it is often already done. For hiring or assessment items, use the user's chosen guidance and evidence about role-relevant capabilities and role alignment. Write a short paragraph: who, what they want, what happens if it waits, and the recommended action, with evidence linked. Ask one to three questions only the user can answer.
+2. **Quick wins.** Each item gets a link, a line saying what the thing is, and one recommended action. If a message refers to something you cannot explain, find it first rather than relaying the ask blind. Say how many remain.
 3. **Delegate.** Link, suggested owner, evidence. The user confirms or changes the owner.
 4. **Task.** Link, suggested name, due date. Create each one the user says to task.
 5. **No action.** Counts by type, naming only items the user might be surprised to see here.
@@ -4962,7 +4954,7 @@ Go in bucket order and stop whenever the user wants. Each message shows one batc
    - **b.** decline
 ```
 
-**Meetings.** When an item asks for a meeting, check for meetings already booked with that person soon; one often covers the ask. When a do-now item is prep for an upcoming meeting, offer a meeting-prep workflow once the user decides.
+**Meetings.** When an item asks for a meeting, check for one already booked with that person soon; it often covers the ask. When a do-now item is prep for an upcoming meeting, offer a meeting-prep workflow once the user decides.
 
 **Catch work done mid-run.** Before each new batch, check recently sent messages, drop anything already answered, and note it in one line.
 
@@ -4970,13 +4962,11 @@ Go in bucket order and stop whenever the user wants. Each message shows one batc
 
 ### Drafts, only when asked
 
-Keep the detailed drafting rules (where each kind of draft goes per source, the user's voice, and what never to do) in a separate reference, and read it only when a draft is requested. That keeps the core workflow short.
-
-Check the request against the thread first: if a requested point repeats or contradicts what the other person said, or misreads the ask, say so in one line and draft the version that makes sense. By default, give one draft per response as copy-ready text in the final block, with the item's link directly above it, after all tool calls. Never send. The item stays open until the reply is sent.
+Check the request against the thread first: if a requested point repeats or contradicts what the other person said, or misreads the ask, say so in one line and draft the version that makes sense. By default, give one draft per response as copy-ready text at the end, with the item's link directly above it. Never send. The item stays open until the reply is sent. Keep detailed per-source drafting rules in a separate reference, read only when needed.
 
 ### Creating a task
 
-Create one record with a clear action name, open status, due date, importance, urgency, time estimate, and project or area. Estimate only the user's own part of the work, not the time others will spend. Leave the project or area blank when none clearly fits rather than guessing; a later review or automatic tagging step can fill it. Notes:
+Create one record with a clear action name, open status, due date, importance, urgency, time estimate, and project or area. Estimate only the user's own part of the work. Leave the project or area blank when none clearly fits rather than guessing. Notes:
 
 ```markdown
 **What:** the ask and who is waiting.
@@ -5006,13 +4996,7 @@ If many loops remain open, say so plainly.
 - Every remaining draft is kept on purpose, explained as not a real loop, or reported as open.
 - Nothing actionable lives only in an inbox.
 
-Then audit the run for friction: a pointless question, a misfiled item, a misbehaving source, context you had to hunt for. With permission, fix the cause in general terms, never storing message content or credentials. Before changing anything, decide where the lesson belongs:
-
-- **The core workflow,** if it changes how every run should work.
-- **A source or tool reference,** if it is about how one inbox, app, or connection behaves, or how drafts work there.
-- **A separate lessons log,** if it is a single observation not yet worth a rule; promote it to the workflow once it recurs.
-
-Keeping one-off fixes out of the core workflow stops it from bloating into a list of special cases.
+Then audit the run for friction: a pointless question, a misfiled item, a misbehaving source, context you had to hunt for. With permission, fix the cause in general terms, never storing message content or credentials. Put a lesson in the core workflow only if it changes every run; put source-specific behavior in that source's reference; log one-off observations separately and promote them once they recur. This keeps the workflow from bloating into a list of special cases.
 
 ## Common failure modes
 
@@ -5021,33 +5005,29 @@ Keeping one-off fixes out of the core workflow stops it from bloating into a lis
 - Judging a chat by its last message, or bucketing from a preview when the ask sits in an unopened file.
 - Forgetting unsent drafts, or counting templates and other non-loops as open.
 - Flagging a reply as owed when it was sent in a thread or another channel.
-- Relaying an ask the user cannot place, or proposing a meeting that already exists.
+- Surfacing filtered feeds or cold messages the user chose to skip.
 - Guessing an owner instead of saying "owner unclear".
-- Inflating a task estimate with other people's time, or forcing a project or area that does not fit.
-- Re-triaging threads a recent automated sweep already sorted, or trusting a stale or failed sweep.
 - Quietly dropping a failed source, inventing links, or taking an undelegated action.
-- Writing every run's lesson into the core workflow instead of the place it belongs.
 
 ## Optional extras
 
-**Scheduled sweeps.** If an automated routine already reads some sources on a schedule, sorts items into these buckets, and drafts the quick ones into a list or dashboard:
+**Scheduled sweeps.** If an automated routine already sorts some sources into these buckets on a schedule:
 
-- For a routine clear, point the user to that list and stop, offering a fresh sweep if one can be triggered.
-- Run the full workflow for a deep clean, for sources the sweep does not cover, when the user asks for it by name, or when the sweep is stale (older than a threshold the user sets, such as most of a working day) or its last run failed.
-- In a full run, load the sweep's open reply and decision items first. Treat them as already sorted: present them in their buckets in section 7 with their drafts, and do not re-triage those threads. Reading the inboxes then only needs to find what the sweep missed.
-- If you are the sweep itself, with nobody there to answer, follow a separate short reference that says which steps apply unattended and what changes: no questions or MIT check, no writes beyond the sweep's own list, and failures recorded where the user will see them first.
+- For a routine clear, point the user to its list and stop. Run the full workflow for a deep clean, for sources the sweep skips, on request, or when the sweep is stale (past a threshold the user sets) or failed.
+- In a full run, load the sweep's open items first, requesting only the fields you need and leaving out large ones such as prepared drafts, which can overflow what you can read at once. Fetch a prepared draft only for items you are about to show, and check it against today's date and the thread's newest messages; items more than about a day old are often out of date. Do not re-triage those threads; reading the inboxes then only finds what the sweep missed.
+- If you are the sweep itself, follow a short unattended reference: no questions or MIT check, no writes beyond the sweep's own list, and failures recorded where the user will see them first.
 
-**Robust goal queries.** In a database-backed planning system, use stable field identifiers rather than display names, and the system's documented date functions rather than raw string comparisons, which can silently match nothing. Inspect the schema when a query errors.
+**Robust goal queries.** In a database-backed planning system, use stable field identifiers rather than display names, and documented date functions rather than raw string comparisons, which can silently match nothing.
 
-**Tick lists.** When the user must clear several saved items themselves, mirror their app's screen in its order, then re-read the list afterwards to confirm:
+**Tick lists.** When the user must clear several saved items themselves, mirror their app's screen order, then re-read the list afterwards to confirm:
 
 | # | Opening words as previewed | Date | Decision |
 |---|---|---|---|
 | [position] | [first words] | [date] | [✓ Clear, or Keep, with a short reason] |
 
-**Delegated clearing.** Some tools have no quick manual way to empty a notification inbox, so the user may delegate clearing. Clear only items the user says are handled, not worth acting on, or confirmed as no action, never items decided but not yet acted on. Clearing a notification must never resolve, edit, or delete the underlying comment or record. Retry a transient error once, verify, report in one line ("Cleared 4, all verified, 29 left"), and know how to undo a mistake. A local "processed" list for chats works the same way, and can also hold skipped feeds so they do not return next run.
+**Delegated clearing.** Where the user delegates clearing a notification inbox, clear only items they say are handled or confirmed as no action, never items decided but not yet acted on, and never touch the underlying comment or record. Retry a transient error once, verify, and report in one line ("Cleared 4, all verified, 29 left"). A local "processed" list for chats works the same way and can hold filtered items so they do not return.
 
-**Saved drafts in apps.** Where authorized, save each draft as a reply inside its own thread, using a method the user has verified keeps it attached there, and leave it open in the user's preferred app so they can edit and send. If a draft already exists, say so rather than overwriting it. If you cannot read saved drafts back, never recreate an edited one from your version; ask the user for their current text first. For copy-ready text, also copy it to the clipboard when a tool allows, and say so.
+**Saved drafts in apps.** Where authorized, save each draft inside its own thread with a method verified to keep it there. If a draft already exists, say so rather than overwriting it, and never recreate an edited draft from your version; ask for the current text.
 
 
 ---
@@ -5734,9 +5714,11 @@ When the task reads private messages, records, or information about other people
 - **Announce, then act.** For example, "Taking over the browser to update the billing contact." If the user already authorized it for this task, do not ask again.
 - **Work in a fresh window or tab** and open apps at their main address. Alternate or outdated addresses can redirect and drop the task tab. Do not reuse the user's tabs unless they point to one.
 - **Pick the profile directly.** Classify the task (personal, work, test, production); if the user says which, that settles it. Generic "current browser" selectors often pick the last-used profile, and display labels can change, so use a stable identifier.
+- **Check the device, too.** If browsers on more than one computer connect to the same assistant account, the list can include another computer's browser. Keep a record of stable identifiers for each device and profile, use only those recorded for the device this session runs on, and treat a profile connected only elsewhere as not connected. Before acting, confirm the browser in use is one of this device's.
+- **Identify unknown browsers before use.** If a connected browser's identifier is not in your record, have the user confirm the connection from inside the right window, or, when nobody is at the screen, identify it with a safe, read-only check you define in advance. Then verify the account and add the identifier to the record. An extension reinstall can change identifiers; the account check catches that.
 - **Do not restart or force-quit the browser** without explicit OK.
 
-**Account preflight gate.** Before any write, answer: Which account (read from a reliable account page)? Which environment? What exact item will change? If any answer is unclear, stop and ask. When several accounts are signed in at once, the address may carry an account selector; check that it points to the intended account. An error right after navigating may only mean the page is still loading; wait and retry once.
+**Account preflight gate.** Before any write, answer: Which account (read from a reliable account page)? Which environment? What exact item will change? If any answer is unclear, stop and ask. When several accounts are signed in at once, the address may carry an account selector; check that it points to the intended account. An error right after navigating may only mean the page is still loading; wait and retry once. Tie the verification to the browser you actually checked: if you keep a "verified" marker, record which browser it applies to, create it only after the check passes, and re-verify after switching browsers.
 
 **Admin versus everyday views.** Admin consoles often need a separate admin account behind a passkey or security key, so ask the user to sign in and complete that step. Settings for one object can be split between the admin console and the everyday app. Work out where each needed setting lives before you start.
 
@@ -5834,6 +5816,7 @@ A click is not proof. Look for a success message, a reference number, a new reco
 | Tool crashes or the page closes mid-flow | Tool layer unstable for heavy work | Switch to a script. |
 | Screenshot does not match what you did | Shared folder overwritten | Use a unique working folder; re-run the check. |
 | Wrong account, permission denied, or task tab vanishes | Last-used profile, wrong account selector, missing role, or redirecting address | Select the profile directly, open the main address in a fresh tab, re-verify; try the admin view if the action is admin-only. |
+| The browser list shows a profile, but actions land somewhere unexpected | It belongs to another device on the same account, or its identifier changed | Use only identifiers recorded for this device; identify unknown ones, re-verify the account, and update the record. |
 | Tab freezes; clicks and screenshots time out | Native dialog or blocking pop-up | Reload; read the message safely or ask the user. |
 | Clicks do nothing, or reads come back empty or cut off | Panel ignores input; layout shifted; output too large | Wait, re-locate, read a smaller section, undo stray changes. |
 | Changes went live on click, or a feature added an ongoing cost | No confirmation step; per-item billing; unreviewed defaults | Treat as irreversible; confirm cost and scope before acting. |
@@ -5849,6 +5832,7 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 
 - [ ] The least invasive suitable route was used.
 - [ ] Visible-browser use was announced and kept to a fresh window or tab.
+- [ ] The browser in use belonged to this device and matched a recorded identifier.
 - [ ] Account, environment, and target were verified before any write.
 - [ ] Controls were inspected first and addressed by label, not position.
 - [ ] Every change was read back, including autosaved values from a second view.
@@ -5870,6 +5854,8 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 **Apps without a full API.** Some apps expose editor or configuration state to page scripts; reading it can be faster than driving slow views, but it changes between versions. Validate edits first and apply them in one step so a failure cannot leave a half-edited autosaved draft. For slow dashboards, repeat the page's own read-only query over small windows and add up the results.
 
 **Admin, schema, and shared objects.** Before deleting a field or changing a computed field or synced view, check what depends on it, record current settings, and check a few affected records afterward. Shared objects such as groups or mailing lists often split across views: creation in the admin console, while membership, posting settings, and the message archive sit in the everyday app. To read mail sent to a group, first check that an archive exists and the user may view it; turning one on or adding membership is a separate change that needs its own confirmation.
+
+**Member and guest cleanup.** Workspace settings may have no integration route, so this often happens in the admin view. Before removing members or guests flagged as inactive, check when each was invited: "never active" can simply mean invited very recently. List the proposed removals with their invite dates and get confirmation, since removal is a membership change.
 
 
 ---
