@@ -15,8 +15,8 @@ These steps work even with a plain chat assistant that guides you while you do t
 - **Check where you are.** Before changing anything, confirm the signed-in account, the workspace or environment, and the exact item you will change. A "permission denied" page usually means the wrong account.
 - **List the fields before typing.** Note each field's label, whether it is required, and its kind (one line, multi-line, rich text, dropdown, checkbox, date, upload). Do uploads and dropdown, checkbox, and date choices first, because they can reset text you already typed.
 - **Read back every field.** After typing, click somewhere neutral and check the value is still there and complete. If the form saves automatically, reopen it and check the saved values.
-- **Stop before the final button.** Confirm required fields, values, cost, and whether the action can be undone. For payments, sends, bookings, publishing, deletions, access changes, or "cannot be edited" forms, get a clear yes first.
-- **Look for proof afterward.** A confirmation message, reference number, or saved record. If you see an error, check whether the action happened before retrying.
+- **Stop before the final button.** Confirm required fields, values, cost, and whether the action can be undone. For payments, sends, bookings, publishing, deletions, access changes, moves to another workspace, or "cannot be edited" forms, get a clear yes first.
+- **Look for proof afterward.** A confirmation message, reference number, or saved record. If you see an error, or an item is not where you expect, check whether the action already happened before retrying.
 
 ## 1. Follow the central rule
 
@@ -32,7 +32,7 @@ Use the first route that fits. Do not skip ahead.
 2. **Isolated headless browser.** The default for anything that does not need the user's identity: public forms, extraction, UI testing, screenshots. It never touches the user's own browser. If plain requests come back empty or as a placeholder, the content needs scripts to render, so use this route.
 3. **The user's signed-in visible browser.** Only when the task truly needs the user's live session. Never use it for convenience; anything that works headless stays headless.
 
-If an integration handles most of a task but lacks one action, do only that step through the interface, with the same checks as any other change.
+If an integration handles most of a task but lacks one action, do only that step through the browser, with the same checks as any other change.
 
 **Limits.** Do not use undocumented endpoints to get around access controls, terms, rate limits, or anti-abuse systems. In a signed-in session, do not change anything by calling internal endpoints from page scripts; such requests can end the session. Reading state the page already holds is lower risk.
 
@@ -52,13 +52,12 @@ When the task reads private messages, records, or information about other people
 **Rules for the visible browser:**
 
 - **Announce, then act.** For example, "Taking over the browser to update the billing contact." If the user already authorized it for this task, do not ask again.
-- **Work in a fresh window or tab** and open apps at their main address. Alternate or outdated addresses can redirect and drop the task tab. Do not reuse the user's tabs unless they point to one.
-- **Pick the profile directly.** Classify the task (personal, work, test, production); if the user says which, that settles it. Generic "current browser" selectors often pick the last-used profile, and display labels can change, so use a stable identifier.
-- **Check the device, too.** If browsers on more than one computer connect to the same assistant account, the list can include another computer's browser. Keep a record of stable identifiers for each device and profile, use only those recorded for the device this session runs on, and treat a profile connected only elsewhere as not connected. Before acting, confirm the browser in use is one of this device's.
-- **Identify unknown browsers before use.** If a connected browser's identifier is not in your record, have the user confirm the connection from inside the right window, or, when nobody is at the screen, identify it with a safe, read-only check you define in advance. Then verify the account and add the identifier to the record. An extension reinstall can change identifiers; the account check catches that.
-- **Do not restart or force-quit the browser** without explicit OK.
+- **Work in a fresh window or tab,** opened in the background where possible so it does not pull focus from the user's work. Open apps at their main address; alternate or outdated addresses can redirect and drop the task tab. Do not reuse the user's tabs unless they point to one.
+- **Pick the profile directly.** Classify the task (personal, work, test, production); if the user says which, that settles it. Generic "current browser" choices often pick the last-used profile, and display names can change, so rely on something stable and verify the account.
+- **Opening a window is not the same as connecting to it.** If you launch a profile, give it a short, adjustable wait to become available, then confirm your tools are acting in that profile before doing anything.
+- **Do not restart or force-quit the browser** without explicit OK; it closes everything the user has open.
 
-**Account preflight gate.** Before any write, answer: Which account (read from a reliable account page)? Which environment? What exact item will change? If any answer is unclear, stop and ask. When several accounts are signed in at once, the address may carry an account selector; check that it points to the intended account. An error right after navigating may only mean the page is still loading; wait and retry once. Tie the verification to the browser you actually checked: if you keep a "verified" marker, record which browser it applies to, create it only after the check passes, and re-verify after switching browsers.
+**Account preflight gate.** Before any write, answer: Which account (read from a reliable account page)? Which environment? What exact item will change? If any answer is unclear, stop and ask. When several accounts are signed in at once, the address may carry an account selector; check that it points to the intended account. An error right after navigating may only mean the page is still loading; wait and retry once. Re-run the gate after switching browsers or profiles.
 
 **Admin versus everyday views.** Admin consoles often need a separate admin account behind a passkey or security key, so ask the user to sign in and complete that step. Settings for one object can be split between the admin console and the everyday app. Work out where each needed setting lives before you start.
 
@@ -67,7 +66,7 @@ When the task reads private messages, records, or information about other people
 Before navigating deeply, identify the target, what will change, the minimum information needed, fields that need the user's judgment, and whether the final action can be undone.
 
 - **Reversible changes** the user asked for, including their own preferences, can proceed after normal verification.
-- **Irreversible or high-impact actions** need a pre-action record and confirmation unless the user already authorized that exact action: payments and recurring charges, bookings, sends, invitations, publishing, deletions, ownership or membership changes, syncing data elsewhere, and anything labeled "cannot be undone." Find these before you start, including buttons that go live with no confirmation dialog.
+- **Irreversible or high-impact actions** need a pre-action record and confirmation unless the user already authorized that exact action: payments and recurring charges, bookings, sends, invitations, publishing, deletions, ownership or membership changes, moving items to another workspace or organization, syncing data elsewhere, and anything labeled "cannot be undone." Find these before you start, including buttons that go live with no confirmation dialog.
 - **Autosaving forms have no separate submit.** Each edit can count as final. Settle values and approval first, and leave a field empty until you are sure of it.
 - **Ask for missing details in one round.** Learn what the whole flow needs, then ask once. Enter only what each step requires.
 - **Reading can leave a visible footprint.** Some sites show others that the user viewed them or opened a message. Get the user's yes for such a task once, up front.
@@ -141,9 +140,9 @@ A confirmation request for an irreversible action should state the target, key v
 
 A click is not proof. Look for a success message, a reference number, a new record, or a setting that persists after a safe reload.
 
-- **Errors can be cosmetic.** Some apps show "something went wrong" after the work finished. Check before retrying, since blind retries can duplicate sends or payments.
+- **Errors can be cosmetic.** Some apps show "something went wrong" after the work finished. Before retrying anything (a send, payment, move, or deletion), check the destination, trash, or history to see whether an earlier attempt already went through.
 - **Autosaved forms.** Wait for the saved indicator, then read the values back from a second view.
-- **Results can be partial or approximate.** Lists may stop at a display cap, search may match names only, and top hits may be a variant. Confirm each item on its own page, say when a list was capped, and never treat a missing search hit as proof of absence.
+- **Results can be partial or approximate.** Lists may stop at a display cap, search may match only some details (titles but not file names, for example), and top hits may be a variant. Confirm each item on its own page, say when a list was capped, and never treat a missing search hit as proof of absence.
 - **Use an independent channel** where possible: an API read, a public lookup, or the authoritative source.
 - If you cannot confirm, say what you tried and what remains uncertain. Never report an attempt as a success.
 
@@ -156,7 +155,6 @@ A click is not proof. Look for a success message, a reference number, a new reco
 | Tool crashes or the page closes mid-flow | Tool layer unstable for heavy work | Switch to a script. |
 | Screenshot does not match what you did | Shared folder overwritten | Use a unique working folder; re-run the check. |
 | Wrong account, permission denied, or task tab vanishes | Last-used profile, wrong account selector, missing role, or redirecting address | Select the profile directly, open the main address in a fresh tab, re-verify; try the admin view if the action is admin-only. |
-| The browser list shows a profile, but actions land somewhere unexpected | It belongs to another device on the same account, or its identifier changed | Use only identifiers recorded for this device; identify unknown ones, re-verify the account, and update the record. |
 | Tab freezes; clicks and screenshots time out | Native dialog or blocking pop-up | Reload; read the message safely or ask the user. |
 | Clicks do nothing, or reads come back empty or cut off | Panel ignores input; layout shifted; output too large | Wait, re-locate, read a smaller section, undo stray changes. |
 | Changes went live on click, or a feature added an ongoing cost | No confirmation step; per-item billing; unreviewed defaults | Treat as irreversible; confirm cost and scope before acting. |
@@ -172,27 +170,26 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 
 - [ ] The least invasive suitable route was used.
 - [ ] Visible-browser use was announced and kept to a fresh window or tab.
-- [ ] The browser in use belonged to this device and matched a recorded identifier.
 - [ ] Account, environment, and target were verified before any write.
 - [ ] Controls were inspected first and addressed by label, not position.
 - [ ] Every change was read back, including autosaved values from a second view.
 - [ ] The pre-submit gate passed, and irreversible or costly actions had a record and authorization.
 - [ ] Steps that need a person were requested with exact instructions, in as few requests as possible.
 - [ ] No secret shown on a page ended up in a screenshot, log, or report.
-- [ ] Success was confirmed with evidence, partial results were flagged, and uncertainty was reported.
+- [ ] Success was confirmed with evidence, retries were checked against earlier attempts, partial results were flagged, and uncertainty was reported.
 
 ## Optional extras
 
-**Repeated actions and carts.** Bulk shortcuts can silently do nothing, and per-item pickers or limits vary. Add items one at a time at a steady pace, then read the result back item by item (item, quantity, source, date).
+**Connected browsers across profiles and devices.** If your assistant controls the user's browser through an extension, browsers from several profiles or computers may appear in one list, and their display names can reshuffle. Keep a small record of stable identifiers per device and profile, act only through one recorded for the device this session runs on, and treat a profile connected only elsewhere as not connected. For an unknown entry, have the user confirm from inside the right window, or use a read-only check you defined in advance, then verify the account and add it to the record. If a profile's window is open but never appears, its extension may be signed out or asleep; ask the user to wake it. If you keep a "verified" marker for a guard, tie it to the specific browser checked and create it only after the check passes.
 
-**Clipboard, files, and paste.** Headless browsers often lack clipboard access, so embed values directly. Some upload buttons open a system file picker that automation cannot drive; a small page-script override can attach the file input to the page instead, and an upload preview may need an explicit save. A simulated paste can behave differently from a real one; for a faithful test, use the system clipboard and a real paste shortcut, after warning that this overwrites the user's clipboard.
+**Repeated actions and carts.** Bulk shortcuts can silently do nothing, and per-item limits vary. Add items one at a time at a steady pace, then read the result back item by item. For libraries of photos or files, keep a list of what you have already handled so a rerun does not repeat a move.
+
+**Clipboard, files, and paste.** Headless browsers often lack clipboard access, so embed values directly. Some upload buttons open a system file picker automation cannot drive; a small page-script override can attach the file input to the page instead, and an upload preview may need an explicit save. A simulated paste can behave differently from a real one; for a faithful test, use a real paste, after warning that it overwrites the user's clipboard.
 
 **Native confirmation dialogs.** If a dialog freezes the tab, reload, override the page's confirm function to record the message and decline, then read it. Accept only the exact intended message.
 
-**Batches.** Use separate tabs, each with the full brief, at a modest concurrency you choose. Background tabs may not render fully, so bring an item into view before capturing it. For many similar pages, reuse one compact extractor, work in small batches (size is adjustable), and list dead or redirected addresses at the end.
+**Batches.** Use separate tabs, each with the full brief, at a modest concurrency you choose. Background tabs may not render fully, so bring an item into view before capturing it. For many similar pages, reuse one compact extractor, work in small batches, and list dead or redirected addresses at the end.
 
 **Apps without a full API.** Some apps expose editor or configuration state to page scripts; reading it can be faster than driving slow views, but it changes between versions. Validate edits first and apply them in one step so a failure cannot leave a half-edited autosaved draft. For slow dashboards, repeat the page's own read-only query over small windows and add up the results.
 
-**Admin, schema, and shared objects.** Before deleting a field or changing a computed field or synced view, check what depends on it, record current settings, and check a few affected records afterward. Shared objects such as groups or mailing lists often split across views: creation in the admin console, while membership, posting settings, and the message archive sit in the everyday app. To read mail sent to a group, first check that an archive exists and the user may view it; turning one on or adding membership is a separate change that needs its own confirmation.
-
-**Member and guest cleanup.** Workspace settings may have no integration route, so this often happens in the admin view. Before removing members or guests flagged as inactive, check when each was invited: "never active" can simply mean invited very recently. List the proposed removals with their invite dates and get confirmation, since removal is a membership change.
+**Admin, schema, and shared objects.** Before deleting a field, changing a computed field or synced view, or moving an object to another workspace or organization, check what depends on it (access, billing, integrations, automations), record current settings, confirm, and spot-check afterward. Shared objects such as groups often split across views: creation in the admin console, membership and archives in the everyday app; turning on an archive or adding membership is its own change. Before removing members flagged as inactive, check invite dates, since "never active" can mean invited very recently, and confirm the list.

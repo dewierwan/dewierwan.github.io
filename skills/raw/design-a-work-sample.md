@@ -11,7 +11,7 @@ Use this workflow to create or improve a short, paid, asynchronous hiring exerci
 
 - Before drafting anything, confirm you have a role description and a role-success profile. If either is missing, write that first.
 - Ask your assistant for a one-page memo covering the 3 to 5 load-bearing traits to test, what this stage will not test, the role's level, 2 or 3 failure patterns to catch, and what a strong submission looks like. Agree on it before moving on.
-- Ask for three different exercise shapes. Each should be scorable in about 20 minutes, self-contained, and graspable in a minute. Pick one.
+- Ask for three different exercise shapes. Each should be quick to score against a written key (aim for about 10 minutes per submission, adjustable), produce one artifact with one central judgment, be self-contained, and be graspable in a minute. Pick one.
 - Draft using the template in section 7, with time guidance per part, payment details, and anticipated questions. End with notes listing choices worth challenging.
 - Ask the assistant to write two full fictional submissions: one from a strong role-aligned candidate and one from an earnest candidate missing one role-critical capability. See where the exercise separates them and where it does not, then revise.
 - Before sending, sweep the candidate-facing text for signs of unedited AI writing and for formatting that will break in your destination system.
@@ -24,7 +24,7 @@ Use this workflow when someone asks to design a work sample, create a take-home 
 
 - **Role name.** If it is not given, ask once.
 - **Intent.** Create a new exercise or improve an existing one. Infer this from context when you can.
-- **Destination system.** Where the instructions will be pasted, such as an applicant tracking system, a shared document, or a message. This drives the formatting rules.
+- **Destination system.** Where candidates will actually receive the instructions, such as the assignment field of a take-home stage in an applicant tracking system, a shared document, or a message. This drives the formatting rules. Check where existing exercises really live; older roles may have kept the text elsewhere or left the field empty.
 - **Hiring owner.** The person who approves each gate. All approvals below come from this role.
 
 Do not use it for interview questions or interview scoring guides, multi-day or in-person work trials, or screening questions on an application form. If the request could mean one of these, ask which format is needed.
@@ -80,9 +80,14 @@ Present the memo and stop. Ask: "Does this match what you want this work sample 
 Once the memo is locked, propose three shapes. Each must:
 
 - Test the load-bearing traits, each in a different way.
-- Be scorable in about 20 minutes per submission.
+- Be quick to score. Set a target per submission with the owner; about 10 minutes is a good default, adjustable to your volume.
+- Be gradable against a written key or rubric, so a reviewer or an AI assistant can score submissions consistently. A person makes the final call.
+- Where possible, produce one artifact that shows one central judgment, rather than many loosely related outputs.
+- Be cheap for both sides: nothing bespoke that a reviewer or colleague must write or check for each candidate, and no extra logistics for the candidate, such as recruiting a volunteer or test participant.
 - Be self-contained, with no access to internal tools or private data.
 - Be graspable by a candidate in about 60 seconds.
+
+Consider building in a short video component. Video is fast to review, shows how a candidate thinks and communicates, and is hard to fake. The owner decides whether it is required, recommended, or left out.
 
 For each option give the shape, what it tests, two sentences on why it is evaluable, and one main risk. Keep each to about 150 words.
 
@@ -94,6 +99,7 @@ Shapes that often work:
 - **Source and pitch.** For recruiting, partnerships, and outreach roles. The candidate defines the bar for a target profile, finds non-obvious channels from supplied information, and drafts outreach.
 - **Decision-useful analysis.** For research, strategy, and specialist roles. The candidate picks one of two areas and produces a take a decision-maker could act on.
 - **Design a repeatable system.** For program and community roles. The candidate designs one event or process and the reusable system behind it.
+- **Explain a public proposal, then argue against it, on video.** For teaching, training, and knowledge roles. The candidate records a short video (a few minutes) explaining a published proposal to a smart newcomer, then gives their strongest counterarguments. Choose a proposal whose own source argues for it and includes a summary and FAQ; those become the grading key for the explanation half, and the counterarguments show independent judgment.
 
 If none land, propose three more based on the confirmed traits. Do not force a familiar shape onto a role because it worked elsewhere. Do not draft until the owner picks a shape.
 
@@ -137,7 +143,7 @@ You have **[N] hours** total.
 - **This is a paid work sample.** After submitting, use [the payment form] to request **[BASE AMOUNT]**. [Optional: We will pay **[BONUS AMOUNT]** if you submit within [Y] days.]
 - You may use AI tools. Use them carefully and with judgment, and do not submit filler. Briefly note any material use.
 - Show your **depth or sharpness** somewhere. Do not try to be comprehensive everywhere; invest your time where it shows what you can do.
-- [Optional: Include a short, unpolished walkthrough video of 3 to 5 minutes. A minute of you thinking out loud beats five minutes of rehearsed narration.]
+- [Video line, if used: Include a short, unpolished walkthrough video of 3 to 5 minutes. A minute of you thinking out loud beats five minutes of rehearsed narration.]
 - If you need an accommodation or alternative format, contact [contact route].
 
 **Anticipated questions**
@@ -173,12 +179,13 @@ Item 7 has a second facilitator flagging a Thursday conflict, and the reference 
 
 ### Payment
 
-Payment amounts are the hiring owner's choice. A broadly useful pattern is a base payment for submission within a week and a modest bonus for faster submission. Amounts can scale with level but do not need to match a senior candidate's hourly rate; the bonus mainly signals that speed matters. For roles where speed is central, a three-tier structure (for example within a week, within three days, within one day) filters on speed more strongly.
+Payment amounts are the hiring owner's choice. If your organization keeps a written policy for work-sample payment, check it first; it overrides any older defaults or level-based tiers. A simple, transparent rule is a per-hour rate for the hours you ask for, plus a fixed bonus fraction for fast submission. The bonus mainly signals that speed matters; it does not need to match a senior candidate's usual rate. For roles where speed is central, a three-tier structure (for example within a week, within three days, within one day) filters on speed more strongly.
 
-| Role level | Base payment | Early-submission payment | Early window |
-| --- | --- | --- | --- |
-| [Junior] | [amount] | [amount] | [days] |
-| [Mid or senior] | [amount] | [amount] | [days] |
+Invented example: Larkspur Learning sets a fictional rate of $60 per hour. A 3-hour sample pays $180, or $225 (a 25 percent bonus) if submitted within four days.
+
+| Hours asked | Hourly rate | Base payment | Early-submission payment | Early window |
+| --- | --- | --- | --- | --- |
+| [N] | [rate] | [N × rate] | [base plus bonus fraction] | [days] |
 
 ## 8. Format checks for candidate-facing text
 
@@ -203,7 +210,7 @@ End every draft with a section titled **Notes for the hiring owner (not for the 
 
 - "I split the problem items across two groups to test pattern-spotting, but it feels contrived. Easy to concentrate them in one group instead."
 - "Item 6 is obvious noise that takes five seconds to skip. Drop it or make it subtler; right now it does not separate stronger from weaker work."
-- "Payment matches your other exercises for this level. For a speed-critical role, we could add a one-day tier."
+- "Payment follows your per-hour policy. For a speed-critical role, we could add a one-day tier."
 - "I left out a recorded briefing from the project lead. More realistic, but costs production time."
 
 Close with one question that pushes the next decision, such as "Where do you want to push first?"
@@ -234,7 +241,7 @@ In the Larkspur example, a useful synthesis line might read: "Sharp separation o
 
 ## 12. Apply improvements
 
-Rewrite the exercise and output the full version. Useful changes include making connected items more interdependent, removing obvious noise, adding a constraint that forces a real tradeoff, replacing an opinion prompt with a usable deliverable, sharpening reviewer guidance so it rewards the intended behavior, and removing trainable knowledge requirements. Make the exercise more diagnostic, not merely harder.
+Rewrite the exercise and output the full version. Useful changes include making connected items more interdependent, removing obvious noise, adding a constraint that forces a real tradeoff, replacing an opinion prompt with a usable deliverable, sharpening the grading key so it rewards the intended behavior, and removing trainable knowledge requirements. Make the exercise more diagnostic, not merely harder.
 
 ## 13. Final readiness gate
 
@@ -243,12 +250,13 @@ Do not mark the exercise complete until:
 - Role description, profile, and alignment memo are confirmed.
 - The shape maps directly to the load-bearing traits.
 - A qualified candidate can finish in the stated time.
-- It is self-contained and needs no private access.
+- It is self-contained and needs no private access, bespoke reviewer work, or extra candidate logistics.
+- A written grading key exists, and a reviewer can score a submission within the agreed target time.
 - Scenario facts are plausible and consistent with the real program or team.
-- Payment amounts, links, deadline, and submission format are correct.
+- Payment amounts match the owner's policy, and every payment link has been opened and its prefilled fields read back.
+- Deadline and submission format are correct.
 - Section order matches the owner's preferred layout (commonly mission, deliverables, instructions, anticipated questions, with context and the pile either appended or in a separate document).
-- The format checks pass for the destination system.
-- A reviewer can score a submission in about 20 to 25 minutes.
+- The format checks pass for the destination system, and the text is placed where candidates will actually see it.
 - Both simulations ran and led to any needed revisions.
 - An accommodation route is included, there is no unpaid production work, and proxy bias has been checked.
 
@@ -256,12 +264,13 @@ Do not mark the exercise complete until:
 
 - **Drafting before the memo is locked.** It costs several wasted rounds.
 - **Testing trainable things.** Specific tool fluency, domain vocabulary, or field knowledge that a capable hire can learn in a few weeks. No item should require it.
-- **Slow grading.** Over about 25 minutes per submission, a long exercise scales worse than a short one.
-- **Dozens of micro-decisions.** Aim for one piece of substantive reasoning, five to seven substantive outputs, and one usable artifact.
+- **Slow grading.** If scoring runs well past the target, a long exercise scales worse than a short one. Without a written key, scores also drift between reviewers.
+- **Dozens of micro-decisions.** Aim for one substantive judgment, a handful of substantive outputs, and one usable artifact.
+- **Hidden overhead.** Exercises that need custom material per candidate, or ask candidates to arrange people or resources, cost more than they reveal.
 - **A pile that does not connect.** Independent items test volume, not judgment.
 - **Reachable stakeholders.** If every decision can be deferred to someone who replies quickly, decisiveness is not being tested. Make key roles unavailable during the window.
 - **Word-count targets that invite padding.** "About 400 to 500, shorter if sharp" beats a wide range, or drop the target.
-- **An optional video nobody records.** If it adds signal, frame it as something most strong submissions include.
+- **An optional video nobody records.** If it adds signal, frame it as something most strong submissions include, or build it into the shape.
 - **Rewarding polish over substance** when the role needs something else.
 - **Declaring success without checking** that the exercise distinguishes the role-relevant performance it was built to measure.
 
@@ -271,7 +280,11 @@ A finished work sample should feel like a small, fair version of the job: bounde
 
 **External review.** If others give feedback, assess each suggestion against the memo. State which to integrate, which to skip, and why, then output the full version. Treat review as input; the hiring owner decides.
 
-**Prefilled payment links.** If your payment form supports prefilled links, create one link per amount (role name, amount, payment type), and hyperlink each dollar figure itself rather than generic text like "this form." Check every link before finalizing.
+**Prefilled payment links.** If your payment form supports prefilled links, create one link per amount (role name, amount, payment type), and hyperlink each dollar figure itself rather than generic text like "this form." If your assistant can open web pages, have it open each link and read back the prefilled activity and amount; otherwise check them by hand.
+
+**AI-writing detector check.** If the owner wants it, run the candidate-facing text through an AI-writing detector of their choice and reword until it meets the chosen bar. Score the text exactly as it will ship, including the pile. Treat the result as one signal alongside the format checks, not as proof.
+
+**Placing the text.** When the owner asks, paste the final text into the destination field candidates will see (for example, the assignment box of the take-home stage), then preview it to confirm formatting survived.
 
 **Capture lessons.** Before closing, record anything learned in your own reference for this workflow: new format problems, shapes that worked, failure modes the simulation exposed, payment changes, better template wording, memo refinements. First decide where each lesson belongs, following whatever convention you keep for maintaining workflows: the main workflow if it should change how every run goes, a separate reference file if it is detailed supporting material such as templates or format lists, or a running lessons log if it is a narrower observation still being tested. Record lessons as general principles, without details about individual candidates. Summarize the changes in one or two bullets. Make small wording fixes freely; ask before structural changes such as adding a step or dropping the simulation.
 
