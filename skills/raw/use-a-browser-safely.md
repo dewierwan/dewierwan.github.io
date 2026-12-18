@@ -1,6 +1,6 @@
 ---
 name: use-a-browser-safely
-description: Completes browser tasks safely: least invasive route, verified account and fields, confirmation before irreversible steps. Use when filling forms, fixing dashboards, or working in a signed-in app.
+description: Completes browser tasks safely: least invasive route, verified account and fields, approval before irreversible steps. Use when filling forms, fixing dashboards, or working in a signed-in app.
 ---
 
 # Use a browser safely
@@ -11,11 +11,11 @@ Use this workflow when a task has to happen in a web browser: filling a rendered
 
 These steps work even with a plain chat assistant that guides you while you do the clicking.
 
-- **Look for a shortcut first.** Ask whether the service has an export, official integration, API, or simple form you can use instead of clicking through a complex page.
+- **Look for a shortcut first.** Ask whether the service has an export, official integration, API, or simple form you can use instead of clicking through a complex page. If you already know which tool you want to use, say so and use it.
 - **Check where you are.** Before changing anything, confirm the signed-in account, the workspace or environment, and the exact item you will change. A "permission denied" page usually means the wrong account.
 - **List the fields before typing.** Note each field's label, whether it is required, and its kind (one line, multi-line, rich text, dropdown, checkbox, date, upload). Do uploads and dropdown, checkbox, and date choices first, because they can reset text you already typed.
 - **Read back every field.** After typing, click somewhere neutral and check the value is still there and complete. If the form saves automatically, reopen it and check the saved values.
-- **Stop before the final button.** Confirm required fields, values, cost, and whether the action can be undone. For payments, sends, bookings, publishing, deletions, access changes, moves to another workspace, or "cannot be edited" forms, get a clear yes first.
+- **Stop before the final button.** Confirm required fields, values, cost, and whether the action can be undone. For payments, sends, bookings, publishing, deletions, access changes, moves to another workspace, or "cannot be edited" forms, make sure you have a clear yes for that exact action. Ask again only if something material differs, such as a new charge or an unexpected recipient.
 - **Look for proof afterward.** A confirmation message, reference number, or saved record. If you see an error, or an item is not where you expect, check whether the action already happened before retrying.
 
 ## 1. Follow the central rule
@@ -26,13 +26,13 @@ A fill command usually reports success as long as it did not throw an error. It 
 
 ## 2. Choose the least invasive route
 
-Use the first route that fits. Do not skip ahead.
+If the user names a specific tool or route, follow it. Otherwise use the first route that fits.
 
-1. **Direct interface.** A documented API, export, integration, or plain form endpoint. Look in the service's documentation, the page source (form actions, embedded data), or the requests the page makes. Search and booking widgets often sit on a plain request that is easier to call than the widget is to drive.
+1. **Supported interface.** An appropriate API, official integration, connector, or export. For a public form, check the service's documentation or your available integrations for a supported way to submit it. Naming a form does not by itself mean the user wants it clicked through; the route is still your choice. Some search and booking widgets sit on a plain public request that is easier to call than the widget is to drive. If the interface cannot do the job as intended, move to the browser.
 2. **Isolated headless browser.** The default for anything that does not need the user's identity: public forms, extraction, UI testing, screenshots. It never touches the user's own browser. If plain requests come back empty or as a placeholder, the content needs scripts to render, so use this route.
-3. **The user's signed-in browser, in background tabs.** Only when the task truly needs the user's live session. Never use it for convenience; anything that works headless stays headless.
+3. **The user's signed-in browser, in background tabs.** When the task needs the user's live session. Anything that works headless stays headless.
 
-If an integration handles most of a task but lacks one action, do only that step through the browser, with the same checks as any other change.
+**Check each capability once.** If an integration handles most of a task but lacks one action, do only that step through the browser, with the same checks as any other change. For example, if an integration can read a draft but only the page can publish it, check the draft through the integration, publish in the browser, and reread the live version. Do not repeat searches for a capability you already know is missing.
 
 **Limits.** Do not use undocumented endpoints to get around access controls, terms, rate limits, or anti-abuse systems. In a signed-in session, do not change anything by calling internal endpoints from page scripts; such requests can end the session. Reading state the page already holds is lower risk.
 
@@ -66,8 +66,9 @@ When the task reads private messages, records, or information about other people
 
 Before navigating deeply, identify the target, what will change, the minimum information needed, fields that need the user's judgment, and whether the final action can be undone.
 
-- **Reversible changes** the user asked for, including their own preferences, can proceed after normal verification.
-- **Irreversible or high-impact actions** need a pre-action record and confirmation unless the user already authorized that exact action: payments and recurring charges, bookings, sends, invitations, publishing, deletions, ownership or membership changes, moving items to another workspace or organization, syncing data elsewhere, and anything labeled "cannot be undone." Find these before you start, including buttons that go live with no confirmation dialog.
+- **Finish routine work.** Reversible changes within the request, including the user's own preferences, proceed after normal verification.
+- **Check consequential actions against the approval.** Payments and recurring charges, bookings, sends, invitations, publishing, deletions, ownership or membership changes, moving items to another workspace or organization, syncing data elsewhere, and anything labeled "cannot be undone" need approval for that target and impact. Find these before you start, including buttons that go live with no confirmation dialog. If the user already approved the exact action, an expected confirmation dialog is part of it: inspect the dialog, proceed, and verify. Keep any fresh confirmation or handoff the site or user requires. If approval is missing, record the pre-action state and ask.
+- **Carry approval through recovery.** The original approval and any exclusions still apply after a tool change, a retry, or a switch to another route. Ask only for a missing decision or a materially different consequence, such as a second edit the user has not reviewed, an unexpected recipient, or a charge. Finish independent work while you wait.
 - **Autosaving forms have no separate submit.** Each edit can count as final. Settle values and approval first, and leave a field empty until you are sure of it.
 - **Ask for missing details in one round.** Learn what the whole flow needs, then ask once. Enter only what each step requires.
 - **Reading can leave a visible footprint.** Some sites show others that the user viewed them or opened a message. Get the user's yes for such a task once, up front.
@@ -119,11 +120,13 @@ Compare each read-back with what you intended. For sensitive content, compare le
 - **Short after blank lines:** the editor normalized whitespace; usually fine, note it.
 - **Earlier field now blank:** a selection or upload re-rendered the form.
 
-## 9. Two-phase run and pre-submit gate
+## 9. Verify, then submit once
 
-**Phase 1: prepare.** Fill, verify each field, save an after-state record and a full-page screenshot. Do not submit.
+**Ordinary edits.** Verify the fields, save, and reread them in the same visit. Do not repeat a fill that autosaves or changes state just to start over.
 
-**Phase 2: commit.** If authorization exists, continue; otherwise show the prepared state and ask. Re-run the gate, click the final control once, and save an after-submit screenshot. A script can use a submit flag that is off by default.
+**Irreversible scripted submissions.** When it is safe to load the page twice, do a fill-only run first: fill, verify each field, save an after-state record and a full-page screenshot, and do not submit. A script can use a submit flag that is off by default. Inspect the screenshot. With approval, run again with the flag on, re-check the fields, click the final control once, and verify the receipt.
+
+**Single-use pages.** If the page cannot safely be loaded twice (a one-time link, a session that expires, a form that may save partial entries), review the live form in place and submit once.
 
 **Pre-submit readiness gate.** Submit only if all are true:
 
@@ -136,13 +139,13 @@ Compare each read-back with what you intended. For sensitive content, compare le
 
 A confirmation request for an irreversible action should state the target, key values, audience, any cost (and whether it recurs), and what cannot be undone.
 
-**Worked example (fictional).** An assistant fills a grant application for the fictional Harbor Lane Arts Collective on the fictional Northwind Foundation portal. Inspection finds a single-line title, a rich-text summary with a hidden sync input beside it, a category dropdown that re-renders the form, and a date picker. It picks the category and date first, fills the visible summary editor with keyboard input and blurs, then fills the title. Read-back shows the summary at 412 of 415 characters (collapsed blank lines, noted) and the title at 0 of 38; a keyboard retry gives 38 of 38. The page says entries cannot be edited later, so the assistant saves a screenshot and asks: "Ready to submit the Harbor Lane application under Community Arts, starting 1 March. It cannot be edited afterward. Submit?"
+**Worked example (fictional).** An assistant fills a grant application for the fictional Harbor Lane Arts Collective on the fictional Northwind Foundation portal. The request covered preparing the application, not submitting it. Inspection finds a single-line title, a rich-text summary with a hidden sync input beside it, a category dropdown that re-renders the form, and a date picker. It picks the category and date first, fills the visible summary editor with keyboard input and blurs, then fills the title. Read-back shows the summary at 412 of 415 characters (collapsed blank lines, noted) and the title at 0 of 38; a keyboard retry gives 38 of 38. The page says entries cannot be edited later, so the assistant saves a screenshot and asks: "Ready to submit the Harbor Lane application under Community Arts, starting 1 March. It cannot be edited afterward. Submit?" After the yes, it reviews the live form once more, submits once, and records the reference number.
 
 ## 10. Confirm completion
 
 A click is not proof. Look for a success message, a reference number, a new record, or a setting that persists after a safe reload.
 
-- **Errors can be cosmetic.** Some apps show "something went wrong" after the work finished. Before retrying anything (a send, payment, move, or deletion), check the destination, trash, or history to see whether an earlier attempt already went through.
+- **Never replay a write with an unknown outcome.** Some apps show "something went wrong" after the work finished. Before retrying anything (a send, payment, move, or deletion), check the receipt and the live state: the destination, trash, or history.
 - **Autosaved forms.** Wait for the saved indicator, then read the values back from a second view.
 - **Results can be partial or approximate.** Lists may stop at a display cap, search may match only some details (titles but not file names, for example), and top hits may be a variant. Confirm each item on its own page, say when a list was capped, and never treat a missing search hit as proof of absence.
 - **Use an independent channel** where possible: an API read, a public lookup, or the authoritative source.
@@ -172,15 +175,15 @@ When a run reveals a reusable lesson, record it in your local copy without waiti
 
 ## Final audit checklist
 
-- [ ] The least invasive suitable route was used.
+- [ ] The user's named tool was used, or else the least invasive suitable route, with each capability checked once.
 - [ ] Signed-in browser use was announced and kept to your own background tabs; focus, the active tab, and the clipboard were left alone.
 - [ ] Account, environment, and target were verified before any write.
 - [ ] Controls were inspected first and addressed by label, not position.
 - [ ] Every change was read back, including autosaved values from a second view.
-- [ ] The pre-submit gate passed, and irreversible or costly actions had a record and authorization.
+- [ ] The pre-submit gate passed, and consequential actions matched the user's approval; questions were limited to missing decisions or materially different consequences.
 - [ ] Steps that need a person were requested with exact instructions, in as few requests as possible.
 - [ ] No secret shown on a page ended up in a screenshot, log, or report.
-- [ ] Success was confirmed with evidence, retries were checked against earlier attempts, partial results were flagged, and uncertainty was reported.
+- [ ] Success was confirmed with evidence, no write with an unknown outcome was replayed, partial results were flagged, and uncertainty was reported.
 
 ## Optional extras
 
