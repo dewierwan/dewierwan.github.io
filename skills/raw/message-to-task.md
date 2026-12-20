@@ -13,7 +13,7 @@ Use this workflow when one or more message links, copied conversations, or inbou
 - Ask it to name the task shape (reply owed, artifact owed, decision needed, or follow-up) and rewrite the request as an outcome with a clear finish line.
 - Have it draft the actual deliverable (reply, document, decision brief, or chase message) instead of describing it. Unverified facts get `[VERIFY: ...]` and gaps only you can fill get `[FILL IN: ...]`.
 - Let it ask questions only if a wrong guess would cause real rework, and only after restating the full story so the choice is answerable.
-- Decide together whether you need a task record at all. A ready draft you can send right away needs none; deferred, multi-step, or deadline-bound work does. If you already have a task for the same ask, paste it in so the assistant rewrites it instead of creating a duplicate.
+- Once the draft exists, decide together whether you need a task record at all. A ready draft you can send right away needs none; deferred, multi-step, or deadline-bound work does. If you already have an open task for the same ask, paste it in so the assistant rewrites it instead of creating a duplicate.
 - Ask for context first and the deliverable last, so the draft can be copied without cleanup.
 
 This workflow is tool-independent. Use whatever messaging, document, task, calendar, and research capabilities you have, or none. Run the full flow separately for each message reference unless several references clearly concern one shared outcome.
@@ -44,7 +44,7 @@ State the task shape in working notes before researching, because the "do the wo
 
 1. **Reply owed:** Someone needs an answer, feedback, a decision, or a confirmation. Deliverable: a drafted reply.
 2. **Artifact owed:** The user owes a document, introduction, analysis, reference, briefing, or data extract. Deliverable: the artifact or a substantial draft.
-3. **Decision needed:** The conversation ends at a choice only the user can make. Deliverable: a concise decision brief and, where useful, a draft reply for the likely choice.
+3. **Decision needed:** The conversation ends at a choice only the user can make. Deliverable: a concise decision brief plus a conditional draft reply for the likely choice.
 4. **Follow-up or delegation:** The user needs to chase someone, schedule something, hand off work, or update a system. Deliverable: a drafted follow-up or a prepared internal action.
 
 A message may contain several requests. Keep them in one task with sub-parts when they share an owner, deadline, and context. Split them only when different owners, timelines, or completion criteria make separate tracking clearer.
@@ -76,7 +76,7 @@ Do as much as is reasonable without taking irreversible external action.
 
 - **Reply:** draft the full message in the user's voice.
 - **Artifact:** create the outline, analysis, reference text, or document draft.
-- **Decision:** prepare a few viable options, the key evidence for each, and a recommendation with reasons. Give a recommendation, not a survey.
+- **Decision:** prepare a few viable options, the key evidence for each, and a recommendation with reasons. Give a recommendation, not a survey. Add a conditional reply for the likely choice.
 - **Follow-up:** draft the chase or handoff message and prepare any authorized internal update.
 
 If the user has a style guide or approved examples, read them in full before drafting in their voice; they override any default here. Without one, start brief, because drafts usually run longer than people want. Common trims to consider:
@@ -116,32 +116,36 @@ Options without the story are unanswerable. Allow combined and custom answers, s
 
 ## 6. Decide whether a task record is worthwhile
 
-Skip the record when the remaining work is one short sitting with nothing to wait on, such as reviewing and sending a ready draft. A record for that would outlive the task. Provide the context and deliverable directly instead.
+Make this decision after preparing the work, not before. Only once the draft exists can you see how much human effort really remains.
+
+Skip the record when the remaining work is one short sitting with nothing to wait on, such as reviewing and sending a ready draft. A record for that would outlive the task. Provide the context and deliverable directly instead (step 8).
 
 Create a record when one or more of these apply:
 
 - Work is deferred or cannot be completed now.
 - A deadline, dependency, or wait needs tracking.
 - Several steps remain or work will span days.
-- The user explicitly asked for a record.
+- The user explicitly asked for a record and the work is still open. A request to track something that turns out to be finished does not justify a record; say so instead.
 
 When uncertain, prefer no record for a simple reply and a record for longer-lived work. The user decides what counts as a "short sitting"; agree on a threshold once and reuse it.
 
 ## 7. Create or update a complete task record
 
-First check for an existing record. Search the user's task system for a distinctive keyword, such as the requester's name or organization. Keep the lookup light: match the keyword against titles without regard to case, and return only the title, status, and due date of each match. A broad search that returns every field of every match, long notes included, can overflow on a common word and bury the one record you need. If a record already covers the same ask, update it instead of creating a duplicate:
+First check for an existing record. Search the user's task system for a distinctive keyword, such as the requester's name or organization, and also for the original message link, since an earlier run may have saved it as the source. Consider only open tasks. If an open record covers the same ask, read it in full, then update it instead of creating a duplicate:
 
 - Rewrite its notes from scratch rather than appending, because older notes go stale (for example, a line saying no one has replied when replies have since arrived).
-- Move the due date and raise the priority if new deadlines or reminders have come in since it was filed.
+- Revise the deadline and priority if the conversation has changed since it was filed, such as new cutoffs or reminders.
 
 Otherwise, create a new record in the user's chosen task system. Fill these fields where supported:
 
-- **Title:** specific and action-led, short enough to scan.
+- **Title:** specific and verb-first, short enough to scan.
+- **Source:** the original message or conversation link.
 - **Status:** the user's equivalent of not started.
-- **Due date:** only when supported by an explicit or clearly implied deadline.
+- **Deadline:** only a real cutoff, explicit or clearly implied by the conversation.
+- **Planned day:** only if the user has chosen a day to work on it. Do not invent one.
 - **Priority:** best judgment from impact and time pressure, using the user's own scale. Someone waiting on the user generally raises urgency.
-- **Estimate:** remaining human effort, not research already done. A pre-drafted reference to review and send is a short task, not a long one.
-- **Area or project:** the best-fit category from the user's current list. Category lists change over time, so re-check the live list rather than relying on a remembered one.
+- **Estimate:** remaining human effort only, not research already done. A pre-drafted reference to review and send is a short task, not a long one.
+- **Area or project:** the closest fit from the user's current list, or blank if none fits. Category lists change over time, so check the live list rather than relying on a remembered one.
 - **Notes:** a self-contained handoff:
 
 ```markdown
@@ -159,7 +163,7 @@ Otherwise, create a new record in the user's chosen task system. Fill these fiel
 
 Check how your task system renders formatted notes. Many systems flatten nested bullets, so keep notes to a single bullet level and fold sub-points into the parent line.
 
-Summarize rather than pasting an entire private conversation. After creating or updating the record, open or retrieve it to confirm the title, notes, links, deadline, and fields are correct.
+Summarize rather than pasting an entire private conversation. After creating or updating the record, open it using the link the task system returns and confirm the title, notes, links, deadline, and fields are correct, so the user can review it too.
 
 ## 8. Report back clearly
 
@@ -182,7 +186,7 @@ If no record was created, separate briefing from deliverable and keep the delive
 
 Nothing should appear after the draft reply.
 
-**Invented example.** Tomas Reyke, a volunteer coordinator at the fictional Lanternfield Reading Trust, asks in a thread how many people attended last spring's workshop and whether the user would co-host the next one. A topic search shows a colleague asked the same attendance question in another channel. The workflow classifies this as a reply owed, finds the headcount in the pre-event logistics email, drafts one answer and points the second asker to it, and marks the co-hosting question `[FILL IN: willing to co-host? dates that work]`. Because the user must decide on co-hosting and the next workshop has a date, a record is needed. A title-only search for "lanternfield" turns up an older task titled "Reply to Lanternfield about workshop" whose notes say no one has replied yet, so the workflow rewrites those notes, sets the due date to the planning call, and raises the priority. The metadata line reads: "Updated existing task: high priority, due before the planning call, a few minutes of review remaining."
+**Invented example.** Tomas Reyke, a volunteer coordinator at the fictional Lanternfield Reading Trust, asks in a thread how many people attended last spring's workshop and whether the user would co-host the next one. A topic search shows a colleague asked the same attendance question in another channel. The workflow classifies this as a reply owed, finds the headcount in the pre-event logistics email, drafts one answer and points the second asker to it, and marks the co-hosting question `[FILL IN: willing to co-host? dates that work]`. Because the user must decide on co-hosting and the next workshop has a date, a record is needed. Searching for "Lanternfield" and for the thread link turns up an open task titled "Reply to Lanternfield about workshop" whose notes say no one has replied yet, so the workflow reads it in full, rewrites those notes, sets the deadline to the planning call, and raises the priority. The metadata line reads: "Updated existing task: high priority, due before the planning call, a few minutes of review remaining."
 
 ## 9. Learn from what the user actually sends
 
@@ -200,7 +204,7 @@ After each run, review what helped and what caused avoidable work. Update the wo
 Decide where each lesson belongs:
 
 - **The main workflow:** rules that apply on most runs and change how the steps are carried out.
-- **A reference note:** stable facts the workflow looks up, such as approval routing, category lists, or tool quirks and their workarounds.
+- **A reference note:** stable facts the workflow looks up, such as the shared task-shape and tracking rules, approval routing, category lists, or tool quirks and their workarounds.
 - **A lessons log:** observations that may matter but are not yet proven general enough to become rules.
 
 Useful improvements include adding a source type that reliably answered a class of requests, recording a tool limitation and its workaround, adding a genuinely distinct task shape, cutting an instruction that wasted time, or encoding a user correction as a general rule.
@@ -214,11 +218,12 @@ Before finishing, check:
 - Did I read later replies and confirm the work is still live?
 - Did I identify the actual deliverable rather than merely log the message?
 - Did I research enough, but not excessively, and within the user's browsing rules?
-- Did I draft or prepare the useful work?
+- Did I draft or prepare the useful work, including a conditional reply for any decision?
 - Did I avoid sending, approving, or committing externally?
 - Are unsupported facts and links clearly marked rather than guessed?
-- If a record was needed, did I check for an existing one with a light, title-only lookup and update it instead of duplicating?
-- Does any record have fresh notes, full context, verified fields, formatting that renders correctly, and specific remaining steps?
+- Did I decide on a record only after preparing the work?
+- If a record was needed, did I search by name and by source link, and update an open match instead of duplicating?
+- Does any record have fresh notes, full context, a real deadline (or none), verified fields, formatting that renders correctly, and specific remaining steps?
 - Is the deliverable the final block of my report?
 
 ## Optional extras
@@ -228,8 +233,9 @@ These help when your assistant has connected tools.
 - **Parsing message links.** Many messaging tools encode the conversation ID and a message timestamp in the link, plus a separate parent identifier when the message is a thread reply. Use the parent identifier to fetch the whole thread. If an exact-timestamp lookup returns nothing, query a small window around it.
 - **Recovering identities.** If sender names come back blank, recover them from mentions in the text or by looking up the user ID.
 - **Building an evidence base.** For references or feedback, searching for messages a person authored can surface concrete examples of their actual work.
-- **Finding duplicates.** If your task system supports filtered queries, prefer a list query with a case-insensitive filter on the title field (lowercase both the keyword and the title) and request only the title, status, and due date fields. Avoid general search operations that return every field of every match, notes included, since they can overflow on a common word. Use the update operation on a match rather than deleting and recreating, so links and history are preserved.
+- **Finding duplicates.** If your task system has a command or reference note describing its operations, read it first. Run a list query on a distinctive name and on the source link, keep only open tasks, fetch the full record of any match, and use the update operation rather than deleting and recreating, so links and history are preserved.
+- **Confirming the record.** Use the record link returned by the create or update operation, and open it in the background if your environment allows, rather than building the link by hand.
 - **Staging drafts.** If authorized, stage the reply as an unsent draft in the right thread so finishing is one click, and keep the same text in the task notes. Check how the tool renders lists; some need a blank line before a list or the items show as plain text.
 - **Scheduled review.** If the environment supports delayed reminders, schedule the step 9 check after a delay you choose, adjusted for working hours and urgency. The reminder should name each staged draft, its conversation location, and where the draft text is stored, and allow a couple of follow-up checks at growing intervals before stopping.
-- **Shared lesson rules.** If you maintain several workflows, keep one short shared note on where lessons go and have each workflow read it before self-editing.
+- **Shared method and lesson rules.** If you maintain several workflows, keep shared rules (task shapes, the tracking test, where lessons go) in one short reference note and have each workflow read it, with workflow-specific rules taking precedence.
 - **Versioning.** If the workflow lives in a file under version control, commit each improvement with a short, dated message so changes are easy to review or revert.

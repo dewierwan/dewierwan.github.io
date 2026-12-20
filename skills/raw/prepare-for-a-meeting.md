@@ -27,6 +27,8 @@ The order is fixed:
 
 Skipping the questions is the most common and most costly failure. Research cannot tell you what the user wants, what they can offer, what tone they want, or what to avoid, and the agenda often changes after one round of questions. Asking costs one turn; skipping can produce a wrong agenda. Apart from the single exception named in Step 7, always ask, even if you are generally told to avoid clarifying questions. Time pressure is not a reason to skip: the user decides whether to go in without a page.
 
+If the user keeps standing guidance for meeting prep or briefings, such as a style guide, checklist, or shared briefing method, load its current version before research. It refines how you write and research, but the required order, privacy rules, page destination, and question sequence in this workflow still apply.
+
 Because this workflow reads private communications and records about other people, use them only for a legitimate purpose tied to this meeting and with clear authorization from the user and their organization. Use only the minimum relevant sources and information, summarize rather than copy, and omit unrelated or sensitive personal details. Keep the brief in the user's private session and the page within its intended audience.
 
 Keep compensation, offer, funding, budget, and similar figures off any page a wider group can read. Refer to them without numbers, such as compensation discussion or above the typical amount.
@@ -88,13 +90,16 @@ Some meetings need their own process, such as hiring reference calls, formal int
 
 ## Step 6: Post a situation brief
 
-After research, post a brief the user can read in about a minute to reload the situation. Do not propose a goal or agenda yet; proposing first anchors the user before they say what they want. Pick the shape that fits and write it:
+After research, post a brief the user can read in about a minute to reload the situation. It is a real deliverable, not a context dump. Do not propose a goal or agenda yet; proposing first anchors the user before they say what they want.
+
+Choose the format yourself and write it. Do not ask the user to pick a format; only offer a choice if you are genuinely torn and the meeting is high stakes. Common shapes:
 
 - **Narrative (default).** Short headed sections: who they are, where things stand, why now, and the live tensions.
 - **Decision-shaped.** For negotiations, closes, or recruiting with a competing option: the ask, their alternatives and deadlines, your position, risks, and open unknowns.
-- **Stacked.** A short narrative, then a decision section.
+- **Stacked.** A short narrative, then a decision section, when the meeting is a close but the user also needs the who and why.
+- **Other.** For data-heavy meetings, a compact facts table plus a few bullets on dynamics can work better. Judge per meeting.
 
-Run the reference check (Step 9) first. Finish all research, then post the brief as its own complete message and stop there; the questions come in the next message. Never replace the brief with a one-line recap.
+Use headings and blank lines to separate sections rather than heavy dividers. Run the reference check (Step 9) first. Finish all research, then post the brief as its own complete message and stop there; the questions come in the next message. Never replace the brief with a one-line recap.
 
 Invented example:
 

@@ -93,10 +93,11 @@ These apply whatever tools the user has. Apply them fully on deep searches and l
 1. **Search direct and indirect.** Look for direct contact with the subject, and in deeper passes, for places where others discuss the subject.
 2. **Prefer precise search.** If a default search returns noisy or loosely related results, switch to exact or keyword search.
 3. **Read the whole item.** Documents and records can hide content in tabs, sections, attachments, or threads that a simple read skips. Open what matters in full and note where each finding came from.
-4. **Trust authoritative records.** Go first to the records the user's organization treats as the source of truth for that kind of subject, in their current home if they have moved. Treat temporary, sandbox, or low-quality data as weak until confirmed.
-5. **Check freshness and attribution.** Web profiles, news, and stored notes reflect what was true when written; cross-check against dated, current sources. Speaker labels and authorship can be imprecise, so do not attribute a statement without reasonable confidence.
-6. **Use conditional sources only when they fit.** Recruiting records for hiring, analytics for usage questions, code history for engineering subjects, and the user's personal task and planning records only for their own work when they choose to include it. In personal systems, request only the fields you need, such as tasks, priorities, and plans, and leave private journal entries and health data out even when they sit alongside.
-7. **Cite with real links.** Link to threads, pages, messages, and documents, not raw internal IDs. Use only URLs you have verified or the user supplied; otherwise leave the link out and flag it.
+4. **Resolve pending references.** When a result points to something you have not opened, such as a linked document, an attachment, or a meeting or decision someone mentions, follow it if it matters to the request. If you cannot reach it, list it as a gap rather than dropping it.
+5. **Trust authoritative records.** Go first to the records the user's organization treats as the source of truth for that kind of subject, in their current home if they have moved. Treat temporary, sandbox, or low-quality data as weak until confirmed.
+6. **Check freshness and attribution.** Web profiles, news, and stored notes reflect what was true when written; cross-check against dated, current sources. Speaker labels and authorship can be imprecise, so do not attribute a statement without reasonable confidence.
+7. **Use conditional sources only when they fit.** Recruiting records for hiring, analytics for usage questions, code history for engineering subjects, and the user's personal task and planning records only for their own work when they choose to include it. A dated history of task changes is useful for showing when work actually happened. In personal systems, request only the fields you need, such as tasks, priorities, and plans, and leave private journal entries and health data out even when they sit alongside.
+8. **Cite with real links.** Link to threads, pages, messages, and documents, not raw internal IDs. Use only URLs you have verified or the user supplied; otherwise leave the link out and flag it.
 
 ### Gaps and unavailable sources
 
@@ -130,7 +131,7 @@ Note where records and people's accounts disagree.
 
 ## Open questions / gaps
 What no source answered, and which source would likely hold it.
-Any relevant source that was unavailable or empty.
+Any relevant source that was unavailable or empty, and any reference you could not resolve.
 ```
 
 Match length to depth and keep prose blocks short. This is a document to scan and act on, not an essay.
@@ -147,7 +148,7 @@ Make the brief (or summary plus link) the final part of the reply, with no closi
 
 A program lead at the fictional Brightwater Learning Collective says: "Background on the Harbor Lane Community Fund before my call tomorrow."
 
-The assistant classifies the subject as an organization with an existing relationship and picks Standard: "Standard look across email, team chat, notes, meeting records, and the web. Say the word if you want the full sweep." Email shows a thank-you message from yesterday, so it also opens that meeting's notes even though the user did not mention them. The brief opens like this:
+The assistant classifies the subject as an organization with an existing relationship and picks Standard: "Standard look across email, team chat, notes, meeting records, and the web. Say the word if you want the full sweep." Email shows a thank-you message from yesterday, so it also opens that meeting's notes even though the user did not mention them. The notes mention a shared budget folder, so it tries to open that too. The brief opens like this:
 
 ```markdown
 ## Harbor Lane Community Fund: context brief
@@ -160,7 +161,7 @@ The assistant classifies the subject as an organization with an existing relatio
 
 ## Open questions / gaps
 - Current decision timeline: not in any source; likely in the program officer's next email
-- Shared budget folder was unavailable during the search
+- Shared budget folder mentioned on the call was unavailable during the search
 ```
 
 ## 8. Readiness checklist
@@ -169,6 +170,7 @@ The assistant classifies the subject as an organization with an existing relatio
 |---|---|
 | Effort | Tier matches the stakes and is stated in one line |
 | Coverage | Named sources searched; obviously decision-relevant sources, especially recent meeting records, added; for standard or deep work on a project, topic, or decision, raw records searched before commentary about them |
+| References | Important linked or mentioned items opened, or listed as gaps |
 | Evidence | Every sourced claim has a verified link, placed inline on the words naming the source; no bare URLs, no separate sources list, no invented URLs |
 | Conflicts | Contradictions resolved or clearly flagged; claims resting only on someone's account are marked as such |
 | Gaps | Unavailable or empty relevant sources reported; skipped sources not implied as checked |
@@ -182,6 +184,7 @@ The assistant classifies the subject as an organization with an existing relatio
 | A one-source answer to a high-stakes request | Classify the subject and cover its source cluster |
 | Building the picture from chatter about the records | Start from the raw records; flag claims that rest only on someone's account |
 | Missing what was said in a recent meeting | Read the meeting record when one appears |
+| Ignoring a document or decision a result points to | Follow the reference or list it as a gap |
 | Trusting stale profiles, notes, or memory | Cross-check against dated, current sources |
 | Reading only part of a document or record | Open hidden sections, tabs, and threads |
 | Covering a gap with a nearby source | Report the gap explicitly |
@@ -192,7 +195,7 @@ The assistant classifies the subject as an organization with an existing relatio
 
 ### Structured databases
 
-If the user keeps a map of their databases (which tables are canonical, what fields mean, known quirks), read it before crawling so you go straight to the right place. Route by subject: each kind of record, such as applications, payments, or contacts, usually has one canonical home, and a consolidated table beats older scattered copies. Personal and organizational data may live in separate stores with separate access, so use the one that fits the question. If the map is out of date, suggest updating it. When a field seems to show when something happened, confirm it is a real value and not an automatic default; a record's creation date is often more reliable.
+If the user keeps a map of their databases (which tables are canonical, what fields mean, known quirks), read it before crawling so you go straight to the right place. Route by subject: each kind of record, such as applications, payments, or contacts, usually has one canonical home, and a consolidated table beats older scattered copies. Personal and organizational data may live in separate stores with separate access, so use the one that fits the question. If the map is out of date, suggest updating it. When a field seems to show when something happened, confirm it is a real value and not an automatic default; a record's creation date or change history is often more reliable.
 
 ### Repairing an unavailable connection
 

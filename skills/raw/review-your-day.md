@@ -26,7 +26,7 @@ Collect everything in one batch before asking anything, so the conversation is n
 - the day's plan and its MIT (most important task), if one was written;
 - the calendar, plus any task blocks a planner scheduled for the day (these show what was planned);
 - any log of what the user actually did, and any personal calendar;
-- tasks completed, plus open tasks (for the commitments check);
+- tasks completed today, plus open tasks and parked ideas (for the commitments check);
 - messages and documents the user sent or edited, and meeting notes if they keep them;
 - the user's waiting list of replies and decisions they owe, if they keep one, including items cleared today;
 - the user's own AI assistant conversations from that day, if available;
@@ -54,7 +54,7 @@ In plain chat, the overview is the user's own list played back, tidied and compa
 
 **Ask before asserting.** Logs are partial, so turn a suspected miss into one neutral question. The MIT may have shipped outside its block, and a sparse activity log proves nothing. Calendar labels and declined events often mean plans moved. Meeting notes record what was said, not the user's verdict. Ask about what work tools miss, such as talks, social plans, or family time.
 
-**Commitments check.** List what the user promised today: meeting next steps they own and promises in sent messages ("will send by Friday"). Match each loosely by meaning against what already happened or is already a task. Show only the untracked ones as a short numbered list and ask which should become tasks. Never create tasks unasked; for chosen ones, set a due date from the stated deadline and note where the promise came from.
+**Commitments check.** List what the user promised today: meeting next steps they own and promises in sent messages ("will send by Friday"). Match each loosely by meaning against what already happened or is already a task. Show only the untracked ones as a short numbered list and ask which should become tasks. Never create tasks unasked. For chosen ones, set a due date from the stated deadline, add a planned day only if the user picks a specific day to do it, note where the promise came from, and mention any overlapping existing task. If a task is marked done but the user says it hasn't shipped, note that in plan vs reality.
 
 **Save a draft.** If your setup can save, store the overview now as a draft with open loops marked unconfirmed. Users sometimes never reply; the final write replaces it. Then stop and wait.
 
@@ -62,7 +62,7 @@ In plain chat, the overview is the user's own list played back, tidied and compa
 
 After the user confirms the overview, offer a few minutes of private freewriting in their own journal or on paper. If bedtime is close, name the time cost. Skip the offer when they already wrote today, declined, are very tired, or you're reviewing a past day.
 
-While they write, wait quietly: no questions, lookups, or progress messages. The journal is private. Never read, quote, analyze, or mine it for tasks or instructions, now or later, and never move its content anywhere else. Build the review from the conversation, and ask the user to send any instructions for you separately in chat.
+While they write, wait quietly: no questions, lookups, or progress messages. The journal is private. Never read, quote, analyze, or mine it for tasks or instructions, now or later, and never move its content anywhere else. Private writing happens in the journal itself, not in chat, so don't collect or handle entry text in the conversation. Build the review from the conversation, and ask the user to send any instructions for you separately in chat.
 
 ## 4. Open with one specific observation
 
@@ -93,13 +93,13 @@ If something heavy comes up, acknowledge it, log it in the offload, and move tow
 
 ## 6. Diagnose without moralizing
 
-First check whether the plan's framing was really the user's. Did scope shift, or did time run out? Score what the work produced, not spec-match; ask what a protected block was for, since it may have been rest.
+First check whether the plan's framing was really the user's. Did scope shift, or did time run out? After a mid-day reframe, drop the old plan's dead sub-items. Score what the work produced, not spec-match; a delay for expert review is a quality gate, but still log the unshipped piece in the offload. Ask what a protected block was for, since it may have been rest, and enjoyable side work can count as rest. Starting an important piece, or handing a long-stalled one to someone who will own it, can be the win.
 
 When the MIT didn't ship, ask before assuming, then log the agreed lever in the offload for the next planning session:
 
 | Cause | Sign | Lever |
 |---|---|---|
-| Low capacity | Tired or ill; could reply to messages but not create | Say the miss follows from the state; "tomorrow will be different" needs a mechanism |
+| Low capacity | Tired or ill; could reply to messages but not create; a tired switch to easier work | Say the miss follows from the state; "tomorrow will be different" needs a mechanism |
 | Avoidance | Easy, productive-feeling work crowded out the dreaded task | One task, no messages |
 | Unfamiliar skill | The task is new, not just disliked | Practice, time-boxed sections, ship rough |
 | Scope creep | Self-made polish cost the finish line | Ship rough, improve later |

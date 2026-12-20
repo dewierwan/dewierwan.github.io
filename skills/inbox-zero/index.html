@@ -30,7 +30,7 @@
 <li>Map the user&#39;s words to configured sources (&quot;email&quot;, &quot;team chat&quot;, &quot;comments&quot;, &quot;chats&quot; or a named network, &quot;all&quot;). If scope is unclear, default to all configured sources except request-only ones and say so in one line rather than asking. Naming a personal account counts as the request to read it, read-only.</li>
 <li>Read each source&#39;s access rules before reading it. The task list is where items go, not an inbox; if the user wants to prioritize tasks, route to a planning workflow.</li>
 </ol>
-<p>Then read only the fields you need from the user&#39;s planning system, never private fields such as journals: longer-term goals with deadlines, weekly goals covering today (if several match, use the one with content), today&#39;s intention, plan, and MIT, and open tasks so you can spot items already tasked. If a level is missing, check the query first, then say so in one line and continue; never invent goals. Summarize the goals in a few lines for yourself and judge every item against them.</p>
+<p>Then read only the fields you need from the user&#39;s planning system, never private fields such as journals: longer-term goals with deadlines, weekly goals covering today (if several match, use the one with content), and today&#39;s intention, plan, and MIT. Also read open tasks (to do and in progress) through the task system&#39;s own list function, filtering locally to names and planned days, so you can spot items already tasked. If a level is missing, check the query first, then say so in one line and continue; never invent goals. Summarize the goals in a few lines for yourself and judge every item against them.</p>
 <p><strong>MIT check.</strong> If today&#39;s MIT is not inbox work and the user is inside or near its planned block, ask once, before reading any inbox: &quot;Is this the most important thing right now, or does it just feel productive?&quot; Trust the answer.</p>
 <h3>4. Read the inboxes</h3>
 <p>Read every source in parallel. For each item collect: source, sender, subject or chat, date and sender of the last message, a one-line gist, and a link.</p>
@@ -46,6 +46,7 @@
 <p><strong>Unsent drafts.</strong> For every source in scope, list unsent drafts, including composer text and drafts made earlier in this run. Each is an item, whatever its age. Templates, scheduled messages not yet due, and drafts whose thread no longer exists are not open loops: mention each once and leave it out of counts. If the user cannot find a listed draft, close it and do not ask again.</p>
 <p><strong>Failures.</strong> If a source fails, name it, the error, and the missing data. Try the safe repairs in its access rules, continue with the others, and never quietly drop a source or swap in a weaker one. Put failures at the top of the output.</p>
 <h3>5. Sort and rank</h3>
+<p>If you keep a shared triage method used by several workflows (ranking rules, response-time targets, how fast each channel goes stale), load it here. This workflow&#39;s source rules, review order, and permissions take precedence over it, and unattended runs follow their own instructions. Without one, use the buckets and ranking below.</p>
 <p>Put every item in exactly one bucket:</p>
 <ol>
 <li><strong>Do now:</strong> important, urgent, finishable within the cap. Aim for three to five; extras are probably tasks.</li>
@@ -58,7 +59,7 @@
 <p>Rank do now, and order every other bucket, by:</p>
 <ol>
 <li><strong>Hard deadline or time-bound decision:</strong> due today or tomorrow, an expiring offer, a meeting that needs a reply first.</li>
-<li><strong>Someone blocked on the user,</strong> applying any response-time standard they set.</li>
+<li><strong>Someone blocked on the user,</strong> applying any response-time target they set.</li>
 <li><strong>Ladders to a goal:</strong> MIT, then weekly, then longer-term. Name the goal.</li>
 <li><strong>Relationship cost of delay.</strong> Age supports this, and channels differ: an unanswered email or direct chat a few days old usually matters more than an old saved item.</li>
 </ol>
@@ -91,13 +92,13 @@
 <h4>Drafts, only when asked</h4>
 <p>Check the request against the thread first: if a requested point repeats or contradicts what the other person said, or misreads the ask, say so in one line and draft the version that makes sense. By default, give one draft per response as copy-ready text at the end, with the item&#39;s link directly above it. Never send. The item stays open until the reply is sent. Keep detailed per-source drafting rules in a separate reference, read only when needed.</p>
 <h4>Creating a task</h4>
-<p>Create one record with a clear action name, open status, due date, importance, urgency, time estimate, and project or area. Estimate only the user&#39;s own part of the work. Leave the project or area blank when none clearly fits rather than guessing. Notes:</p>
+<p>Only when the user asks to task a specific item, create one record through the task system&#39;s own create function, once for that item. Follow the user&#39;s usual task-creation rules for priority and dates: a clear action name, open status, due date, importance, urgency, time estimate, and project or area. Estimate only the user&#39;s own part of the work. Leave the project or area blank when none clearly fits rather than guessing; an automatic tagger, if the user has one, can fill it later. Notes:</p>
 <pre><code>**What:** the ask and who is waiting.
 **Source:** &lt;link, or &quot;&lt;network&gt;: &lt;contact&gt;, &lt;date&gt;&quot;&gt;
 **Context:**
 - Key fact or constraint, with link.
 **Next step:** the first concrete action.</code></pre>
-<p>Do not pre-draft replies in the task unless asked. If an existing task is superseded rather than completed, propose an archived or cancelled status, not done. Then tell the user the item can leave its inbox.</p>
+<p>Do not pre-draft replies in the task unless asked. If an existing task is superseded rather than completed, propose an archived or cancelled status, not done. Then tell the user the item can leave its inbox, and give the record link the task system returned rather than building one by hand.</p>
 <h3>8. Close and improve</h3>
 <p>Re-run the drafts check before calling any source zero. Then give a per-source status:</p>
 <div class="table-wrap" tabindex="0" aria-label="Scrollable table"><table><thead><tr><th>Source</th><th>Cleared</th><th>Tasked</th><th>Delegated</th><th>Still open</th><th>Drafts unsent (kept)</th></tr></thead><tbody><tr><td>[source]</td><td>[n]</td><td>[n]</td><td>[n]</td><td>[n]</td><td>[n (n kept)]</td></tr></tbody></table></div>
@@ -110,7 +111,7 @@
 <li>Every remaining draft is kept on purpose, explained as not a real loop, or reported as open.</li>
 <li>Nothing actionable lives only in an inbox.</li>
 </ul>
-<p>Then audit the run for friction: a pointless question, a misfiled item, a misbehaving source, context you had to hunt for. With permission, fix the cause in general terms, never storing message content or credentials. Put a lesson in the core workflow only if it changes every run; put source-specific behavior in that source&#39;s reference; log one-off observations separately and promote them once they recur. This keeps the workflow from bloating into a list of special cases.</p>
+<p>Then audit the run for friction: a pointless question, a misfiled item, a misbehaving source, context you had to hunt for. With permission, fix the cause in general terms, never storing message content or credentials. Put a lesson in the core workflow only if it changes every run; put source-specific behavior in that source&#39;s reference and shared ranking or timing rules in the shared triage method; log one-off observations separately and promote them once they recur. This keeps the workflow from bloating into a list of special cases.</p>
 <h3>Common failure modes</h3>
 <ul>
 <li>Dumping every bucket at once, or moving on before the user acted.</li>
@@ -129,7 +130,7 @@
 <li>In a full run, load the sweep&#39;s open items first, requesting only the fields you need and leaving out large ones such as prepared drafts, which can overflow what you can read at once. Fetch a prepared draft only for items you are about to show, and check it against today&#39;s date and the thread&#39;s newest messages; items more than about a day old are often out of date. Do not re-triage those threads; reading the inboxes then only finds what the sweep missed.</li>
 <li>If you are the sweep itself, follow a short unattended reference: no questions or MIT check, no writes beyond the sweep&#39;s own list, and failures recorded where the user will see them first.</li>
 </ul>
-<p><strong>Robust goal queries.</strong> In a database-backed planning system, use stable field identifiers rather than display names, and documented date functions rather than raw string comparisons, which can silently match nothing.</p>
+<p><strong>Robust goal queries.</strong> In a database-backed planning system, use stable field identifiers rather than display names, and documented date functions rather than raw string comparisons, which can silently match nothing. Where the task system offers its own list and create commands, prefer them over raw database calls.</p>
 <p><strong>Tick lists.</strong> When the user must clear several saved items themselves, mirror their app&#39;s screen order, then re-read the list afterwards to confirm:</p>
 <div class="table-wrap" tabindex="0" aria-label="Scrollable table"><table><thead><tr><th>#</th><th>Opening words as previewed</th><th>Date</th><th>Decision</th></tr></thead><tbody><tr><td>[position]</td><td>[first words]</td><td>[date]</td><td>[✓ Clear, or Keep, with a short reason]</td></tr></tbody></table></div>
 <p><strong>Delegated clearing.</strong> Where the user delegates clearing a notification inbox, clear only items they say are handled or confirmed as no action, never items decided but not yet acted on, and never touch the underlying comment or record. Retry a transient error once, verify, and report in one line (&quot;Cleared 4, all verified, 29 left&quot;). A local &quot;processed&quot; list for chats works the same way and can hold filtered items so they do not return.</p>

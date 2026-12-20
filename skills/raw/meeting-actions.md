@@ -13,7 +13,7 @@ Turn authorized meeting records into reliable post-meeting follow-up tasks. Use 
 - Ask: "List only the concrete, unfinished things I agreed to do after this meeting. Quote the transcript line for each. Ignore anything done live, owned by someone else, or just discussed."
 - Treat the transcript as stronger evidence than your notes, and your notes as stronger than an automated summary. Summaries often assign other people's to-dos to you.
 - Have the assistant shape each meeting into 0 tasks, 1 combined follow-up, or separate tasks only when recipients or timing differ a lot.
-- For each task, ask for a verb-led title, a due date with a reason, a time estimate, short notes that will make sense weeks later, and a ready-to-send draft if the action is a message.
+- For each task, ask for a verb-led title, a planned workday with a reason, a deadline only if there is a real cutoff, a time estimate, short notes that will make sense weeks later, and a ready-to-send draft if the action is a message.
 - Ask it to save every unclear item for one batched list of questions at the end, each with two options.
 
 ## 1. Set the operating rules
@@ -80,6 +80,8 @@ If no transcript exists, lower confidence. Use notes or related messages only wh
 
 ## 4. Triage each meeting
 
+If the user keeps a shared checklist of triage checks used across several workflows, consult its current version first, with the user as the owner, then apply the workflow-specific defaults and save rules here. In a read-only dry run, read that checklist directly rather than running anything that could write or change records.
+
 Classify the meeting loosely. The type sets an expectation; evidence overrides it.
 
 | Meeting type | Usual outcome | Guidance |
@@ -94,11 +96,11 @@ For every meeting, identify:
 
 - Relationship context: why the meeting happened, how many times you have met, who made the introduction.
 - Candidate actions owned by the user.
-- Work completed during the meeting.
-- Work belonging to another named owner, checked against the current responsibility boundaries.
+- Work completed during the meeting. It never becomes a task, but keep it in the relationship context so later follow-ups know it was already delivered.
+- Work belonging to another named owner, checked against the current responsibility boundaries. Skip it. Assign it to that owner only where an established workflow already does so; never invent tasks for other people.
 - Explicit future commitments and their timing.
 - Enough neutral context for a task to stand alone weeks later.
-- Source and related links the task audience may access.
+- Source and related links the task audience may access, keeping only links you have verified point to the right record, profile, document, or message thread.
 
 Create no task when work was completed live, another person owns it under current boundaries, the meeting was purely informational and its synthesis is recorded, an active task covers it, or the statement was not a commitment. Users often pre-create tasks during a meeting, so expect some coverage already.
 
@@ -121,7 +123,7 @@ Split tasks when:
 - An unfinished, concrete outcome.
 - Transcript or reliable-note evidence of ownership.
 - A sensible scope and finish line.
-- A due-date rationale.
+- A planned-workday rationale.
 - Enough context to stand alone.
 
 ## 6. Write the task
@@ -130,18 +132,19 @@ Use the user's chosen task system and field names. At minimum, capture:
 
 - **Title:** short, verb-led, specific. A parenthetical hook helps later recall, such as "Follow up with partner lead (pilot scope)."
 - **Status:** the standard open status.
-- **Due date:** based on an explicit commitment whenever possible.
+- **Planned workday:** the day the user intends to do the work, based on an explicit commitment whenever possible.
+- **Deadline:** a separate field, set only when there is a real cutoff, such as a date the other party named or a hard external event. Leave it empty otherwise so planned days do not masquerade as deadlines.
 - **Priority:** use the user's scale. Default to important and time-sensitive; reserve the top level for a waiting recipient with a near deadline or a material risk.
 - **Time estimate:** realistic minutes. As an adjustable guide: a few minutes for trivial sends, under an hour for a typical follow-up, longer for a decision plus several messages.
 - **Notes:** context, action checklist, drafts, links.
 
-### Due-date rules
+### Planned-workday rules
 
 - Immediate promised follow-up: next working day unless another date was agreed.
 - Scheduled reconnect: the agreed date, or a reminder shortly before it.
 - Weekly or sprint commitment: the next relevant review or planning session.
 - Flexible work: roughly a week out, adjusted to workload.
-- Older meetings processed late: move an immediate follow-up to the next workable date instead of a date already passed, unless the original deadline still applies.
+- Older meetings processed late: move an immediate follow-up to the next workable day instead of a day already passed, unless the original deadline still applies.
 
 Do not raise priority just because capture happened late. Raise it only for an external deadline, material risk, or an expected reply.
 
@@ -180,11 +183,12 @@ If the task is to send a message, write a ready-to-send draft rather than "email
 The user, from Northwind Collective, had a second call with Priya Nandakumar of Larkspur Labs about a pilot. The transcript shows the user saying, "I'll send the pilot outline and a couple of times to talk." The summary also lists "User to draft the budget," but the transcript shows Priya volunteering for that, so it is excluded.
 
 ```
-Title:      Follow up with Priya Nandakumar (Larkspur pilot outline)
-Due date:   14 Mar (next working day)
-Status:     Open
-Priority:   Important / Time-sensitive
-Estimate:   20 minutes
+Title:        Follow up with Priya Nandakumar (Larkspur pilot outline)
+Planned day:  14 Mar (next working day)
+Deadline:     none
+Status:       Open
+Priority:     Important / Time-sensitive
+Estimate:     20 minutes
 
 Second call with Priya (Larkspur Labs) on 13 Mar about a three-month pilot.
 The user promised the pilot outline and meeting times. Priya owns the budget
@@ -209,17 +213,17 @@ Best,
 - Pilot outline: <link>
 ```
 
-Why this shape: one task because there is one recipient and one horizon; next-day due date; default priority since no deadline is pending; short estimate for one message; absolute dates; the misattributed item is left out.
+Why this shape: one task because there is one recipient and one horizon; next-day planned workday; no deadline because no cutoff was named; default priority since no reply is overdue; short estimate for one message; absolute dates; the misattributed item is left out.
 
 ## 7. Deduplicate before creation
 
-Run one batched search of active tasks before creating anything. Search by meeting link or identifier, recipient name, distinctive topic terms, and proposed title.
+If the task system has its own usage notes or conventions, read them first. Then run one batched search of active tasks before creating anything. Search by meeting link or identifier, recipient name, distinctive topic terms, and proposed title. Open and inspect each likely match individually before deciding.
 
-A duplicate covers the same outcome, not just similar wording. Skip the new task, or update the existing one if the meeting adds a meaningful action, deadline, or context. Record each duplicate decision for the report.
+A duplicate covers the same outcome, not just similar wording. Skip the new task, or update the existing one if the meeting adds a meaningful action, deadline, or context. Record each duplicate decision, with the reason, for the report.
 
 ## 8. Create confident tasks
 
-Create high-confidence tasks in a batch when possible. Print one line per task with its due date. If the system can open created records directly, open them there rather than filling the update with links.
+Create each high-confidence task as its own record, with the planned workday in the planned-day field and a deadline only for a real cutoff. Treat a task as created only once the system confirms it and returns a record link. Report one line per confirmed task with its planned workday. If the system can open records directly, open them using the returned links in the background rather than pasting links into the update.
 
 For every skipped meeting, give a one-sentence reason that names the actual cause:
 
@@ -254,16 +258,18 @@ Before finishing, verify that:
 - Every meeting source for the scope, including private or restricted spaces, was checked and merged without duplicates.
 - Every created task has a genuine owner and unfinished outcome.
 - Transcript evidence supports ownership where summaries were unclear.
-- Completed work was excluded.
+- Completed work was excluded as a task but kept in relationship context.
 - Ownership decisions match the current responsibility boundaries: tasks in a handed-off area exist only where the user was named or personally committed, and partial handoffs skip only the named pieces.
+- Tasks for other people were created only through an established workflow.
 - Active duplicates were not recreated.
 - Titles are action-oriented and notes stand alone.
-- Dates, priority, and estimates are plausible.
-- Each task links to its source record where appropriate.
+- Planned workdays, priority, and estimates are plausible, and deadlines appear only for real cutoffs.
+- Each task links to its source record where appropriate, and every link was verified.
+- Every reported task was confirmed by the task system.
 - Drafts are ready to send and match the user's preferences.
 - Every uncertain item was asked, recorded for later review, or explicitly deferred.
 
-Report tersely: meetings reviewed, tasks created or updated with due dates, skipped items with reasons, open questions, and any guidance changes. Keep it plain, with no decoration such as emojis.
+Report tersely: meetings reviewed, tasks created or updated with planned workdays, skipped items with reasons, open questions, and any guidance changes. Keep it short and plain, with no decoration such as emojis.
 
 ## Optional extras
 
@@ -271,7 +277,7 @@ Report tersely: meetings reviewed, tasks created or updated with due dates, skip
 
 **Pattern guide.** Keep a user-maintained guide of recurring patterns organized by meeting type: common misattributions, reliable signs of live completion, type exceptions. After each run:
 
-- Before recording anything, check whether you keep a general policy for where lessons belong, such as the workflow itself, a reference guide like this pattern guide, or a separate lessons log for this workflow. Follow that policy so lessons land in one predictable place instead of scattering.
+- Before recording anything, check whether you keep a general policy for where lessons belong, such as the workflow itself, a reference guide like this pattern guide, a shared checklist used across workflows, or a separate lessons log for this workflow. Follow that policy so lessons land in one predictable place instead of scattering.
 - Append a short, generalized note when a pattern will affect future triage. Do not rewrite old entries.
 - Change the workflow itself only for cross-cutting principles, new defaults, or a new step, and ask before structural changes such as adding a step or changing the evidence order.
 - Record a new responsibility boundary in the user's responsibility reference if it applies beyond one meeting, with the date it took effect. When a boundary changes or reverses, replace the outdated version and remove any examples or skip reasons that relied on it, so old handoffs neither suppress tasks that are now the user's nor create tasks that now belong to someone else.

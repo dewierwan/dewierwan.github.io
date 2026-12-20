@@ -1086,10 +1086,11 @@ These apply whatever tools the user has. Apply them fully on deep searches and l
 1. **Search direct and indirect.** Look for direct contact with the subject, and in deeper passes, for places where others discuss the subject.
 2. **Prefer precise search.** If a default search returns noisy or loosely related results, switch to exact or keyword search.
 3. **Read the whole item.** Documents and records can hide content in tabs, sections, attachments, or threads that a simple read skips. Open what matters in full and note where each finding came from.
-4. **Trust authoritative records.** Go first to the records the user's organization treats as the source of truth for that kind of subject, in their current home if they have moved. Treat temporary, sandbox, or low-quality data as weak until confirmed.
-5. **Check freshness and attribution.** Web profiles, news, and stored notes reflect what was true when written; cross-check against dated, current sources. Speaker labels and authorship can be imprecise, so do not attribute a statement without reasonable confidence.
-6. **Use conditional sources only when they fit.** Recruiting records for hiring, analytics for usage questions, code history for engineering subjects, and the user's personal task and planning records only for their own work when they choose to include it. In personal systems, request only the fields you need, such as tasks, priorities, and plans, and leave private journal entries and health data out even when they sit alongside.
-7. **Cite with real links.** Link to threads, pages, messages, and documents, not raw internal IDs. Use only URLs you have verified or the user supplied; otherwise leave the link out and flag it.
+4. **Resolve pending references.** When a result points to something you have not opened, such as a linked document, an attachment, or a meeting or decision someone mentions, follow it if it matters to the request. If you cannot reach it, list it as a gap rather than dropping it.
+5. **Trust authoritative records.** Go first to the records the user's organization treats as the source of truth for that kind of subject, in their current home if they have moved. Treat temporary, sandbox, or low-quality data as weak until confirmed.
+6. **Check freshness and attribution.** Web profiles, news, and stored notes reflect what was true when written; cross-check against dated, current sources. Speaker labels and authorship can be imprecise, so do not attribute a statement without reasonable confidence.
+7. **Use conditional sources only when they fit.** Recruiting records for hiring, analytics for usage questions, code history for engineering subjects, and the user's personal task and planning records only for their own work when they choose to include it. A dated history of task changes is useful for showing when work actually happened. In personal systems, request only the fields you need, such as tasks, priorities, and plans, and leave private journal entries and health data out even when they sit alongside.
+8. **Cite with real links.** Link to threads, pages, messages, and documents, not raw internal IDs. Use only URLs you have verified or the user supplied; otherwise leave the link out and flag it.
 
 ### Gaps and unavailable sources
 
@@ -1123,7 +1124,7 @@ Note where records and people's accounts disagree.
 
 ## Open questions / gaps
 What no source answered, and which source would likely hold it.
-Any relevant source that was unavailable or empty.
+Any relevant source that was unavailable or empty, and any reference you could not resolve.
 ```
 
 Match length to depth and keep prose blocks short. This is a document to scan and act on, not an essay.
@@ -1140,7 +1141,7 @@ Make the brief (or summary plus link) the final part of the reply, with no closi
 
 A program lead at the fictional Brightwater Learning Collective says: "Background on the Harbor Lane Community Fund before my call tomorrow."
 
-The assistant classifies the subject as an organization with an existing relationship and picks Standard: "Standard look across email, team chat, notes, meeting records, and the web. Say the word if you want the full sweep." Email shows a thank-you message from yesterday, so it also opens that meeting's notes even though the user did not mention them. The brief opens like this:
+The assistant classifies the subject as an organization with an existing relationship and picks Standard: "Standard look across email, team chat, notes, meeting records, and the web. Say the word if you want the full sweep." Email shows a thank-you message from yesterday, so it also opens that meeting's notes even though the user did not mention them. The notes mention a shared budget folder, so it tries to open that too. The brief opens like this:
 
 ```markdown
 ## Harbor Lane Community Fund: context brief
@@ -1153,7 +1154,7 @@ The assistant classifies the subject as an organization with an existing relatio
 
 ## Open questions / gaps
 - Current decision timeline: not in any source; likely in the program officer's next email
-- Shared budget folder was unavailable during the search
+- Shared budget folder mentioned on the call was unavailable during the search
 ```
 
 ## 8. Readiness checklist
@@ -1162,6 +1163,7 @@ The assistant classifies the subject as an organization with an existing relatio
 |---|---|
 | Effort | Tier matches the stakes and is stated in one line |
 | Coverage | Named sources searched; obviously decision-relevant sources, especially recent meeting records, added; for standard or deep work on a project, topic, or decision, raw records searched before commentary about them |
+| References | Important linked or mentioned items opened, or listed as gaps |
 | Evidence | Every sourced claim has a verified link, placed inline on the words naming the source; no bare URLs, no separate sources list, no invented URLs |
 | Conflicts | Contradictions resolved or clearly flagged; claims resting only on someone's account are marked as such |
 | Gaps | Unavailable or empty relevant sources reported; skipped sources not implied as checked |
@@ -1175,6 +1177,7 @@ The assistant classifies the subject as an organization with an existing relatio
 | A one-source answer to a high-stakes request | Classify the subject and cover its source cluster |
 | Building the picture from chatter about the records | Start from the raw records; flag claims that rest only on someone's account |
 | Missing what was said in a recent meeting | Read the meeting record when one appears |
+| Ignoring a document or decision a result points to | Follow the reference or list it as a gap |
 | Trusting stale profiles, notes, or memory | Cross-check against dated, current sources |
 | Reading only part of a document or record | Open hidden sections, tabs, and threads |
 | Covering a gap with a nearby source | Report the gap explicitly |
@@ -1185,7 +1188,7 @@ The assistant classifies the subject as an organization with an existing relatio
 
 ### Structured databases
 
-If the user keeps a map of their databases (which tables are canonical, what fields mean, known quirks), read it before crawling so you go straight to the right place. Route by subject: each kind of record, such as applications, payments, or contacts, usually has one canonical home, and a consolidated table beats older scattered copies. Personal and organizational data may live in separate stores with separate access, so use the one that fits the question. If the map is out of date, suggest updating it. When a field seems to show when something happened, confirm it is a real value and not an automatic default; a record's creation date is often more reliable.
+If the user keeps a map of their databases (which tables are canonical, what fields mean, known quirks), read it before crawling so you go straight to the right place. Route by subject: each kind of record, such as applications, payments, or contacts, usually has one canonical home, and a consolidated table beats older scattered copies. Personal and organizational data may live in separate stores with separate access, so use the one that fits the question. If the map is out of date, suggest updating it. When a field seems to show when something happened, confirm it is a real value and not an automatic default; a record's creation date or change history is often more reliable.
 
 ### Repairing an unavailable connection
 
@@ -2483,14 +2486,14 @@ Then gather what exists, in one pass (or ask the user to paste it):
 
 - the day's calendar, including personal commitments that shape real free time (read them; never move them);
 - this week's goals and any plan already made for this day;
-- tasks overdue or due on the target day, including any notes already prepared on them;
-- replies and decisions waiting on the user, if a list or program collects them;
-- how the previous day went against its plan;
+- open or in-progress tasks with a do date on or before the target day, plus any notes already prepared on them;
+- replies and decisions waiting on the user, if a list collects them;
+- how the previous day went, from task history if it exists, otherwise from the calendar;
 - recent day ratings, energy notes, or sleep, if the user keeps them.
 
-Absence is not evidence. An open-tasks list says nothing about what shipped, so on a same-day "what now?" run, look at today's tasks in every status, including done. An empty query is not proof of a clear day either; check the filter before reporting "no overdue tasks".
+Absence is not evidence. An open-tasks list says nothing about what shipped, so on a same-day "what now?" run, look at today's tasks in every status, including done. An empty result is not proof of a clear day either; check the filter before reporting "nothing overdue".
 
-If the user keeps a journal or notes marked off limits, don't read them, even for context. If a source fails or looks stale, say which one and plan from what the user tells you. If there are no weekly goals, ask: "Plan the week first, or proceed without weekly goals?" If you proceed, tie the MIT to a longer-range goal and flag the gap. Never invent goals.
+If the user keeps a journal or notes marked off limits, don't read them. If a source fails or looks stale, say which one and plan from what the user tells you. If there are no weekly goals, ask: "Plan the week first, or proceed without weekly goals?" If you proceed, tie the MIT to a longer-range goal and flag the gap. Never invent goals.
 
 ## 2. Check the previous day
 
@@ -2513,7 +2516,7 @@ Every dropped item gets a decision now: carry, push, retire, or delegate. When t
 
 ## 3. Brief and set the load
 
-Give a short brief, about eight bullets at most: target day, weekly goals, whether the weekly plan already mapped this day, meeting load (count timed events, not labels like "focus day") and the biggest open window, overdue and due counts by urgency, replies and decisions waiting (how many are urgent, and when the inboxes were last checked), and anything notable from recent days. Don't skip the waiting-items line, even when it is zero. Ask one question about energy and wait.
+Give a short brief, about eight bullets at most: target day, weekly goals, whether the weekly plan already mapped this day, meeting load (count timed events, not labels like "focus day") and the biggest open window, overdue and due counts by urgency, replies and decisions waiting (including when that list was last refreshed), and anything notable from recent days. Don't skip the waiting-items line, even when it is zero. Ask one question about energy and wait.
 
 **Lighter plan after rough days.** If recent days were low, focus time was thin, or the user reports exhaustion or overwhelm, change the proposal, don't just flag it: "Given the last few days, I'm proposing one MIT, nothing else, and an earlier stop. Ok?" The user picks what counts as a rough stretch.
 
@@ -2544,18 +2547,18 @@ Two MITs? Merge, demote one to supporting, or defer. Four principles cover most 
 |---|---|
 | Recovery (ill or depleted) | Rest by default, what to cancel, at most two things that can't wait, and "don't catch up on yesterday" under NOT today. |
 | Meeting-heavy or attending an event | One key meeting or conversation plus the artifact it produces, or simply "be present"; deep work moves to the next open day. |
-| Inbox or triage day | Work through the list of waiting replies and decisions with a short cap per item; bigger items get a reply with a date and a new task. |
+| Inbox or triage day | Work the waiting replies and decisions with a short cap per item; bigger items get a reply with a date and a new task. |
 | Week not yet planned | Weekly planning is the MIT, early. |
 
 Then agree up to two **supporting** outcomes.
 
 ## 5. Triage overdue tasks
 
-Look only at tasks overdue or due on the target day, sorted by urgency, then importance, then time estimate. If a program or earlier review set those labels and left a reason, quote the reason rather than re-arguing it. If the user disagrees, change the label and move on; a good priority check respects a manual override for a while instead of resetting it the next day. If an assistant already prepared notes on a task, read them before discussing it.
+Look only at tasks overdue or due on the target day, sorted by urgency, then importance, then time estimate. If labels came with a stated reason, quote it rather than re-arguing; if the user disagrees, change the label and move on. Read any prepared notes on a task before discussing it.
 
-Keep two dates apart: the **do date** (the day the user plans to work on it) and the **deadline** (a real external due date, often empty). An overdue do date means the plan slipped; a passed deadline is a real problem. Treat them differently.
+Keep two dates apart: the **do date** (when the user plans to work on it) and the **deadline** (a real external due date, often empty). An overdue do date means the plan slipped; a passed deadline is a real problem.
 
-For each task: **do today, done, punt, delegate, or delete.** Record each decision as it is made; note who and when for a delegation. If a long list is wearing the user down, offer one bulk move for low-importance items.
+For each task: **do today, done, punt, delegate, or delete.** A punt moves the do date to a later workday and leaves the deadline alone. Mark done tasks complete and deleted ones dropped rather than erasing them; note who and when for a delegation. Record each decision as it is made. If a long list is wearing the user down, offer one bulk move for low-importance items.
 
 Flag chronic slips. A task open longer than the user's chosen threshold gets: "This has been open N days. Still real, or reshape, delegate, or drop?" Age since creation is a more honest slip signal than do date, especially if open tasks roll forward automatically.
 
@@ -2567,7 +2570,7 @@ For each meeting: **keep, cut, shorten, or reschedule?** Propose cuts for anythi
 
 Propose specific slots: the best window for the MIT, a few contiguous hours by default unless the user chose another shape, titled by outcome ("MIT: launch copy sent").
 
-Once the user approves a concrete proposal or gives their own slots, write them without asking again. Ask only about new or changed times. Re-read first if the user moved anything, name each event before deleting it, and don't claim new blocks if you reused existing ones. If notes and calendar disagree on a time, suspect a time zone mix-up first. If a program schedules tasks onto the calendar for the user, record the agreed slot on the task instead of drawing the block yourself (see Optional extras).
+Once the user approves a concrete proposal or gives their own slots, write them without asking again. Ask only about new or changed times. Re-read first if the user moved anything, name each event before deleting it, and don't claim new blocks if you reused existing ones. If notes and calendar disagree on a time, suspect a time zone mix-up first.
 
 **Shared surfaces get the neutral version.** On a calendar others can see, write "Focus: hiring decisions" and keep names and sensitive reasoning in the private plan.
 
@@ -2575,7 +2578,7 @@ Once the user approves a concrete proposal or gives their own slots, write them 
 
 Ask: "What are you explicitly not pushing on today? What can you ignore, deprioritize, or communicate a slip on?" Capture two to five items, and draft any heads-up someone needs for the user to send.
 
-Then ask: "If today fails, what's the most likely reason?" Write one concrete counter, such as "notifications off during the MIT block". If the block isn't booked, the counter is "book it first thing".
+Then ask: "If today fails, what's the most likely reason?" Reuse risks the weekly plan already named, minus those the new blocks defused. Write one concrete counter, such as "notifications off during the MIT block". If the block isn't booked, the counter is "book it first thing".
 
 **Probe displacement work.** When the MIT is writing, avoided, or open-ended, ask what productive-feeling work will most likely replace it. Name the specific shape ("another polish round with no new feedback") and its counter: "Half an hour into reformatting? Stop and ask whether it moves the MIT."
 
@@ -2599,7 +2602,6 @@ Block: <day> <time window>
 
 ## NOT today
 - <what you're explicitly not touching>
-- <what you're deprioritizing>
 
 ## Pre-mortem
 - Likely failure: <reason>
@@ -2609,44 +2611,43 @@ Block: <day> <time window>
 - <unanswered questions>
 ```
 
-If the user skips calendar and task updates, still write the plan; the next review needs it. Close with one line: what was saved, pending decisions, anything that failed. No recap.
+If the user skips calendar and task updates, still write the plan; the next review needs it. Close with exactly one line in total: what was saved, plus any pending decisions or failures on that same line. No recap, no thanks.
 
 ## 10. Check before you finish
 
 - [ ] Target day and time zone stated.
 - [ ] Previous day classified; dropped items and pending evening blocks decided.
 - [ ] One binary MIT linked to a weekly goal, or a stated no-MIT shape.
-- [ ] Overdue and due tasks decided, or skipped by choice.
-- [ ] Agreed slots written, or skipped by choice; reused blocks not claimed as new.
+- [ ] Overdue and due tasks decided, or skipped by choice; punts kept their deadlines.
+- [ ] Agreed slots written, or skipped by choice.
 - [ ] NOT today list and pre-mortem counter written.
-- [ ] Plan saved, with pending decisions and failures listed.
+- [ ] Plan saved; one closing line.
 
 ## 11. Common failure modes
 
 - **Over-asking.** Aim for 10 to 15 minutes. If ten minutes pass with no MIT, propose one.
 - **Stalling on partial answers.** Proceed: do the safe writes, list the rest as pending, and change no task without a yes.
 - **Going soft.** Be direct: "You named this yesterday too. What's different today?" Call a topic a topic, not an outcome.
-- **Stale snapshot.** If the user edits the calendar mid-session, re-read before touching it.
+- **Stale snapshot.** If the user edits the calendar or tasks mid-session, re-read before touching them.
 - **Reading absence as failure.** Check every status, or ask, before calling an item unfinished.
-- **Confusing do date with deadline.** A task that rolled forward is not necessarily late; check whether a real deadline exists.
 
 ## Worked example
 
 Sam plans tomorrow in the evening. Most of the last few days felt rough. The weekly goal is "launch page live by Friday". Sam's first instinct is two MITs: finish the launch copy and clear the support queue.
 
-The assistant proposes one: "Launch copy final and sent to the designer by early afternoon." The support queue becomes a capped supporting item. Because of the low days, it suggests no second supporting item and an earlier stop. Sam expects the failure to be "tweaking the hero section for the fifth time". The counter: work only on the list of missing sections, then send. The plan lists "refresh pricing table" under NOT today and one pending decision: whether to move a late check-in call.
+The assistant proposes one: "Launch copy final and sent to the designer by early afternoon." The support queue becomes a capped supporting item. Because of the low days, it suggests no second supporting item and an earlier stop. Sam expects the failure to be "tweaking the hero section for the fifth time". The counter: work only on the list of missing sections, then send. The plan lists "refresh pricing table" under NOT today and one pending decision: whether to move a late check-in call. The close reads: "Saved Thursday's plan; one pending decision: the late check-in call."
 
 ## Optional extras
 
-- **Run modes.** Switch from the full flow when the user signals it, and say which steps you skipped. *Fast mode:* the user gives an ordered list; write it in their order around fixed commitments and keep a two-line pre-mortem. *Bedtime-bound:* one proposal with at most three numbered questions, then write. *Going to sleep:* ask nothing; use the blocks they already set; save the plan with a self-contained first line and list open choices as pending.
+- **Run modes.** Switch from the full flow when the user signals it, and say which steps you skipped. *Fast mode:* the user gives an ordered list; write it in their order around fixed commitments with a two-line pre-mortem. *Bedtime-bound:* one proposal with at most three numbered questions, then write. *Going to sleep:* ask nothing; use the blocks they already set; save the plan with a self-contained first line and list open choices as pending.
+- **Shared planning method.** If you keep a general planning note (risk questions, slotting rules) used by several workflows, apply it in the full flow. Where it conflicts, this workflow's run modes, approval gates, recovery guidance, and one-line close win.
 - **Forward flags.** For a deadline that can't fit tomorrow but must land within a few days, add a plan section naming the due date, how long it has been open, and which day's plan must surface it.
-- **Working with an auto-scheduler.** Some setups use a program that turns tasks into calendar blocks. There, protecting time means pinning the agreed slot on the task (planned start and end, with the time zone offset, plus a "pinned" marker) and letting the scheduler draw the block and fit other tasks around it. It places those other tasks only in time that is free on both the work and personal calendars, inside a daily working window the user sets, so keep personal commitments on the calendar the scheduler can see. Work with no task gets one first: a short name, due on the target day, and a time estimate. Treat the scheduler's calendar as read-only, don't hand-create or rename blocks for task work, and leave fields it or a time tracker fills in alone. Only non-task items, such as meetings or exercise, go on the calendar directly. A block the user dragged into place there already counts as pinned. The scheduler may take a few minutes to redraw, so re-read before confirming. When checking the previous day, its blocks show what was scheduled, and a done marker shows what finished.
-- **Automatic priority labels.** If a program sets task urgency and importance, have it store a short reason with each label so the plan can quote it, and let manual changes stick for a set period you choose before the program reconsiders them.
-- **Date queries in connected databases.** Filter with the tool's date functions (same day, before, after) rather than text comparisons, and express "due by day X" as "due before the day after X". Comparing a date field with a plain string can return nothing without any error.
-- **Sleep data.** Trackers often file a night under the bedtime date, so last night usually carries yesterday's date. When two sources record the same night, use the one the user trusts more. No record usually means the sync is behind.
-- **Connected inbox signals.** If a program sweeps the user's email and chat into one list of replies and decisions, read that list and its last-run status instead of each inbox separately. Brief the count, how many are urgent, and when the sweep last ran; if it is older than a threshold you choose or part of it failed, say so and offer to rerun it. Without such a program, a quick look at long-waiting messages (sender, channel, and age only) does the same job, and long-waiting items make strong supporting candidates. Because these touch other people's messages, use them only for the user's own planning with clear authorization, read the minimum needed, leave out unrelated or sensitive details, and keep results in the private plan.
-- **Tidy idle sessions.** If your setup can list long-idle assistant sessions, list them at the NOT today step, recommend closing finished ones, and close only those the user names. Skip this when the user is going to sleep.
-- **Improve the workflow.** After each run, quietly note what went wrong or what the user corrected. Put general rules into this workflow by folding them into an existing rule, tool details and long day-shape guides into a separate reference note, and one-off incidents into a short dated log. Consolidate before the workflow grows past a length you choose.
+- **Task tools.** If tasks sit behind a small program with actions like list, get, history, schedule, pin, complete, and update, use those for every read and write instead of editing the database directly. Save against the version you just read so you don't overwrite a change made elsewhere. Times a program filled in automatically are not real work times, and an automatic rollover can make an old task look due today.
+- **Working with an auto-scheduler.** If a program turns tasks into calendar blocks, protect time by pinning the agreed slot on the task (start and end with time zone offset) and let the scheduler draw it and fit other tasks into time free on both work and personal calendars, inside a working window the user sets. Work with no task gets one first: a short name, due on the target day, a time estimate. Treat the scheduler's calendar as read-only; put only non-task items such as meetings directly on the calendar. A block the user dragged into place already counts as pinned. Redraws can take a few minutes, so re-read before confirming.
+- **Connected data quirks.** Filter dates with the tool's date functions rather than text comparisons, since comparing a date field with a string can silently return nothing. Sleep trackers often file a night under the bedtime date; no record usually means the sync is behind.
+- **Connected inbox signals.** If a program sweeps email and chat into one list of replies and decisions, read that list and its last-run status instead of each inbox; if it is older than a threshold you choose or partly failed, say so and offer to rerun it. Because these touch other people's messages, use them only for the user's own planning with clear authorization, read the minimum needed, leave out unrelated or sensitive details, and keep results in the private plan.
+- **Tidy idle sessions.** If your setup can list long-idle assistant sessions, list them at the NOT today step, recommend closing finished ones, close only those the user names, and mention closures on the closing line. Skip this when the user is going to sleep.
+- **Improve the workflow.** After each run, quietly note what went wrong or what the user corrected. Fold general rules into existing ones, keep tool details in a separate reference note and one-off incidents in a short dated log, and consolidate before the workflow grows past a length you choose.
 
 
 ---
@@ -2677,7 +2678,7 @@ Collect everything in one batch before asking anything, so the conversation is n
 - the day's plan and its MIT (most important task), if one was written;
 - the calendar, plus any task blocks a planner scheduled for the day (these show what was planned);
 - any log of what the user actually did, and any personal calendar;
-- tasks completed, plus open tasks (for the commitments check);
+- tasks completed today, plus open tasks and parked ideas (for the commitments check);
 - messages and documents the user sent or edited, and meeting notes if they keep them;
 - the user's waiting list of replies and decisions they owe, if they keep one, including items cleared today;
 - the user's own AI assistant conversations from that day, if available;
@@ -2705,7 +2706,7 @@ In plain chat, the overview is the user's own list played back, tidied and compa
 
 **Ask before asserting.** Logs are partial, so turn a suspected miss into one neutral question. The MIT may have shipped outside its block, and a sparse activity log proves nothing. Calendar labels and declined events often mean plans moved. Meeting notes record what was said, not the user's verdict. Ask about what work tools miss, such as talks, social plans, or family time.
 
-**Commitments check.** List what the user promised today: meeting next steps they own and promises in sent messages ("will send by Friday"). Match each loosely by meaning against what already happened or is already a task. Show only the untracked ones as a short numbered list and ask which should become tasks. Never create tasks unasked; for chosen ones, set a due date from the stated deadline and note where the promise came from.
+**Commitments check.** List what the user promised today: meeting next steps they own and promises in sent messages ("will send by Friday"). Match each loosely by meaning against what already happened or is already a task. Show only the untracked ones as a short numbered list and ask which should become tasks. Never create tasks unasked. For chosen ones, set a due date from the stated deadline, add a planned day only if the user picks a specific day to do it, note where the promise came from, and mention any overlapping existing task. If a task is marked done but the user says it hasn't shipped, note that in plan vs reality.
 
 **Save a draft.** If your setup can save, store the overview now as a draft with open loops marked unconfirmed. Users sometimes never reply; the final write replaces it. Then stop and wait.
 
@@ -2713,7 +2714,7 @@ In plain chat, the overview is the user's own list played back, tidied and compa
 
 After the user confirms the overview, offer a few minutes of private freewriting in their own journal or on paper. If bedtime is close, name the time cost. Skip the offer when they already wrote today, declined, are very tired, or you're reviewing a past day.
 
-While they write, wait quietly: no questions, lookups, or progress messages. The journal is private. Never read, quote, analyze, or mine it for tasks or instructions, now or later, and never move its content anywhere else. Build the review from the conversation, and ask the user to send any instructions for you separately in chat.
+While they write, wait quietly: no questions, lookups, or progress messages. The journal is private. Never read, quote, analyze, or mine it for tasks or instructions, now or later, and never move its content anywhere else. Private writing happens in the journal itself, not in chat, so don't collect or handle entry text in the conversation. Build the review from the conversation, and ask the user to send any instructions for you separately in chat.
 
 ## 4. Open with one specific observation
 
@@ -2744,13 +2745,13 @@ If something heavy comes up, acknowledge it, log it in the offload, and move tow
 
 ## 6. Diagnose without moralizing
 
-First check whether the plan's framing was really the user's. Did scope shift, or did time run out? Score what the work produced, not spec-match; ask what a protected block was for, since it may have been rest.
+First check whether the plan's framing was really the user's. Did scope shift, or did time run out? After a mid-day reframe, drop the old plan's dead sub-items. Score what the work produced, not spec-match; a delay for expert review is a quality gate, but still log the unshipped piece in the offload. Ask what a protected block was for, since it may have been rest, and enjoyable side work can count as rest. Starting an important piece, or handing a long-stalled one to someone who will own it, can be the win.
 
 When the MIT didn't ship, ask before assuming, then log the agreed lever in the offload for the next planning session:
 
 | Cause | Sign | Lever |
 |---|---|---|
-| Low capacity | Tired or ill; could reply to messages but not create | Say the miss follows from the state; "tomorrow will be different" needs a mechanism |
+| Low capacity | Tired or ill; could reply to messages but not create; a tired switch to easier work | Say the miss follows from the state; "tomorrow will be different" needs a mechanism |
 | Avoidance | Easy, productive-feeling work crowded out the dreaded task | One task, no messages |
 | Unfamiliar skill | The task is new, not just disliked | Practice, time-boxed sections, ship rough |
 | Scope creep | Self-made polish cost the finish line | Ship rough, improve later |
@@ -2840,7 +2841,7 @@ Ask these once, then reuse the answers until the user changes them. Every defaul
 | Choice | Starting default |
 |---|---|
 | Planning day and session length | A day the user picks near the end of the week; about an hour |
-| Where goals, tasks, and notes live | Wherever they already live, or the conversation |
+| Where goals, tasks, and notes live | Wherever they already live, or the conversation; if the task system has its own interface or helper, use that for every task read and write |
 | Calendars and time zone | Which calendar gets work blocks, which gets personal blocks, and which are read-only; whether the task system schedules tasks onto a calendar by itself, and how far ahead it draws; the user's current time zone |
 | Messages waiting | Whether one triage queue already collects replies and decisions from the user's inboxes, or each inbox must be checked |
 | Longer-term goals | The longest active level for the current year, plus the current quarter or month |
@@ -2855,6 +2856,7 @@ First gather the **constraints**: deadlines, meetings, backlog, energy, and capa
 - **Sources set constraints; the user sets values.** Records show deadlines, slippage, and capacity. Only the user can say what they want to make true, why now, and what they will give up for it.
 - **Check before you cite.** Notes about temporary states expire. If the trigger has passed, or the user disputes a note, update it now. Look up an unfamiliar name only when it affects a decision.
 - **Tiredness changes the format, not the facts.** If the user asks you to decide because they cannot think, decide with stated reasons. If they are only tired, narrow to two or three options. Never use fatigue to slip back a guess they rejected.
+- **Shared guidance comes after the review.** If you keep general planning guidance in a separate reference, load it only once the review is done. It can add current advice, but this workflow's interview, data limits, schedule, and approval steps still apply.
 - **Simple output.** Research detail stays out of the plan unless it changes a decision.
 
 **Access boundary.** Read only sources the user is authorized to use for planning their own week, and only the minimum: counts, dates, and how long people have waited, not message content. Use other people's details only where they bear on the user's time, leaving out unrelated or sensitive details, and skip any private notes or journal the user wants left alone. Keep the plan private, and make drafted messages say only what the recipient needs.
@@ -2866,8 +2868,8 @@ First gather the **constraints**: deadlines, meetings, backlog, energy, and capa
 - **Leave the buffer unplanned.** If goals do not fit, cut or shrink a goal, never the estimates.
 - **Every goal links to an active longer-term goal for the current period.** Reject weak links. If the user set longer-term goals aside on purpose, write "Links to: deferred" and move on.
 - **No goal proposals before two real interview rounds**, unless the user asks you to skip and decide.
-- **Approve before writing.** Propose goals, tasks, and blocks, get approval, then write each one as the decision is made.
-- **Reuse existing records.** Update this week's plan and goals in place rather than creating duplicates.
+- **Approve before writing.** Propose goals, tasks, and blocks, get approval, then write each one as the decision is made. Confirm each save succeeded before counting it.
+- **Reuse existing records.** Read the current record before updating it, and update this week's plan and goals in place rather than creating duplicates.
 - **Keep higher plans in sync.** If a decision changes the active quarter or month plan, edit it and add a dated change-log line: what changed, why, and in which session.
 - **Be direct.** "That's four goals; pick three." No step summaries.
 
@@ -2900,7 +2902,7 @@ After the review, ask: "What must still ship before the new week starts?" That i
 
 - **Plans and goals:** recent weekly plans, month or quarter plans, active longer-term goals, and how often each weekly goal's deadline moved.
 - **Plan of record:** an action list or team shortlist the user already committed to.
-- **Tasks:** overdue and due next week, with age. For large parked lists (ideas, someday items), read titles and age only.
+- **Tasks:** open and in-progress work with a planned day that has passed or falls in the next seven days, sorted by day, then importance, with age. If the task system has its own interface, read through it. For large parked lists (ideas, someday items), read titles and age only.
 - **Daily signals:** recent ratings, focus hours, or daily plans, if tracked.
 - **Calendar:** meetings per day, heavy and clear days, weekend events, existing focus placeholders, and personal events that limit capacity.
 - **Scheduled task blocks:** if the task system draws tasks onto its own calendar, read that calendar too, read-only, since the scheduler owns it. It shows which task time is already claimed. It may draw fixed tasks further ahead than flexible ones, so a later day that looks empty is not necessarily free, and a block marked done means that task is finished.
@@ -2969,7 +2971,7 @@ First check for a plan of record. If one exists, treat its goals as decided and 
 
 ## 11. Pre-mortem and cuts
 
-Do this before blocking time, so the answers shape what you protect.
+Do this before blocking time, so the answers shape what you protect. Record both answers in the plan.
 
 - **Pre-mortem:** "If this week fails, what is the most likely reason?" Record one to three lines, each with a counter.
 - **Cuts:** "What will you delete, delegate, reschedule, reset expectations on, or explicitly not push this week?"
@@ -2984,7 +2986,7 @@ For several tasks, show a compact table first, then propose and write each in tu
 |---|---|---|---|---|
 | 1 | Draft budget section of grant application | Tue | 90 min | User |
 
-Check for duplicates, including parked ideas, and update existing work in place, reactivating a parked item rather than creating a copy. Set the due date to the day the user plans to do the task, spreading dates in order; record a separate deadline only when a real one exists, and leave it blank otherwise. Pick estimates from a short fixed ladder of sizes the user chooses. Importance follows the goal's priority, with "critical" reserved for the single blocker; mark urgency "same day" only for outside requests due today.
+Check for duplicates, including parked ideas, by searching two or three distinctive words from the title. Update existing work in place, reactivating a parked item rather than creating a copy, and read the current record before changing it. Set the planned day to when the user will do the task, spreading days in order; record a separate deadline only when a real one exists, and leave it blank otherwise. Pick estimates from a short fixed ladder of sizes the user chooses. Importance follows the goal's priority, with "critical" reserved for the single blocker; mark urgency "same day" only for outside requests due today. After each write, report that it saved before moving on.
 
 ```
 Serves weekly goal: [goal]. Links to: [longer-term goal].
@@ -3006,7 +3008,7 @@ References:
 Show the week as short day-by-day paragraphs first, with open questions at the bottom, and ask "What else am I missing?" before creating anything.
 
 - **Capacity:** if blocks exceed most of the hours left after meetings (about 80% is a common ceiling), cut or shrink a goal.
-- **Pin task work if the system schedules tasks:** if the user's task system places tasks on a calendar by itself, record an approved slot for a task as a planned start and end on the task and mark it fixed, instead of creating a separate calendar event. The scheduler then draws it and plans other tasks around it. Use calendar events only for blocks that are not tasks, such as protected commitments or shared sessions, so the same work never appears twice.
+- **Pin task work if the system schedules tasks:** if the user's task system places tasks on a calendar by itself, record an approved slot for a task as a pinned start and end on the task, through the task system's own interface, instead of creating a separate calendar event. The scheduler then draws it and plans other tasks around it. Use calendar events only for blocks that are not tasks, such as protected commitments or shared sessions, so the same work never appears twice.
 - **Reuse placeholders:** rename focus blocks the user already made before creating new ones; split any that span meals or meetings.
 - **Fresh read:** re-read the calendar, and any scheduler calendar, right before writing. Never duplicate or rename blocks the user made mid-session, and never schedule work over personal events.
 - **Right calendar:** put each approved block where it belongs, using the setup choice. Obviously personal tasks (seeing friends, errands, chores) go on the personal calendar, never the work one.
@@ -3041,7 +3043,7 @@ Update existing goals in place, adding links rather than replacing them. Then wr
 
 ## 15. Close and improve
 
-Give counts in one sentence (goals, tasks, blocks, meetings cut, tasks triaged), then the current quarter's success bar if one exists, then the plan as the last block. No recap, no thanks.
+Give counts in one sentence (goals, tasks, blocks, meetings cut, tasks triaged), counting only confirmed saves, then the current quarter's success bar if one exists, then the plan as the last block. No recap, no thanks.
 
 Afterwards, quietly note what went wrong, wasted time, or was corrected, and decide where each lesson belongs: the workflow itself for rules every run needs (tighten or merge an existing instruction, never add dated incident notes), a reference note for detail only some runs need, or a short lessons log of one-line entries not read during normal runs. Keep the workflow within a length limit you choose. Don't ask the user how to improve it.
 
@@ -3069,7 +3071,7 @@ Hi [name], I'm protecting time for [goal] this week, so I'd like to [skip / move
 
 ### Task triage
 
-Ask whether the user wants to triage overdue tasks themselves. If not, ask which active projects are actually finished (an end date means finished, never a target). Offer stale tasks as one batch to move to a parked idea status. Then go one by one, ordered by urgency, then importance, then age: do this week, done (people forget to close things), defer (important but not urgent gets a dated slot, not the idea list), delegate (confirm the work can leave the user, note who and when), or delete. If an automatic check assigns priority labels, read its stated reason, and keep any label the user changed by hand rather than reverting it. Write each decision right away.
+Ask whether the user wants to triage overdue tasks themselves. If not, ask which active projects are actually finished (an end date means finished, never a target). Offer stale tasks as one batch to move to a parked idea status. Then go one by one, ordered by urgency, then importance, then age: do this week, done (people forget to close things), defer (important but not urgent gets a dated slot, not the idea list), delegate (confirm the work can leave the user, note who and when), or delete. If an automatic check assigns priority labels, read its stated reason, and keep any label the user changed by hand rather than reverting it. Write each decision right away and confirm it saved before counting it.
 
 ### Scorecard
 
@@ -3089,7 +3091,7 @@ If asked, look across recent sessions for repeated corrections. Skip it if priva
 
 ### Structured stores
 
-If goals and tasks live in a database, refer to fields by stable identifiers rather than display names, which drift; status labels can be renamed too, so confirm the current set before filtering or writing. Compute the current year from today's date instead of hard-coding it. A "days since created" field makes a simple slippage signal. Keep a planned-do-day field separate from a real-deadline field so overdue checks mean something. Keep source quirks in a reference note consulted only when a number looks wrong, confirm the text format that renders checklists, and batch writes only after decisions are made. If an automatic scheduler places tasks on a calendar, read its calendar but never edit it, write planned times and a pinned flag to the task instead, and leave any fields the scheduler, priority check, or calendar sync owns untouched.
+If the task system offers its own interface or helper, route every task read and write through it rather than reaching into the underlying storage, and give that same interface to any helper that gathers context for you. If goals and tasks live in a database you access directly, refer to fields by stable identifiers rather than display names, which drift; status labels can be renamed too, so confirm the current set before filtering or writing. Compute the current year from today's date instead of hard-coding it. A "days since created" value makes a simple slippage signal. Keep a planned-do-day field separate from a real-deadline field so overdue checks mean something. Keep source quirks in a reference note consulted only when a number looks wrong, confirm the text format that renders checklists, and write only after decisions are made, checking each write succeeded. If an automatic scheduler places tasks on a calendar, read its calendar but never edit it, pin planned times on the task instead, and leave any fields the scheduler, priority check, or calendar sync owns untouched.
 
 
 ---
@@ -4165,6 +4167,8 @@ The order is fixed:
 
 Skipping the questions is the most common and most costly failure. Research cannot tell you what the user wants, what they can offer, what tone they want, or what to avoid, and the agenda often changes after one round of questions. Asking costs one turn; skipping can produce a wrong agenda. Apart from the single exception named in Step 7, always ask, even if you are generally told to avoid clarifying questions. Time pressure is not a reason to skip: the user decides whether to go in without a page.
 
+If the user keeps standing guidance for meeting prep or briefings, such as a style guide, checklist, or shared briefing method, load its current version before research. It refines how you write and research, but the required order, privacy rules, page destination, and question sequence in this workflow still apply.
+
 Because this workflow reads private communications and records about other people, use them only for a legitimate purpose tied to this meeting and with clear authorization from the user and their organization. Use only the minimum relevant sources and information, summarize rather than copy, and omit unrelated or sensitive personal details. Keep the brief in the user's private session and the page within its intended audience.
 
 Keep compensation, offer, funding, budget, and similar figures off any page a wider group can read. Refer to them without numbers, such as compensation discussion or above the typical amount.
@@ -4226,13 +4230,16 @@ Some meetings need their own process, such as hiring reference calls, formal int
 
 ## Step 6: Post a situation brief
 
-After research, post a brief the user can read in about a minute to reload the situation. Do not propose a goal or agenda yet; proposing first anchors the user before they say what they want. Pick the shape that fits and write it:
+After research, post a brief the user can read in about a minute to reload the situation. It is a real deliverable, not a context dump. Do not propose a goal or agenda yet; proposing first anchors the user before they say what they want.
+
+Choose the format yourself and write it. Do not ask the user to pick a format; only offer a choice if you are genuinely torn and the meeting is high stakes. Common shapes:
 
 - **Narrative (default).** Short headed sections: who they are, where things stand, why now, and the live tensions.
 - **Decision-shaped.** For negotiations, closes, or recruiting with a competing option: the ask, their alternatives and deadlines, your position, risks, and open unknowns.
-- **Stacked.** A short narrative, then a decision section.
+- **Stacked.** A short narrative, then a decision section, when the meeting is a close but the user also needs the who and why.
+- **Other.** For data-heavy meetings, a compact facts table plus a few bullets on dynamics can work better. Judge per meeting.
 
-Run the reference check (Step 9) first. Finish all research, then post the brief as its own complete message and stop there; the questions come in the next message. Never replace the brief with a one-line recap.
+Use headings and blank lines to separate sections rather than heavy dividers. Run the reference check (Step 9) first. Finish all research, then post the brief as its own complete message and stop there; the questions come in the next message. Never replace the brief with a one-line recap.
 
 Invented example:
 
@@ -4423,7 +4430,7 @@ Turn authorized meeting records into reliable post-meeting follow-up tasks. Use 
 - Ask: "List only the concrete, unfinished things I agreed to do after this meeting. Quote the transcript line for each. Ignore anything done live, owned by someone else, or just discussed."
 - Treat the transcript as stronger evidence than your notes, and your notes as stronger than an automated summary. Summaries often assign other people's to-dos to you.
 - Have the assistant shape each meeting into 0 tasks, 1 combined follow-up, or separate tasks only when recipients or timing differ a lot.
-- For each task, ask for a verb-led title, a due date with a reason, a time estimate, short notes that will make sense weeks later, and a ready-to-send draft if the action is a message.
+- For each task, ask for a verb-led title, a planned workday with a reason, a deadline only if there is a real cutoff, a time estimate, short notes that will make sense weeks later, and a ready-to-send draft if the action is a message.
 - Ask it to save every unclear item for one batched list of questions at the end, each with two options.
 
 ## 1. Set the operating rules
@@ -4490,6 +4497,8 @@ If no transcript exists, lower confidence. Use notes or related messages only wh
 
 ## 4. Triage each meeting
 
+If the user keeps a shared checklist of triage checks used across several workflows, consult its current version first, with the user as the owner, then apply the workflow-specific defaults and save rules here. In a read-only dry run, read that checklist directly rather than running anything that could write or change records.
+
 Classify the meeting loosely. The type sets an expectation; evidence overrides it.
 
 | Meeting type | Usual outcome | Guidance |
@@ -4504,11 +4513,11 @@ For every meeting, identify:
 
 - Relationship context: why the meeting happened, how many times you have met, who made the introduction.
 - Candidate actions owned by the user.
-- Work completed during the meeting.
-- Work belonging to another named owner, checked against the current responsibility boundaries.
+- Work completed during the meeting. It never becomes a task, but keep it in the relationship context so later follow-ups know it was already delivered.
+- Work belonging to another named owner, checked against the current responsibility boundaries. Skip it. Assign it to that owner only where an established workflow already does so; never invent tasks for other people.
 - Explicit future commitments and their timing.
 - Enough neutral context for a task to stand alone weeks later.
-- Source and related links the task audience may access.
+- Source and related links the task audience may access, keeping only links you have verified point to the right record, profile, document, or message thread.
 
 Create no task when work was completed live, another person owns it under current boundaries, the meeting was purely informational and its synthesis is recorded, an active task covers it, or the statement was not a commitment. Users often pre-create tasks during a meeting, so expect some coverage already.
 
@@ -4531,7 +4540,7 @@ Split tasks when:
 - An unfinished, concrete outcome.
 - Transcript or reliable-note evidence of ownership.
 - A sensible scope and finish line.
-- A due-date rationale.
+- A planned-workday rationale.
 - Enough context to stand alone.
 
 ## 6. Write the task
@@ -4540,18 +4549,19 @@ Use the user's chosen task system and field names. At minimum, capture:
 
 - **Title:** short, verb-led, specific. A parenthetical hook helps later recall, such as "Follow up with partner lead (pilot scope)."
 - **Status:** the standard open status.
-- **Due date:** based on an explicit commitment whenever possible.
+- **Planned workday:** the day the user intends to do the work, based on an explicit commitment whenever possible.
+- **Deadline:** a separate field, set only when there is a real cutoff, such as a date the other party named or a hard external event. Leave it empty otherwise so planned days do not masquerade as deadlines.
 - **Priority:** use the user's scale. Default to important and time-sensitive; reserve the top level for a waiting recipient with a near deadline or a material risk.
 - **Time estimate:** realistic minutes. As an adjustable guide: a few minutes for trivial sends, under an hour for a typical follow-up, longer for a decision plus several messages.
 - **Notes:** context, action checklist, drafts, links.
 
-### Due-date rules
+### Planned-workday rules
 
 - Immediate promised follow-up: next working day unless another date was agreed.
 - Scheduled reconnect: the agreed date, or a reminder shortly before it.
 - Weekly or sprint commitment: the next relevant review or planning session.
 - Flexible work: roughly a week out, adjusted to workload.
-- Older meetings processed late: move an immediate follow-up to the next workable date instead of a date already passed, unless the original deadline still applies.
+- Older meetings processed late: move an immediate follow-up to the next workable day instead of a day already passed, unless the original deadline still applies.
 
 Do not raise priority just because capture happened late. Raise it only for an external deadline, material risk, or an expected reply.
 
@@ -4590,11 +4600,12 @@ If the task is to send a message, write a ready-to-send draft rather than "email
 The user, from Northwind Collective, had a second call with Priya Nandakumar of Larkspur Labs about a pilot. The transcript shows the user saying, "I'll send the pilot outline and a couple of times to talk." The summary also lists "User to draft the budget," but the transcript shows Priya volunteering for that, so it is excluded.
 
 ```
-Title:      Follow up with Priya Nandakumar (Larkspur pilot outline)
-Due date:   14 Mar (next working day)
-Status:     Open
-Priority:   Important / Time-sensitive
-Estimate:   20 minutes
+Title:        Follow up with Priya Nandakumar (Larkspur pilot outline)
+Planned day:  14 Mar (next working day)
+Deadline:     none
+Status:       Open
+Priority:     Important / Time-sensitive
+Estimate:     20 minutes
 
 Second call with Priya (Larkspur Labs) on 13 Mar about a three-month pilot.
 The user promised the pilot outline and meeting times. Priya owns the budget
@@ -4619,17 +4630,17 @@ Best,
 - Pilot outline: <link>
 ```
 
-Why this shape: one task because there is one recipient and one horizon; next-day due date; default priority since no deadline is pending; short estimate for one message; absolute dates; the misattributed item is left out.
+Why this shape: one task because there is one recipient and one horizon; next-day planned workday; no deadline because no cutoff was named; default priority since no reply is overdue; short estimate for one message; absolute dates; the misattributed item is left out.
 
 ## 7. Deduplicate before creation
 
-Run one batched search of active tasks before creating anything. Search by meeting link or identifier, recipient name, distinctive topic terms, and proposed title.
+If the task system has its own usage notes or conventions, read them first. Then run one batched search of active tasks before creating anything. Search by meeting link or identifier, recipient name, distinctive topic terms, and proposed title. Open and inspect each likely match individually before deciding.
 
-A duplicate covers the same outcome, not just similar wording. Skip the new task, or update the existing one if the meeting adds a meaningful action, deadline, or context. Record each duplicate decision for the report.
+A duplicate covers the same outcome, not just similar wording. Skip the new task, or update the existing one if the meeting adds a meaningful action, deadline, or context. Record each duplicate decision, with the reason, for the report.
 
 ## 8. Create confident tasks
 
-Create high-confidence tasks in a batch when possible. Print one line per task with its due date. If the system can open created records directly, open them there rather than filling the update with links.
+Create each high-confidence task as its own record, with the planned workday in the planned-day field and a deadline only for a real cutoff. Treat a task as created only once the system confirms it and returns a record link. Report one line per confirmed task with its planned workday. If the system can open records directly, open them using the returned links in the background rather than pasting links into the update.
 
 For every skipped meeting, give a one-sentence reason that names the actual cause:
 
@@ -4664,16 +4675,18 @@ Before finishing, verify that:
 - Every meeting source for the scope, including private or restricted spaces, was checked and merged without duplicates.
 - Every created task has a genuine owner and unfinished outcome.
 - Transcript evidence supports ownership where summaries were unclear.
-- Completed work was excluded.
+- Completed work was excluded as a task but kept in relationship context.
 - Ownership decisions match the current responsibility boundaries: tasks in a handed-off area exist only where the user was named or personally committed, and partial handoffs skip only the named pieces.
+- Tasks for other people were created only through an established workflow.
 - Active duplicates were not recreated.
 - Titles are action-oriented and notes stand alone.
-- Dates, priority, and estimates are plausible.
-- Each task links to its source record where appropriate.
+- Planned workdays, priority, and estimates are plausible, and deadlines appear only for real cutoffs.
+- Each task links to its source record where appropriate, and every link was verified.
+- Every reported task was confirmed by the task system.
 - Drafts are ready to send and match the user's preferences.
 - Every uncertain item was asked, recorded for later review, or explicitly deferred.
 
-Report tersely: meetings reviewed, tasks created or updated with due dates, skipped items with reasons, open questions, and any guidance changes. Keep it plain, with no decoration such as emojis.
+Report tersely: meetings reviewed, tasks created or updated with planned workdays, skipped items with reasons, open questions, and any guidance changes. Keep it short and plain, with no decoration such as emojis.
 
 ## Optional extras
 
@@ -4681,7 +4694,7 @@ Report tersely: meetings reviewed, tasks created or updated with due dates, skip
 
 **Pattern guide.** Keep a user-maintained guide of recurring patterns organized by meeting type: common misattributions, reliable signs of live completion, type exceptions. After each run:
 
-- Before recording anything, check whether you keep a general policy for where lessons belong, such as the workflow itself, a reference guide like this pattern guide, or a separate lessons log for this workflow. Follow that policy so lessons land in one predictable place instead of scattering.
+- Before recording anything, check whether you keep a general policy for where lessons belong, such as the workflow itself, a reference guide like this pattern guide, a shared checklist used across workflows, or a separate lessons log for this workflow. Follow that policy so lessons land in one predictable place instead of scattering.
 - Append a short, generalized note when a pattern will affect future triage. Do not rewrite old entries.
 - Change the workflow itself only for cross-cutting principles, new defaults, or a new step, and ask before structural changes such as adding a step or changing the evidence order.
 - Record a new responsibility boundary in the user's responsibility reference if it applies beyond one meeting, with the date it took effect. When a boundary changes or reverses, replace the outdated version and remove any examples or skip reasons that relied on it, so old handoffs neither suppress tasks that are now the user's nor create tasks that now belong to someone else.
@@ -4715,7 +4728,7 @@ Use this workflow when one or more message links, copied conversations, or inbou
 - Ask it to name the task shape (reply owed, artifact owed, decision needed, or follow-up) and rewrite the request as an outcome with a clear finish line.
 - Have it draft the actual deliverable (reply, document, decision brief, or chase message) instead of describing it. Unverified facts get `[VERIFY: ...]` and gaps only you can fill get `[FILL IN: ...]`.
 - Let it ask questions only if a wrong guess would cause real rework, and only after restating the full story so the choice is answerable.
-- Decide together whether you need a task record at all. A ready draft you can send right away needs none; deferred, multi-step, or deadline-bound work does. If you already have a task for the same ask, paste it in so the assistant rewrites it instead of creating a duplicate.
+- Once the draft exists, decide together whether you need a task record at all. A ready draft you can send right away needs none; deferred, multi-step, or deadline-bound work does. If you already have an open task for the same ask, paste it in so the assistant rewrites it instead of creating a duplicate.
 - Ask for context first and the deliverable last, so the draft can be copied without cleanup.
 
 This workflow is tool-independent. Use whatever messaging, document, task, calendar, and research capabilities you have, or none. Run the full flow separately for each message reference unless several references clearly concern one shared outcome.
@@ -4746,7 +4759,7 @@ State the task shape in working notes before researching, because the "do the wo
 
 1. **Reply owed:** Someone needs an answer, feedback, a decision, or a confirmation. Deliverable: a drafted reply.
 2. **Artifact owed:** The user owes a document, introduction, analysis, reference, briefing, or data extract. Deliverable: the artifact or a substantial draft.
-3. **Decision needed:** The conversation ends at a choice only the user can make. Deliverable: a concise decision brief and, where useful, a draft reply for the likely choice.
+3. **Decision needed:** The conversation ends at a choice only the user can make. Deliverable: a concise decision brief plus a conditional draft reply for the likely choice.
 4. **Follow-up or delegation:** The user needs to chase someone, schedule something, hand off work, or update a system. Deliverable: a drafted follow-up or a prepared internal action.
 
 A message may contain several requests. Keep them in one task with sub-parts when they share an owner, deadline, and context. Split them only when different owners, timelines, or completion criteria make separate tracking clearer.
@@ -4778,7 +4791,7 @@ Do as much as is reasonable without taking irreversible external action.
 
 - **Reply:** draft the full message in the user's voice.
 - **Artifact:** create the outline, analysis, reference text, or document draft.
-- **Decision:** prepare a few viable options, the key evidence for each, and a recommendation with reasons. Give a recommendation, not a survey.
+- **Decision:** prepare a few viable options, the key evidence for each, and a recommendation with reasons. Give a recommendation, not a survey. Add a conditional reply for the likely choice.
 - **Follow-up:** draft the chase or handoff message and prepare any authorized internal update.
 
 If the user has a style guide or approved examples, read them in full before drafting in their voice; they override any default here. Without one, start brief, because drafts usually run longer than people want. Common trims to consider:
@@ -4818,32 +4831,36 @@ Options without the story are unanswerable. Allow combined and custom answers, s
 
 ## 6. Decide whether a task record is worthwhile
 
-Skip the record when the remaining work is one short sitting with nothing to wait on, such as reviewing and sending a ready draft. A record for that would outlive the task. Provide the context and deliverable directly instead.
+Make this decision after preparing the work, not before. Only once the draft exists can you see how much human effort really remains.
+
+Skip the record when the remaining work is one short sitting with nothing to wait on, such as reviewing and sending a ready draft. A record for that would outlive the task. Provide the context and deliverable directly instead (step 8).
 
 Create a record when one or more of these apply:
 
 - Work is deferred or cannot be completed now.
 - A deadline, dependency, or wait needs tracking.
 - Several steps remain or work will span days.
-- The user explicitly asked for a record.
+- The user explicitly asked for a record and the work is still open. A request to track something that turns out to be finished does not justify a record; say so instead.
 
 When uncertain, prefer no record for a simple reply and a record for longer-lived work. The user decides what counts as a "short sitting"; agree on a threshold once and reuse it.
 
 ## 7. Create or update a complete task record
 
-First check for an existing record. Search the user's task system for a distinctive keyword, such as the requester's name or organization. Keep the lookup light: match the keyword against titles without regard to case, and return only the title, status, and due date of each match. A broad search that returns every field of every match, long notes included, can overflow on a common word and bury the one record you need. If a record already covers the same ask, update it instead of creating a duplicate:
+First check for an existing record. Search the user's task system for a distinctive keyword, such as the requester's name or organization, and also for the original message link, since an earlier run may have saved it as the source. Consider only open tasks. If an open record covers the same ask, read it in full, then update it instead of creating a duplicate:
 
 - Rewrite its notes from scratch rather than appending, because older notes go stale (for example, a line saying no one has replied when replies have since arrived).
-- Move the due date and raise the priority if new deadlines or reminders have come in since it was filed.
+- Revise the deadline and priority if the conversation has changed since it was filed, such as new cutoffs or reminders.
 
 Otherwise, create a new record in the user's chosen task system. Fill these fields where supported:
 
-- **Title:** specific and action-led, short enough to scan.
+- **Title:** specific and verb-first, short enough to scan.
+- **Source:** the original message or conversation link.
 - **Status:** the user's equivalent of not started.
-- **Due date:** only when supported by an explicit or clearly implied deadline.
+- **Deadline:** only a real cutoff, explicit or clearly implied by the conversation.
+- **Planned day:** only if the user has chosen a day to work on it. Do not invent one.
 - **Priority:** best judgment from impact and time pressure, using the user's own scale. Someone waiting on the user generally raises urgency.
-- **Estimate:** remaining human effort, not research already done. A pre-drafted reference to review and send is a short task, not a long one.
-- **Area or project:** the best-fit category from the user's current list. Category lists change over time, so re-check the live list rather than relying on a remembered one.
+- **Estimate:** remaining human effort only, not research already done. A pre-drafted reference to review and send is a short task, not a long one.
+- **Area or project:** the closest fit from the user's current list, or blank if none fits. Category lists change over time, so check the live list rather than relying on a remembered one.
 - **Notes:** a self-contained handoff:
 
 ```markdown
@@ -4861,7 +4878,7 @@ Otherwise, create a new record in the user's chosen task system. Fill these fiel
 
 Check how your task system renders formatted notes. Many systems flatten nested bullets, so keep notes to a single bullet level and fold sub-points into the parent line.
 
-Summarize rather than pasting an entire private conversation. After creating or updating the record, open or retrieve it to confirm the title, notes, links, deadline, and fields are correct.
+Summarize rather than pasting an entire private conversation. After creating or updating the record, open it using the link the task system returns and confirm the title, notes, links, deadline, and fields are correct, so the user can review it too.
 
 ## 8. Report back clearly
 
@@ -4884,7 +4901,7 @@ If no record was created, separate briefing from deliverable and keep the delive
 
 Nothing should appear after the draft reply.
 
-**Invented example.** Tomas Reyke, a volunteer coordinator at the fictional Lanternfield Reading Trust, asks in a thread how many people attended last spring's workshop and whether the user would co-host the next one. A topic search shows a colleague asked the same attendance question in another channel. The workflow classifies this as a reply owed, finds the headcount in the pre-event logistics email, drafts one answer and points the second asker to it, and marks the co-hosting question `[FILL IN: willing to co-host? dates that work]`. Because the user must decide on co-hosting and the next workshop has a date, a record is needed. A title-only search for "lanternfield" turns up an older task titled "Reply to Lanternfield about workshop" whose notes say no one has replied yet, so the workflow rewrites those notes, sets the due date to the planning call, and raises the priority. The metadata line reads: "Updated existing task: high priority, due before the planning call, a few minutes of review remaining."
+**Invented example.** Tomas Reyke, a volunteer coordinator at the fictional Lanternfield Reading Trust, asks in a thread how many people attended last spring's workshop and whether the user would co-host the next one. A topic search shows a colleague asked the same attendance question in another channel. The workflow classifies this as a reply owed, finds the headcount in the pre-event logistics email, drafts one answer and points the second asker to it, and marks the co-hosting question `[FILL IN: willing to co-host? dates that work]`. Because the user must decide on co-hosting and the next workshop has a date, a record is needed. Searching for "Lanternfield" and for the thread link turns up an open task titled "Reply to Lanternfield about workshop" whose notes say no one has replied yet, so the workflow reads it in full, rewrites those notes, sets the deadline to the planning call, and raises the priority. The metadata line reads: "Updated existing task: high priority, due before the planning call, a few minutes of review remaining."
 
 ## 9. Learn from what the user actually sends
 
@@ -4902,7 +4919,7 @@ After each run, review what helped and what caused avoidable work. Update the wo
 Decide where each lesson belongs:
 
 - **The main workflow:** rules that apply on most runs and change how the steps are carried out.
-- **A reference note:** stable facts the workflow looks up, such as approval routing, category lists, or tool quirks and their workarounds.
+- **A reference note:** stable facts the workflow looks up, such as the shared task-shape and tracking rules, approval routing, category lists, or tool quirks and their workarounds.
 - **A lessons log:** observations that may matter but are not yet proven general enough to become rules.
 
 Useful improvements include adding a source type that reliably answered a class of requests, recording a tool limitation and its workaround, adding a genuinely distinct task shape, cutting an instruction that wasted time, or encoding a user correction as a general rule.
@@ -4916,11 +4933,12 @@ Before finishing, check:
 - Did I read later replies and confirm the work is still live?
 - Did I identify the actual deliverable rather than merely log the message?
 - Did I research enough, but not excessively, and within the user's browsing rules?
-- Did I draft or prepare the useful work?
+- Did I draft or prepare the useful work, including a conditional reply for any decision?
 - Did I avoid sending, approving, or committing externally?
 - Are unsupported facts and links clearly marked rather than guessed?
-- If a record was needed, did I check for an existing one with a light, title-only lookup and update it instead of duplicating?
-- Does any record have fresh notes, full context, verified fields, formatting that renders correctly, and specific remaining steps?
+- Did I decide on a record only after preparing the work?
+- If a record was needed, did I search by name and by source link, and update an open match instead of duplicating?
+- Does any record have fresh notes, full context, a real deadline (or none), verified fields, formatting that renders correctly, and specific remaining steps?
 - Is the deliverable the final block of my report?
 
 ## Optional extras
@@ -4930,10 +4948,11 @@ These help when your assistant has connected tools.
 - **Parsing message links.** Many messaging tools encode the conversation ID and a message timestamp in the link, plus a separate parent identifier when the message is a thread reply. Use the parent identifier to fetch the whole thread. If an exact-timestamp lookup returns nothing, query a small window around it.
 - **Recovering identities.** If sender names come back blank, recover them from mentions in the text or by looking up the user ID.
 - **Building an evidence base.** For references or feedback, searching for messages a person authored can surface concrete examples of their actual work.
-- **Finding duplicates.** If your task system supports filtered queries, prefer a list query with a case-insensitive filter on the title field (lowercase both the keyword and the title) and request only the title, status, and due date fields. Avoid general search operations that return every field of every match, notes included, since they can overflow on a common word. Use the update operation on a match rather than deleting and recreating, so links and history are preserved.
+- **Finding duplicates.** If your task system has a command or reference note describing its operations, read it first. Run a list query on a distinctive name and on the source link, keep only open tasks, fetch the full record of any match, and use the update operation rather than deleting and recreating, so links and history are preserved.
+- **Confirming the record.** Use the record link returned by the create or update operation, and open it in the background if your environment allows, rather than building the link by hand.
 - **Staging drafts.** If authorized, stage the reply as an unsent draft in the right thread so finishing is one click, and keep the same text in the task notes. Check how the tool renders lists; some need a blank line before a list or the items show as plain text.
 - **Scheduled review.** If the environment supports delayed reminders, schedule the step 9 check after a delay you choose, adjusted for working hours and urgency. The reminder should name each staged draft, its conversation location, and where the draft text is stored, and allow a couple of follow-up checks at growing intervals before stopping.
-- **Shared lesson rules.** If you maintain several workflows, keep one short shared note on where lessons go and have each workflow read it before self-editing.
+- **Shared method and lesson rules.** If you maintain several workflows, keep shared rules (task shapes, the tracking test, where lessons go) in one short reference note and have each workflow read it, with workflow-specific rules taking precedence.
 - **Versioning.** If the workflow lives in a file under version control, commit each improvement with a short, dated message so changes are easy to review or revert.
 
 
@@ -4985,7 +5004,7 @@ This workflow reads other people's messages, so use it only for a legitimate pur
 2. Map the user's words to configured sources ("email", "team chat", "comments", "chats" or a named network, "all"). If scope is unclear, default to all configured sources except request-only ones and say so in one line rather than asking. Naming a personal account counts as the request to read it, read-only.
 3. Read each source's access rules before reading it. The task list is where items go, not an inbox; if the user wants to prioritize tasks, route to a planning workflow.
 
-Then read only the fields you need from the user's planning system, never private fields such as journals: longer-term goals with deadlines, weekly goals covering today (if several match, use the one with content), today's intention, plan, and MIT, and open tasks so you can spot items already tasked. If a level is missing, check the query first, then say so in one line and continue; never invent goals. Summarize the goals in a few lines for yourself and judge every item against them.
+Then read only the fields you need from the user's planning system, never private fields such as journals: longer-term goals with deadlines, weekly goals covering today (if several match, use the one with content), and today's intention, plan, and MIT. Also read open tasks (to do and in progress) through the task system's own list function, filtering locally to names and planned days, so you can spot items already tasked. If a level is missing, check the query first, then say so in one line and continue; never invent goals. Summarize the goals in a few lines for yourself and judge every item against them.
 
 **MIT check.** If today's MIT is not inbox work and the user is inside or near its planned block, ask once, before reading any inbox: "Is this the most important thing right now, or does it just feel productive?" Trust the answer.
 
@@ -5008,6 +5027,8 @@ Read every source in parallel. For each item collect: source, sender, subject or
 
 ## 5. Sort and rank
 
+If you keep a shared triage method used by several workflows (ranking rules, response-time targets, how fast each channel goes stale), load it here. This workflow's source rules, review order, and permissions take precedence over it, and unattended runs follow their own instructions. Without one, use the buckets and ranking below.
+
 Put every item in exactly one bucket:
 
 1. **Do now:** important, urgent, finishable within the cap. Aim for three to five; extras are probably tasks.
@@ -5021,7 +5042,7 @@ Sort drafts the same way: a finished reply is a quick win; one still being writt
 Rank do now, and order every other bucket, by:
 
 1. **Hard deadline or time-bound decision:** due today or tomorrow, an expiring offer, a meeting that needs a reply first.
-2. **Someone blocked on the user,** applying any response-time standard they set.
+2. **Someone blocked on the user,** applying any response-time target they set.
 3. **Ladders to a goal:** MIT, then weekly, then longer-term. Name the goal.
 4. **Relationship cost of delay.** Age supports this, and channels differ: an unanswered email or direct chat a few days old usually matters more than an old saved item.
 
@@ -5073,7 +5094,7 @@ Check the request against the thread first: if a requested point repeats or cont
 
 ### Creating a task
 
-Create one record with a clear action name, open status, due date, importance, urgency, time estimate, and project or area. Estimate only the user's own part of the work. Leave the project or area blank when none clearly fits rather than guessing. Notes:
+Only when the user asks to task a specific item, create one record through the task system's own create function, once for that item. Follow the user's usual task-creation rules for priority and dates: a clear action name, open status, due date, importance, urgency, time estimate, and project or area. Estimate only the user's own part of the work. Leave the project or area blank when none clearly fits rather than guessing; an automatic tagger, if the user has one, can fill it later. Notes:
 
 ```markdown
 **What:** the ask and who is waiting.
@@ -5083,7 +5104,7 @@ Create one record with a clear action name, open status, due date, importance, u
 **Next step:** the first concrete action.
 ```
 
-Do not pre-draft replies in the task unless asked. If an existing task is superseded rather than completed, propose an archived or cancelled status, not done. Then tell the user the item can leave its inbox.
+Do not pre-draft replies in the task unless asked. If an existing task is superseded rather than completed, propose an archived or cancelled status, not done. Then tell the user the item can leave its inbox, and give the record link the task system returned rather than building one by hand.
 
 ## 8. Close and improve
 
@@ -5103,7 +5124,7 @@ If many loops remain open, say so plainly.
 - Every remaining draft is kept on purpose, explained as not a real loop, or reported as open.
 - Nothing actionable lives only in an inbox.
 
-Then audit the run for friction: a pointless question, a misfiled item, a misbehaving source, context you had to hunt for. With permission, fix the cause in general terms, never storing message content or credentials. Put a lesson in the core workflow only if it changes every run; put source-specific behavior in that source's reference; log one-off observations separately and promote them once they recur. This keeps the workflow from bloating into a list of special cases.
+Then audit the run for friction: a pointless question, a misfiled item, a misbehaving source, context you had to hunt for. With permission, fix the cause in general terms, never storing message content or credentials. Put a lesson in the core workflow only if it changes every run; put source-specific behavior in that source's reference and shared ranking or timing rules in the shared triage method; log one-off observations separately and promote them once they recur. This keeps the workflow from bloating into a list of special cases.
 
 ## Common failure modes
 
@@ -5124,7 +5145,7 @@ Then audit the run for friction: a pointless question, a misfiled item, a misbeh
 - In a full run, load the sweep's open items first, requesting only the fields you need and leaving out large ones such as prepared drafts, which can overflow what you can read at once. Fetch a prepared draft only for items you are about to show, and check it against today's date and the thread's newest messages; items more than about a day old are often out of date. Do not re-triage those threads; reading the inboxes then only finds what the sweep missed.
 - If you are the sweep itself, follow a short unattended reference: no questions or MIT check, no writes beyond the sweep's own list, and failures recorded where the user will see them first.
 
-**Robust goal queries.** In a database-backed planning system, use stable field identifiers rather than display names, and documented date functions rather than raw string comparisons, which can silently match nothing.
+**Robust goal queries.** In a database-backed planning system, use stable field identifiers rather than display names, and documented date functions rather than raw string comparisons, which can silently match nothing. Where the task system offers its own list and create commands, prefer them over raw database calls.
 
 **Tick lists.** When the user must clear several saved items themselves, mirror their app's screen order, then re-read the list afterwards to confirm:
 

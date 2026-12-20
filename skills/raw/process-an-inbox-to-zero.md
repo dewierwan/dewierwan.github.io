@@ -46,7 +46,7 @@ This workflow reads other people's messages, so use it only for a legitimate pur
 2. Map the user's words to configured sources ("email", "team chat", "comments", "chats" or a named network, "all"). If scope is unclear, default to all configured sources except request-only ones and say so in one line rather than asking. Naming a personal account counts as the request to read it, read-only.
 3. Read each source's access rules before reading it. The task list is where items go, not an inbox; if the user wants to prioritize tasks, route to a planning workflow.
 
-Then read only the fields you need from the user's planning system, never private fields such as journals: longer-term goals with deadlines, weekly goals covering today (if several match, use the one with content), today's intention, plan, and MIT, and open tasks so you can spot items already tasked. If a level is missing, check the query first, then say so in one line and continue; never invent goals. Summarize the goals in a few lines for yourself and judge every item against them.
+Then read only the fields you need from the user's planning system, never private fields such as journals: longer-term goals with deadlines, weekly goals covering today (if several match, use the one with content), and today's intention, plan, and MIT. Also read open tasks (to do and in progress) through the task system's own list function, filtering locally to names and planned days, so you can spot items already tasked. If a level is missing, check the query first, then say so in one line and continue; never invent goals. Summarize the goals in a few lines for yourself and judge every item against them.
 
 **MIT check.** If today's MIT is not inbox work and the user is inside or near its planned block, ask once, before reading any inbox: "Is this the most important thing right now, or does it just feel productive?" Trust the answer.
 
@@ -69,6 +69,8 @@ Read every source in parallel. For each item collect: source, sender, subject or
 
 ## 5. Sort and rank
 
+If you keep a shared triage method used by several workflows (ranking rules, response-time targets, how fast each channel goes stale), load it here. This workflow's source rules, review order, and permissions take precedence over it, and unattended runs follow their own instructions. Without one, use the buckets and ranking below.
+
 Put every item in exactly one bucket:
 
 1. **Do now:** important, urgent, finishable within the cap. Aim for three to five; extras are probably tasks.
@@ -82,7 +84,7 @@ Sort drafts the same way: a finished reply is a quick win; one still being writt
 Rank do now, and order every other bucket, by:
 
 1. **Hard deadline or time-bound decision:** due today or tomorrow, an expiring offer, a meeting that needs a reply first.
-2. **Someone blocked on the user,** applying any response-time standard they set.
+2. **Someone blocked on the user,** applying any response-time target they set.
 3. **Ladders to a goal:** MIT, then weekly, then longer-term. Name the goal.
 4. **Relationship cost of delay.** Age supports this, and channels differ: an unanswered email or direct chat a few days old usually matters more than an old saved item.
 
@@ -134,7 +136,7 @@ Check the request against the thread first: if a requested point repeats or cont
 
 ### Creating a task
 
-Create one record with a clear action name, open status, due date, importance, urgency, time estimate, and project or area. Estimate only the user's own part of the work. Leave the project or area blank when none clearly fits rather than guessing. Notes:
+Only when the user asks to task a specific item, create one record through the task system's own create function, once for that item. Follow the user's usual task-creation rules for priority and dates: a clear action name, open status, due date, importance, urgency, time estimate, and project or area. Estimate only the user's own part of the work. Leave the project or area blank when none clearly fits rather than guessing; an automatic tagger, if the user has one, can fill it later. Notes:
 
 ```markdown
 **What:** the ask and who is waiting.
@@ -144,7 +146,7 @@ Create one record with a clear action name, open status, due date, importance, u
 **Next step:** the first concrete action.
 ```
 
-Do not pre-draft replies in the task unless asked. If an existing task is superseded rather than completed, propose an archived or cancelled status, not done. Then tell the user the item can leave its inbox.
+Do not pre-draft replies in the task unless asked. If an existing task is superseded rather than completed, propose an archived or cancelled status, not done. Then tell the user the item can leave its inbox, and give the record link the task system returned rather than building one by hand.
 
 ## 8. Close and improve
 
@@ -164,7 +166,7 @@ If many loops remain open, say so plainly.
 - Every remaining draft is kept on purpose, explained as not a real loop, or reported as open.
 - Nothing actionable lives only in an inbox.
 
-Then audit the run for friction: a pointless question, a misfiled item, a misbehaving source, context you had to hunt for. With permission, fix the cause in general terms, never storing message content or credentials. Put a lesson in the core workflow only if it changes every run; put source-specific behavior in that source's reference; log one-off observations separately and promote them once they recur. This keeps the workflow from bloating into a list of special cases.
+Then audit the run for friction: a pointless question, a misfiled item, a misbehaving source, context you had to hunt for. With permission, fix the cause in general terms, never storing message content or credentials. Put a lesson in the core workflow only if it changes every run; put source-specific behavior in that source's reference and shared ranking or timing rules in the shared triage method; log one-off observations separately and promote them once they recur. This keeps the workflow from bloating into a list of special cases.
 
 ## Common failure modes
 
@@ -185,7 +187,7 @@ Then audit the run for friction: a pointless question, a misfiled item, a misbeh
 - In a full run, load the sweep's open items first, requesting only the fields you need and leaving out large ones such as prepared drafts, which can overflow what you can read at once. Fetch a prepared draft only for items you are about to show, and check it against today's date and the thread's newest messages; items more than about a day old are often out of date. Do not re-triage those threads; reading the inboxes then only finds what the sweep missed.
 - If you are the sweep itself, follow a short unattended reference: no questions or MIT check, no writes beyond the sweep's own list, and failures recorded where the user will see them first.
 
-**Robust goal queries.** In a database-backed planning system, use stable field identifiers rather than display names, and documented date functions rather than raw string comparisons, which can silently match nothing.
+**Robust goal queries.** In a database-backed planning system, use stable field identifiers rather than display names, and documented date functions rather than raw string comparisons, which can silently match nothing. Where the task system offers its own list and create commands, prefer them over raw database calls.
 
 **Tick lists.** When the user must clear several saved items themselves, mirror their app's screen order, then re-read the list afterwards to confirm:
 

@@ -34,7 +34,7 @@ Ask these once, then reuse the answers until the user changes them. Every defaul
 | Choice | Starting default |
 |---|---|
 | Planning day and session length | A day the user picks near the end of the week; about an hour |
-| Where goals, tasks, and notes live | Wherever they already live, or the conversation |
+| Where goals, tasks, and notes live | Wherever they already live, or the conversation; if the task system has its own interface or helper, use that for every task read and write |
 | Calendars and time zone | Which calendar gets work blocks, which gets personal blocks, and which are read-only; whether the task system schedules tasks onto a calendar by itself, and how far ahead it draws; the user's current time zone |
 | Messages waiting | Whether one triage queue already collects replies and decisions from the user's inboxes, or each inbox must be checked |
 | Longer-term goals | The longest active level for the current year, plus the current quarter or month |
@@ -49,6 +49,7 @@ First gather the **constraints**: deadlines, meetings, backlog, energy, and capa
 - **Sources set constraints; the user sets values.** Records show deadlines, slippage, and capacity. Only the user can say what they want to make true, why now, and what they will give up for it.
 - **Check before you cite.** Notes about temporary states expire. If the trigger has passed, or the user disputes a note, update it now. Look up an unfamiliar name only when it affects a decision.
 - **Tiredness changes the format, not the facts.** If the user asks you to decide because they cannot think, decide with stated reasons. If they are only tired, narrow to two or three options. Never use fatigue to slip back a guess they rejected.
+- **Shared guidance comes after the review.** If you keep general planning guidance in a separate reference, load it only once the review is done. It can add current advice, but this workflow's interview, data limits, schedule, and approval steps still apply.
 - **Simple output.** Research detail stays out of the plan unless it changes a decision.
 
 **Access boundary.** Read only sources the user is authorized to use for planning their own week, and only the minimum: counts, dates, and how long people have waited, not message content. Use other people's details only where they bear on the user's time, leaving out unrelated or sensitive details, and skip any private notes or journal the user wants left alone. Keep the plan private, and make drafted messages say only what the recipient needs.
@@ -60,8 +61,8 @@ First gather the **constraints**: deadlines, meetings, backlog, energy, and capa
 - **Leave the buffer unplanned.** If goals do not fit, cut or shrink a goal, never the estimates.
 - **Every goal links to an active longer-term goal for the current period.** Reject weak links. If the user set longer-term goals aside on purpose, write "Links to: deferred" and move on.
 - **No goal proposals before two real interview rounds**, unless the user asks you to skip and decide.
-- **Approve before writing.** Propose goals, tasks, and blocks, get approval, then write each one as the decision is made.
-- **Reuse existing records.** Update this week's plan and goals in place rather than creating duplicates.
+- **Approve before writing.** Propose goals, tasks, and blocks, get approval, then write each one as the decision is made. Confirm each save succeeded before counting it.
+- **Reuse existing records.** Read the current record before updating it, and update this week's plan and goals in place rather than creating duplicates.
 - **Keep higher plans in sync.** If a decision changes the active quarter or month plan, edit it and add a dated change-log line: what changed, why, and in which session.
 - **Be direct.** "That's four goals; pick three." No step summaries.
 
@@ -94,7 +95,7 @@ After the review, ask: "What must still ship before the new week starts?" That i
 
 - **Plans and goals:** recent weekly plans, month or quarter plans, active longer-term goals, and how often each weekly goal's deadline moved.
 - **Plan of record:** an action list or team shortlist the user already committed to.
-- **Tasks:** overdue and due next week, with age. For large parked lists (ideas, someday items), read titles and age only.
+- **Tasks:** open and in-progress work with a planned day that has passed or falls in the next seven days, sorted by day, then importance, with age. If the task system has its own interface, read through it. For large parked lists (ideas, someday items), read titles and age only.
 - **Daily signals:** recent ratings, focus hours, or daily plans, if tracked.
 - **Calendar:** meetings per day, heavy and clear days, weekend events, existing focus placeholders, and personal events that limit capacity.
 - **Scheduled task blocks:** if the task system draws tasks onto its own calendar, read that calendar too, read-only, since the scheduler owns it. It shows which task time is already claimed. It may draw fixed tasks further ahead than flexible ones, so a later day that looks empty is not necessarily free, and a block marked done means that task is finished.
@@ -163,7 +164,7 @@ First check for a plan of record. If one exists, treat its goals as decided and 
 
 ## 11. Pre-mortem and cuts
 
-Do this before blocking time, so the answers shape what you protect.
+Do this before blocking time, so the answers shape what you protect. Record both answers in the plan.
 
 - **Pre-mortem:** "If this week fails, what is the most likely reason?" Record one to three lines, each with a counter.
 - **Cuts:** "What will you delete, delegate, reschedule, reset expectations on, or explicitly not push this week?"
@@ -178,7 +179,7 @@ For several tasks, show a compact table first, then propose and write each in tu
 |---|---|---|---|---|
 | 1 | Draft budget section of grant application | Tue | 90 min | User |
 
-Check for duplicates, including parked ideas, and update existing work in place, reactivating a parked item rather than creating a copy. Set the due date to the day the user plans to do the task, spreading dates in order; record a separate deadline only when a real one exists, and leave it blank otherwise. Pick estimates from a short fixed ladder of sizes the user chooses. Importance follows the goal's priority, with "critical" reserved for the single blocker; mark urgency "same day" only for outside requests due today.
+Check for duplicates, including parked ideas, by searching two or three distinctive words from the title. Update existing work in place, reactivating a parked item rather than creating a copy, and read the current record before changing it. Set the planned day to when the user will do the task, spreading days in order; record a separate deadline only when a real one exists, and leave it blank otherwise. Pick estimates from a short fixed ladder of sizes the user chooses. Importance follows the goal's priority, with "critical" reserved for the single blocker; mark urgency "same day" only for outside requests due today. After each write, report that it saved before moving on.
 
 ```
 Serves weekly goal: [goal]. Links to: [longer-term goal].
@@ -200,7 +201,7 @@ References:
 Show the week as short day-by-day paragraphs first, with open questions at the bottom, and ask "What else am I missing?" before creating anything.
 
 - **Capacity:** if blocks exceed most of the hours left after meetings (about 80% is a common ceiling), cut or shrink a goal.
-- **Pin task work if the system schedules tasks:** if the user's task system places tasks on a calendar by itself, record an approved slot for a task as a planned start and end on the task and mark it fixed, instead of creating a separate calendar event. The scheduler then draws it and plans other tasks around it. Use calendar events only for blocks that are not tasks, such as protected commitments or shared sessions, so the same work never appears twice.
+- **Pin task work if the system schedules tasks:** if the user's task system places tasks on a calendar by itself, record an approved slot for a task as a pinned start and end on the task, through the task system's own interface, instead of creating a separate calendar event. The scheduler then draws it and plans other tasks around it. Use calendar events only for blocks that are not tasks, such as protected commitments or shared sessions, so the same work never appears twice.
 - **Reuse placeholders:** rename focus blocks the user already made before creating new ones; split any that span meals or meetings.
 - **Fresh read:** re-read the calendar, and any scheduler calendar, right before writing. Never duplicate or rename blocks the user made mid-session, and never schedule work over personal events.
 - **Right calendar:** put each approved block where it belongs, using the setup choice. Obviously personal tasks (seeing friends, errands, chores) go on the personal calendar, never the work one.
@@ -235,7 +236,7 @@ Update existing goals in place, adding links rather than replacing them. Then wr
 
 ## 15. Close and improve
 
-Give counts in one sentence (goals, tasks, blocks, meetings cut, tasks triaged), then the current quarter's success bar if one exists, then the plan as the last block. No recap, no thanks.
+Give counts in one sentence (goals, tasks, blocks, meetings cut, tasks triaged), counting only confirmed saves, then the current quarter's success bar if one exists, then the plan as the last block. No recap, no thanks.
 
 Afterwards, quietly note what went wrong, wasted time, or was corrected, and decide where each lesson belongs: the workflow itself for rules every run needs (tighten or merge an existing instruction, never add dated incident notes), a reference note for detail only some runs need, or a short lessons log of one-line entries not read during normal runs. Keep the workflow within a length limit you choose. Don't ask the user how to improve it.
 
@@ -263,7 +264,7 @@ Hi [name], I'm protecting time for [goal] this week, so I'd like to [skip / move
 
 ### Task triage
 
-Ask whether the user wants to triage overdue tasks themselves. If not, ask which active projects are actually finished (an end date means finished, never a target). Offer stale tasks as one batch to move to a parked idea status. Then go one by one, ordered by urgency, then importance, then age: do this week, done (people forget to close things), defer (important but not urgent gets a dated slot, not the idea list), delegate (confirm the work can leave the user, note who and when), or delete. If an automatic check assigns priority labels, read its stated reason, and keep any label the user changed by hand rather than reverting it. Write each decision right away.
+Ask whether the user wants to triage overdue tasks themselves. If not, ask which active projects are actually finished (an end date means finished, never a target). Offer stale tasks as one batch to move to a parked idea status. Then go one by one, ordered by urgency, then importance, then age: do this week, done (people forget to close things), defer (important but not urgent gets a dated slot, not the idea list), delegate (confirm the work can leave the user, note who and when), or delete. If an automatic check assigns priority labels, read its stated reason, and keep any label the user changed by hand rather than reverting it. Write each decision right away and confirm it saved before counting it.
 
 ### Scorecard
 
@@ -283,4 +284,4 @@ If asked, look across recent sessions for repeated corrections. Skip it if priva
 
 ### Structured stores
 
-If goals and tasks live in a database, refer to fields by stable identifiers rather than display names, which drift; status labels can be renamed too, so confirm the current set before filtering or writing. Compute the current year from today's date instead of hard-coding it. A "days since created" field makes a simple slippage signal. Keep a planned-do-day field separate from a real-deadline field so overdue checks mean something. Keep source quirks in a reference note consulted only when a number looks wrong, confirm the text format that renders checklists, and batch writes only after decisions are made. If an automatic scheduler places tasks on a calendar, read its calendar but never edit it, write planned times and a pinned flag to the task instead, and leave any fields the scheduler, priority check, or calendar sync owns untouched.
+If the task system offers its own interface or helper, route every task read and write through it rather than reaching into the underlying storage, and give that same interface to any helper that gathers context for you. If goals and tasks live in a database you access directly, refer to fields by stable identifiers rather than display names, which drift; status labels can be renamed too, so confirm the current set before filtering or writing. Compute the current year from today's date instead of hard-coding it. A "days since created" value makes a simple slippage signal. Keep a planned-do-day field separate from a real-deadline field so overdue checks mean something. Keep source quirks in a reference note consulted only when a number looks wrong, confirm the text format that renders checklists, and write only after decisions are made, checking each write succeeded. If an automatic scheduler places tasks on a calendar, read its calendar but never edit it, pin planned times on the task instead, and leave any fields the scheduler, priority check, or calendar sync owns untouched.
